@@ -1,0 +1,74 @@
+---
+origem: "2026.2"
+tema: "Laplace · Transformada de e^(αx) + β pela definição, e a restrição em s"
+temaId: transformada-de-laplace
+pontos: 2,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q38.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Seja $f(x) = e^{\alpha x} + \beta$, onde $\alpha$ e $\beta$ são constantes reais. Calcule $\mathcal{L}\{f(x)\}$, a transformada de Laplace de $f$, considerando $s > \alpha$ para a convergência da transformada, sendo $s$ o parâmetro desta. Temos alguma restrição semelhante para $\beta$?
+
+<Gabarito>
+$$
+\mathcal{L}\left\{e^{\alpha x} + \beta\right\} = \frac{1}{s - \alpha} + \frac{\beta}{s}
+$$
+
+Sobre o valor de $\beta$, nenhuma restrição: qualquer real serve. Mas a parcela constante (para $\beta \ne 0$) exige $s > 0$, a restrição "semelhante" à $s > \alpha$ da exponencial. A transformada existe para $s > \max(\alpha, 0)$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — a definição, separando as parcelas.**
+
+$$
+\mathcal{L}\{f\}(s) = \int_0^\infty e^{-sx}\left(e^{\alpha x} + \beta\right)dx
+= \int_0^\infty e^{-(s-\alpha)x}\,dx + \beta\int_0^\infty e^{-sx}\,dx
+$$
+
+**Passo 2 — a primeira integral.**
+
+$$
+\int_0^\infty e^{-(s-\alpha)x}\,dx = \lim_{R\to\infty}\frac{1 - e^{-(s-\alpha)R}}{s - \alpha} = \frac{1}{s - \alpha}
+$$
+
+O limite só existe se $e^{-(s-\alpha)R} \to 0$, isto é, $s > \alpha$, a condição dada no enunciado.
+
+**Passo 3 — a segunda integral.**
+
+$$
+\beta\int_0^\infty e^{-sx}\,dx = \beta\lim_{R\to\infty}\frac{1 - e^{-sR}}{s} = \frac{\beta}{s}
+$$
+
+Agora o limite exige $e^{-sR} \to 0$, ou seja, $s > 0$. É a mesma conta do passo 2 com $\alpha = 0$, já que $\beta = \beta\,e^{0\cdot x}$.
+
+**Passo 4 — o resultado.**
+
+$$
+\boxed{\mathcal{L}\left\{e^{\alpha x} + \beta\right\} = \frac{1}{s - \alpha} + \frac{\beta}{s}}
+$$
+
+**Passo 5 — a restrição "para $\beta$".** O valor de $\beta$ é livre, porque ele só multiplica uma integral. A restrição semelhante aparece em $s$: a parcela $\beta$ pede $s > 0$, como $e^{\alpha x}$ pede $s > \alpha$. Para as duas convergirem juntas,
+
+$$
+s > \max(\alpha, 0) \qquad (\beta \ne 0)
+$$
+
+Se $\beta = 0$, basta $s > \alpha$.
+
+<Caixa tipo="dica" rotulo="Se fosse e^(αx + β)">
+
+Lendo o expoente inteiro como $\alpha x + \beta$, $e^{\beta}$ sai como constante: $\mathcal{L}\{e^{\alpha x+\beta}\} = \dfrac{e^\beta}{s - \alpha}$, também sem restrição sobre $\beta$ e com $s > \alpha$ apenas.
+
+</Caixa>
+</Passos>
