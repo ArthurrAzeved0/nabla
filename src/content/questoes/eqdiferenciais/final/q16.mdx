@@ -1,0 +1,88 @@
+---
+origem: "2025.2"
+tema: "Série de potências · y'' + x²y = 0"
+temaId: series-ponto-ordinario
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q16.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Considere a EDO $y'' + x^2y = 0$. Use série de potência em torno de $x_0 = 0$ para definir os seis primeiros termos não nulos da série polinomial que satisfazem a EDO. Coloque a solução geral em função destes seis primeiros termos não nulos e depois explicite as duas soluções linearmente independentes.
+
+<Gabarito>
+$a_2 = a_3 = 0$ e $a_{n+2} = -\dfrac{a_{n-2}}{(n+2)(n+1)}$
+
+$$
+y = a_0 + a_1x - \frac{a_0}{12}\,x^4 - \frac{a_1}{20}\,x^5 + \frac{a_0}{672}\,x^8 + \frac{a_1}{1440}\,x^9 + \cdots
+$$
+
+$$
+y_1 = 1 - \frac{x^4}{12} + \frac{x^8}{672} - \cdots
+\qquad
+y_2 = x - \frac{x^5}{20} + \frac{x^9}{1440} - \cdots
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a série.** $x = 0$ é ponto ordinário (os coeficientes são polinômios e o de $y''$ é 1). Com $y = \sum_{n\ge0} a_nx^n$:
+
+$$
+y'' = \sum_{n\ge2} n(n-1)\,a_nx^{n-2}
+\qquad
+x^2y = \sum_{n\ge0} a_nx^{n+2}
+$$
+
+**Passo 2 — igualar as potências.** Reescrevendo as duas somas em $x^n$: em $y''$, trocar $n \to n + 2$; em $x^2y$, trocar $n \to n - 2$:
+
+$$
+\sum_{n\ge0} (n+2)(n+1)\,a_{n+2}\,x^n + \sum_{n\ge2} a_{n-2}\,x^n = 0
+$$
+
+**Passo 3 — os primeiros coeficientes.** Em $x^0$ e $x^1$ só a primeira soma aparece:
+
+$$
+2a_2 = 0 \;\Rightarrow\; a_2 = 0 \qquad 6a_3 = 0 \;\Rightarrow\; a_3 = 0
+$$
+
+**Passo 4 — a recorrência**, para $n \ge 2$:
+
+$$
+a_{n+2} = -\frac{a_{n-2}}{(n+2)(n+1)}
+$$
+
+Ela pula de 4 em 4. Como $a_2 = a_3 = 0$, também zeram $a_6, a_7, a_{10}, a_{11}, \dots$
+
+| $n$ | coeficiente |
+|---|---|
+| 2 | $a_4 = -\dfrac{a_0}{4\cdot3} = -\dfrac{a_0}{12}$ |
+| 3 | $a_5 = -\dfrac{a_1}{5\cdot4} = -\dfrac{a_1}{20}$ |
+| 6 | $a_8 = -\dfrac{a_4}{8\cdot7} = \dfrac{a_0}{672}$ |
+| 7 | $a_9 = -\dfrac{a_5}{9\cdot8} = \dfrac{a_1}{1440}$ |
+
+**Passo 5 — a solução geral com os seis termos não nulos.**
+
+$$
+y = a_0 + a_1x - \frac{a_0}{12}\,x^4 - \frac{a_1}{20}\,x^5 + \frac{a_0}{672}\,x^8 + \frac{a_1}{1440}\,x^9 + \cdots
+$$
+
+**Passo 6 — as duas soluções independentes.** Separando o que multiplica $a_0$ e o que multiplica $a_1$:
+
+$$
+\boxed{y_1 = 1 - \frac{x^4}{12} + \frac{x^8}{672} - \cdots
+\qquad
+y_2 = x - \frac{x^5}{20} + \frac{x^9}{1440} - \cdots}
+$$
+
+e $y = a_0\,y_1 + a_1\,y_2$.
+</Passos>
