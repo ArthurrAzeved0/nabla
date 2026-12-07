@@ -1,0 +1,85 @@
+---
+origem: "2025.2"
+tema: "Variação de parâmetros · y'' − 9y = 9x e⁻³ˣ"
+temaId: variacao-de-parametros
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q14.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Seja a equação diferencial
+
+$$
+y'' - 9y = \frac{9x}{e^{3x}}
+$$
+
+a) Obtenha a solução homogênea associada;<br />
+b) Calcule o wronskiano de $y_1$ e $y_2$;<br />
+c) Resolva a equação diferencial por variação de parâmetros.
+
+<Gabarito>
+**a)** $y_h = c_1e^{3x} + c_2e^{-3x}$
+
+**b)** $W = -6$
+
+**c)**
+
+$$
+y(x) = c_1e^{3x} + c_2e^{-3x} - \frac14\,xe^{-3x} - \frac34\,x^2e^{-3x}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 (a) — a homogênea.** Para $y'' - 9y = 0$, tentando $y = e^{rx}$: $r^2 - 9 = 0 \Rightarrow r = \pm 3$.
+
+$$
+y_h = c_1e^{3x} + c_2e^{-3x} \qquad y_1 = e^{3x} \qquad y_2 = e^{-3x}
+$$
+
+**Passo 2 (b) — o wronskiano.**
+
+$$
+W = \begin{vmatrix} e^{3x} & e^{-3x} \\ 3e^{3x} & -3e^{-3x} \end{vmatrix} = -3 - 3 = -6
+$$
+
+**Passo 3 (c) — as derivadas dos parâmetros.** O lado direito é $g(x) = 9xe^{-3x}$ (dividir por $e^{3x}$ é multiplicar por $e^{-3x}$):
+
+$$
+u_1' = -\frac{y_2\,g}{W} = -\frac{e^{-3x}\cdot 9xe^{-3x}}{-6} = \frac32\,xe^{-6x}
+\qquad
+u_2' = \frac{y_1\,g}{W} = \frac{e^{3x}\cdot 9xe^{-3x}}{-6} = -\frac32\,x
+$$
+
+**Passo 4 — integrar.** O primeiro é por partes, com $\int xe^{-6x}\,dx = -\frac{x}{6}e^{-6x} - \frac{1}{36}e^{-6x}$:
+
+$$
+u_1 = -\frac14\,xe^{-6x} - \frac{1}{24}\,e^{-6x}
+\qquad
+u_2 = -\frac34\,x^2
+$$
+
+**Passo 5 — a particular.**
+
+$$
+y_p = u_1y_1 + u_2y_2 = -\frac14\,xe^{-3x} - \frac{1}{24}\,e^{-3x} - \frac34\,x^2e^{-3x}
+$$
+
+O termo $-\tfrac{1}{24}e^{-3x}$ já é solução da homogênea e é absorvido por $c_2$.
+
+**Passo 6 — a solução geral.**
+
+$$
+\boxed{y(x) = c_1e^{3x} + c_2e^{-3x} - \frac14\,xe^{-3x} - \frac34\,x^2e^{-3x}}
+$$
+</Passos>
