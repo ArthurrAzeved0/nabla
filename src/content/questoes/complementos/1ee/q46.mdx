@@ -1,0 +1,88 @@
+---
+origem: "2026.2"
+tema: "Fórmula de Cauchy e resíduos · Quatro integrais, cada uma com sua região"
+temaId: teorema-dos-residuos
+pontos: 3,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q46.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Calcule as integrais abaixo, descrevendo as regiões de integração e justificando os passos.
+
+$$
+\text{i)}\ \oint_{\gamma:|z|=1{,}5}\frac{z^2 + 1}{(z-2)(z+1)}\,dz
+\qquad
+\text{ii)}\ \oint_{\gamma:|z|=3}\frac{e^{z^2}\cos z}{z - i}\,dz
+$$
+
+$$
+\text{iii)}\ \oint_{\gamma:|z|=2}\frac{z\,dz}{z^2 + 1}
+\qquad
+\text{iv)}\ \frac{1}{2\pi i}\oint_{\gamma:|z|=1}\frac{e^z}{z}\,dz
+$$
+
+<Gabarito>
+**i)** $-\dfrac{4\pi i}{3}$ (só $z = -1$ dentro). **ii)** $\dfrac{2\pi i\cosh 1}{e}$. **iii)** $2\pi i$ (os dois polos dentro). **iv)** $1$.
+</Gabarito>
+
+<Passos>
+Todas as curvas são círculos centrados na origem, percorridos no sentido anti-horário. Em cada uma, a primeira pergunta é **quais singularidades estão dentro**.
+
+**i) Região: o disco $|z| \le 1{,}5$.** Polos em $z = 2$ e $z = -1$.
+
+- $|2| = 2 > 1{,}5$: **fora**, não conta;
+- $|-1| = 1 \lt 1{,}5$: **dentro**.
+
+Resíduo no polo simples $z = -1$, tampando o $(z + 1)$:
+
+$$
+\operatorname{Res}_{z=-1} = \frac{(-1)^2 + 1}{-1 - 2} = \frac{2}{-3} = -\frac23
+\qquad\Longrightarrow\qquad
+\oint = 2\pi i\left(-\frac23\right) = -\frac{4\pi i}{3}
+$$
+
+**ii) Região: o disco $|z| \le 3$.** O numerador $g(z) = e^{z^2}\cos z$ é inteiro; o único problema é $z = i$, com $|i| = 1 \lt 3$: dentro. É a fórmula integral de Cauchy:
+
+$$
+\oint\frac{g(z)}{z - i}\,dz = 2\pi i\,g(i) = 2\pi i\,e^{i^2}\cos i = 2\pi i\,e^{-1}\cosh 1 = \frac{2\pi i\cosh 1}{e}
+$$
+
+usando $\cos(iy) = \cosh y$.
+
+**iii) Região: o disco $|z| \le 2$.** $z^2 + 1 = (z - i)(z + i)$, polos em $\pm i$, os dois com módulo $1 \lt 2$: **os dois dentro**. Pelo atalho $g(a)/h'(a)$, com $h' = 2z$:
+
+$$
+\operatorname{Res}_{z=i} = \frac{i}{2i} = \frac12
+\qquad
+\operatorname{Res}_{z=-i} = \frac{-i}{-2i} = \frac12
+\qquad\Longrightarrow\qquad
+\oint = 2\pi i\left(\frac12 + \frac12\right) = 2\pi i
+$$
+
+**iv) Região: o disco $|z| \le 1$.** $e^z$ é inteira e $z = 0$ está dentro. Fórmula de Cauchy com $g = e^z$ e $a = 0$:
+
+$$
+\oint\frac{e^z}{z}\,dz = 2\pi i\,e^0 = 2\pi i
+\qquad\Longrightarrow\qquad
+\frac{1}{2\pi i}\oint\frac{e^z}{z}\,dz = 1
+$$
+
+O $\frac{1}{2\pi i}$ na frente já cancela o $2\pi i$ da fórmula.
+
+<Caixa tipo="macete" rotulo="iii contra dz/(z² + 1)">
+
+Com o mesmo círculo, $\oint\frac{dz}{z^2+1}$ dá **zero**, porque os resíduos $\frac{1}{2i}$ e $-\frac{1}{2i}$ se cancelam. Com $z$ no numerador, os dois viram $\frac12$ e se **somam**. O que decide é o numerador avaliado em cada polo.
+
+</Caixa>
+</Passos>
