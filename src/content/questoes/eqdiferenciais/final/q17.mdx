@@ -1,0 +1,82 @@
+---
+origem: "2024.2"
+tema: "Sistema · autovalores reais com condição inicial"
+temaId: sistemas-autovalores-reais
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q17.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Encontre a solução $(x_1(t),\ x_2(t))$ do sistema de equações diferenciais
+
+$$
+\begin{cases} x_1'(t) = x_1(t) + 2x_2(t) \\ x_2'(t) = 3x_1(t) + 2x_2(t) \end{cases}
+$$
+
+satisfazendo as condições $x_1(0) = 0$ e $x_2(0) = -4$.
+
+<Gabarito>
+$\lambda_1 = -1$, $\vec V_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$; $\lambda_2 = 4$, $\vec V_2 = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$; $c_1 = \tfrac85$, $c_2 = -\tfrac45$
+
+$$
+x_1(t) = \frac85\,e^{-t} - \frac85\,e^{4t}
+\qquad
+x_2(t) = -\frac85\,e^{-t} - \frac{12}{5}\,e^{4t}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — forma matricial.**
+
+$$
+X' = AX \qquad A = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}
+$$
+
+**Passo 2 — os autovalores.**
+
+$$
+\det(A - \lambda I) = (1 - \lambda)(2 - \lambda) - 6 = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1) = 0
+$$
+
+$\lambda_1 = -1$ e $\lambda_2 = 4$: reais e distintos.
+
+**Passo 3 — os autovetores.**
+
+Para $\lambda_1 = -1$: $(A + I)V = 0 \Rightarrow 2v_1 + 2v_2 = 0 \Rightarrow v_2 = -v_1$, e $\vec V_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+
+Para $\lambda_2 = 4$: $(A - 4I)V = 0 \Rightarrow -3v_1 + 2v_2 = 0 \Rightarrow v_2 = \tfrac32 v_1$, e $\vec V_2 = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$.
+
+**Passo 4 — a solução geral.**
+
+$$
+X(t) = c_1\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t} + c_2\begin{pmatrix} 2 \\ 3 \end{pmatrix}e^{4t}
+$$
+
+**Passo 5 — as condições iniciais.** Em $t = 0$ as exponenciais valem 1:
+
+$$
+\begin{cases} c_1 + 2c_2 = 0 \\ -c_1 + 3c_2 = -4 \end{cases}
+\;\Rightarrow\; 5c_2 = -4 \;\Rightarrow\; c_2 = -\frac45, \quad c_1 = \frac85
+$$
+
+**Passo 6 — a solução.**
+
+$$
+\boxed{x_1(t) = \frac85\,e^{-t} - \frac85\,e^{4t}
+\qquad
+x_2(t) = -\frac85\,e^{-t} - \frac{12}{5}\,e^{4t}}
+$$
+
+Conferindo em $t = 0$: $x_1(0) = 0$ e $x_2(0) = -\tfrac85 - \tfrac{12}{5} = -4$.
+</Passos>
