@@ -1,0 +1,87 @@
+---
+origem: "2023.2"
+tema: "Equação homogênea · substituição y = vx"
+temaId: substituicoes
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q24.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Considere a EDO
+
+$$
+(2x^2y + y^3)\,dx + (xy^2 - 2x^3)\,dy = 0
+$$
+
+Determine a solução geral.
+
+<Gabarito>
+$M$ e $N$ homogêneas de grau 3; com $y = vx$: $\dfrac{dx}{x} + \dfrac{v^2 - 2}{2v^3}\,dv = 0$
+
+$$
+\ln|xy| + \frac{x^2}{y^2} = C
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — reconhecer.** Todos os termos de $M = 2x^2y + y^3$ e de $N = xy^2 - 2x^3$ têm grau 3: a equação é **homogênea**. A troca é $y = vx$, $dy = v\,dx + x\,dv$.
+
+**Passo 2 — substituir.**
+
+$$
+(2x^3v + x^3v^3)\,dx + (x^3v^2 - 2x^3)(v\,dx + x\,dv) = 0
+$$
+
+Dividindo por $x^3$:
+
+$$
+(2v + v^3)\,dx + (v^2 - 2)(v\,dx + x\,dv) = 0
+$$
+
+**Passo 3 — juntar os $dx$.**
+
+$$
+(2v + v^3 + v^3 - 2v)\,dx + x\,(v^2 - 2)\,dv = 0
+\;\Rightarrow\;
+2v^3\,dx + x\,(v^2 - 2)\,dv = 0
+$$
+
+**Passo 4 — separar.** Dividindo por $2v^3x$:
+
+$$
+\frac{dx}{x} + \frac{v^2 - 2}{2v^3}\,dv = 0
+\qquad
+\frac{v^2 - 2}{2v^3} = \frac{1}{2v} - \frac{1}{v^3}
+$$
+
+**Passo 5 — integrar.**
+
+$$
+\ln|x| + \frac12\ln|v| + \frac{1}{2v^2} = C_1
+$$
+
+**Passo 6 — voltar com $v = y/x$.** Multiplicando por 2:
+
+$$
+2\ln|x| + \ln\left|\frac{y}{x}\right| + \frac{x^2}{y^2} = C
+\;\Rightarrow\;
+\boxed{\ln|xy| + \frac{x^2}{y^2} = C}
+$$
+
+<Caixa tipo="dica">
+
+No Passo 4 dividimos por $v^3$, o que exclui $v = 0$. E $y = 0$ também resolve a equação original: com $y = 0$, $M = 0$ e $dy = 0$. É uma solução a mais, que a fórmula geral não inclui.
+
+</Caixa>
+</Passos>
