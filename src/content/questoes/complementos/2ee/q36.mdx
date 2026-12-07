@@ -1,0 +1,79 @@
+---
+origem: "2026.2"
+tema: "Fourier · Série de e^(r cos θ) cos(r sen θ) pela exponencial complexa"
+temaId: coeficientes-de-fourier
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q36.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Calcule a série de Fourier de
+
+$$
+f(\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta)
+$$
+
+vista como periódica, de período $2\pi$, no intervalo $[-\pi,\pi]$.
+
+<Gabarito>
+$a_0 = 2$, $a_n = \dfrac{r^n}{n!}$, $b_n = 0$
+
+$$
+f(\theta) = 1 + \sum_{n=1}^{\infty}\frac{r^n}{n!}\cos(n\theta)
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — não integrar.** Pela definição, $a_n = \frac1\pi\int_{-\pi}^{\pi} e^{r\cos\theta}\cos(r\operatorname{sen}\theta)\cos(n\theta)\,d\theta$, uma integral sem primitiva elementar. O caminho é reconhecer $f$ como a parte real de uma exponencial complexa.
+
+**Passo 2 — a fórmula de Euler.** Com $z = re^{i\theta} = r\cos\theta + i\,r\operatorname{sen}\theta$:
+
+$$
+e^{z} = e^{r\cos\theta}\,e^{i\,r\operatorname{sen}\theta}
+= e^{r\cos\theta}\big[\cos(r\operatorname{sen}\theta) + i\operatorname{sen}(r\operatorname{sen}\theta)\big]
+$$
+
+A parte real é exatamente a $f$ do enunciado:
+
+$$
+f(\theta) = \operatorname{Re}\,e^{re^{i\theta}}
+$$
+
+**Passo 3 — a série de Maclaurin.** $e^z = \sum_{n\ge0} z^n/n!$ vale para todo $z$ complexo. Com $z^n = r^ne^{in\theta}$:
+
+$$
+e^{re^{i\theta}} = \sum_{n=0}^{\infty}\frac{r^n}{n!}\,e^{in\theta}
+= \sum_{n=0}^{\infty}\frac{r^n}{n!}\big[\cos(n\theta) + i\operatorname{sen}(n\theta)\big]
+$$
+
+**Passo 4 — tomar a parte real.**
+
+$$
+f(\theta) = \sum_{n=0}^{\infty}\frac{r^n}{n!}\cos(n\theta) = 1 + \sum_{n=1}^{\infty}\frac{r^n}{n!}\cos(n\theta)
+$$
+
+O termo $n = 0$ vale $\frac{r^0}{0!}\cos 0 = 1$.
+
+**Passo 5 — por que isso já é a série de Fourier.** A série converge uniformemente em $[-\pi,\pi]$, porque $\left|\frac{r^n}{n!}\cos n\theta\right| \le \frac{|r|^n}{n!}$ e $\sum |r|^n/n! = e^{|r|}$. Uma série trigonométrica uniformemente convergente é a série de Fourier da sua soma, então os coeficientes se leem direto:
+
+$$
+\boxed{\frac{a_0}{2} = 1 \;(a_0 = 2), \qquad a_n = \frac{r^n}{n!}, \qquad b_n = 0}
+$$
+
+<Caixa tipo="dica" rotulo="Por que não há senos">
+
+O item b pede para mostrar que $f$ é par, e isso já zera todos os $b_n$ antes de qualquer conta. A exponencial complexa confirma: a parte com senos ficou toda na parte **imaginária**, que foi descartada.
+
+</Caixa>
+</Passos>
