@@ -1,0 +1,87 @@
+---
+origem: "2024.2"
+tema: "Pontos singulares · um regular e um irregular"
+temaId: frobenius
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q19.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Dada a equação
+
+$$
+(x - 2)^2(x + 2)\,y'' + 2xy' + 3(x - 2)\,y = 0
+$$
+
+determine:
+
+a) (0,5 ponto) todos os pontos singulares regulares;<br />
+b) (1,0 ponto) a equação indicial;<br />
+c) (1,0 ponto) os expoentes na singularidade (raízes indiciais) para cada ponto singular regular.
+
+<Gabarito>
+**a)** Só $x = -2$. O ponto $x = 2$ é singular **irregular**.
+
+**b)** Em $x = -2$: $r(r-1) - \tfrac14\,r = 0$, ou seja, $r^2 - \tfrac54\,r = 0$.
+
+**c)** $r_1 = \tfrac54$, $r_2 = 0$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — forma padrão.** Dividindo por $(x - 2)^2(x + 2)$ e simplificando o $(x - 2)$ de $Q$:
+
+$$
+P(x) = \frac{2x}{(x - 2)^2(x + 2)} \qquad Q(x) = \frac{3}{(x - 2)(x + 2)}
+$$
+
+O coeficiente de $y''$ zera em $x = 2$ e $x = -2$: são os pontos singulares.
+
+**Passo 2 — $x = 2$.**
+
+$$
+(x - 2)\,P(x) = \frac{2x}{(x - 2)(x + 2)} \xrightarrow{x\to 2} \frac{4}{0\cdot 4} \to \infty
+$$
+
+O limite não existe, e basta isso: **$x = 2$ é singular irregular** e fica fora dos itens b e c.
+
+**Passo 3 — $x = -2$.**
+
+$$
+p_0 = \lim_{x\to -2}(x + 2)\,P(x) = \lim_{x\to -2}\frac{2x}{(x - 2)^2} = \frac{-4}{16} = -\frac14
+$$
+
+$$
+q_0 = \lim_{x\to -2}(x + 2)^2\,Q(x) = \lim_{x\to -2}\frac{3\,(x + 2)}{x - 2} = 0
+$$
+
+Os dois limites existem: **$x = -2$ é singular regular** (item a).
+
+**Passo 4 (b) — a equação indicial.** $r(r-1) + p_0\,r + q_0 = 0$:
+
+$$
+r(r-1) - \frac14\,r = 0 \;\Rightarrow\; r^2 - \frac54\,r = 0
+$$
+
+**Passo 5 (c) — os expoentes.**
+
+$$
+r\left(r - \frac54\right) = 0 \;\Rightarrow\; \boxed{r_1 = \tfrac54, \quad r_2 = 0}
+$$
+
+<Caixa tipo="dica">
+
+Em $x = 2$ o fator $(x - 2)$ aparece **ao quadrado** no coeficiente de $y''$, mas só **uma vez** cancela em $(x - 2)P$. Quando a potência no denominador de $P$ passa de 1, ou a de $Q$ passa de 2, o ponto é irregular.
+
+</Caixa>
+</Passos>
