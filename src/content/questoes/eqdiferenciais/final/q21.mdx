@@ -1,0 +1,65 @@
+---
+origem: "2023.2"
+tema: "Cauchy-Euler · raízes reais negativas"
+temaId: cauchy-euler
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q21.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Determine a solução geral da equação diferencial
+
+$$
+x^2y'' + 4xy' + 2y = 0
+$$
+
+válida em qualquer intervalo que não inclua o ponto singular.
+
+<Gabarito>
+$r(r-1) + 4r + 2 = 0 \Rightarrow r_1 = -1,\ r_2 = -2$
+
+$$
+y = c_1x^{-1} + c_2x^{-2}, \qquad x \neq 0
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — reconhecer a equação.** Cada derivada vem multiplicada pela potência de $x$ da mesma ordem: é **Cauchy-Euler**, e o único ponto singular é $x = 0$, onde o coeficiente de $y''$ zera. A tentativa é $y = x^r$.
+
+**Passo 2 — substituir.** Com $y' = rx^{r-1}$ e $y'' = r(r-1)x^{r-2}$:
+
+$$
+r(r-1)x^r + 4rx^r + 2x^r = x^r\big[r(r-1) + 4r + 2\big] = 0
+$$
+
+**Passo 3 — a equação auxiliar.**
+
+$$
+r^2 + 3r + 2 = 0 \;\Rightarrow\; (r + 1)(r + 2) = 0 \;\Rightarrow\; r_1 = -1,\ r_2 = -2
+$$
+
+**Passo 4 —** Raízes reais e distintas:
+
+$$
+\boxed{y = c_1x^{-1} + c_2x^{-2} = \frac{c_1}{x} + \frac{c_2}{x^2}}
+$$
+
+válida em $x > 0$ ou em $x \lt 0$.
+
+<Caixa tipo="dica">
+
+Para $x \lt 0$ a forma geral troca $x^r$ por $|x|^r$, mas aqui as potências são inteiras: $|x|^{-1} = -x^{-1}$ e $|x|^{-2} = x^{-2}$, e o sinal é absorvido pela constante. Por isso a mesma fórmula serve dos dois lados do zero.
+
+</Caixa>
+</Passos>
