@@ -1,0 +1,117 @@
+---
+origem: "2026.2"
+tema: "Colisão elástica · Duas partículas num plano inclinado liso"
+temaId: colisao
+pontos: 3,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q36.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Um plano, perfeitamente liso, é inclinado em relação à horizontal. Em $t = 0$, duas partículas, $A$ e $B$, de massas iguais, são colocadas, respectivamente, na base e no topo desse plano, e passam a se movimentar de acordo com as funções horárias
+
+$$
+S_A = -2 + 6t - 2{,}5t^2 \qquad S_B = 4 - 2{,}5t^2
+$$
+
+escritas em relação à origem dos espaços ($0$) e em unidades do SI, conforme a figura.
+
+<Figura>
+  <svg viewBox="0 0 340 170" role="img" aria-label="Plano inclinado com a partícula A na base, a origem 0 no meio da rampa e a partícula B no topo">
+    <line x1="20" y1="140" x2="320" y2="140" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="214" y="156" font-size="9" fill="var(--ink-3)">horizontal de referência</text>
+    <line x1="40" y1="140" x2="290" y2="30" stroke="var(--ink-2)" stroke-width="2.5"/>
+    <path d="M 75 140 A 35 35 0 0 0 72 126" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="80" y="134" font-size="10" fill="var(--ink-3)">θ</text>
+    <circle cx="48" cy="129" r="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="45" y="132" font-size="9" fill="var(--accent)">A</text>
+    <text x="32" y="160" font-size="9" fill="var(--ink-3)">−2 m</text>
+    <line x1="123" y1="98" x2="129" y2="111" stroke="var(--ink-2)" stroke-width="1.2"/>
+    <text x="128" y="124" font-size="10" fill="var(--ink-2)">0</text>
+    <circle cx="283" cy="25" r="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="280" y="28" font-size="9" fill="var(--warn)">B</text>
+    <text x="296" y="42" font-size="9" fill="var(--ink-3)">4 m</text>
+  </svg>
+  <figcaption>
+
+O eixo $S$ corre ao longo da rampa, positivo para cima, com a origem $0$ a $2\ \mathrm{m}$ da base. $A$ parte da base subindo; $B$ parte do repouso no topo.
+
+  </figcaption>
+</Figura>
+
+Em determinado instante, $A$ e $B$ sofrem uma colisão perfeitamente elástica. Determine a altura vertical máxima que $B$ atinge, após a colisão, medida em metros em relação à horizontal de referência. Adote $g = 10\ \mathrm{m/s^2}$.
+
+<Gabarito>
+Encontro em $t = 1\ \mathrm{s}$, em $S = 1{,}5\ \mathrm{m}$; $v_A = 1$ e $v_B = -5\ \mathrm{m/s}$, que se trocam na colisão. $B$ sobe mais $0{,}1\ \mathrm{m}$ e $\operatorname{sen}\theta = \frac12$:
+
+$$
+h = (2 + 1{,}5 + 0{,}1)\cdot\frac12 = 1{,}8\ \mathrm{m}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — ler as funções horárias.** Comparando com $S = S_0 + v_0t + \frac{a}{2}t^2$:
+
+- $A$: $S_0 = -2\ \mathrm{m}$, $v_0 = 6\ \mathrm{m/s}$, $a = -5\ \mathrm{m/s^2}$, e $v_A = 6 - 5t$;
+- $B$: $S_0 = 4\ \mathrm{m}$, parte do repouso, $a = -5\ \mathrm{m/s^2}$, e $v_B = -5t$.
+
+As duas têm a mesma aceleração, $-5\ \mathrm{m/s^2}$ ao longo da rampa: é a gravidade puxando rampa abaixo, já que o plano é liso.
+
+**Passo 2 — o encontro.** $S_A = S_B$:
+
+$$
+-2 + 6t - 2{,}5t^2 = 4 - 2{,}5t^2 \;\Rightarrow\; 6t = 6 \;\Rightarrow\; t = 1\ \mathrm{s}
+\qquad
+S = 4 - 2{,}5 = 1{,}5\ \mathrm{m}
+$$
+
+**Passo 3 — as velocidades no choque.**
+
+$$
+v_A(1) = 6 - 5 = 1\ \mathrm{m/s}
+\qquad
+v_B(1) = -5\ \mathrm{m/s}
+$$
+
+**Passo 4 — a colisão.** Massas iguais e choque perfeitamente elástico ($e = 1$): as velocidades **se trocam**. Depois do choque, $v_B' = 1\ \mathrm{m/s}$ (subindo) e $v_A' = -5\ \mathrm{m/s}$.
+
+**Passo 5 — quanto $B$ ainda sobe.** Torricelli, com $a = -5\ \mathrm{m/s^2}$ até parar:
+
+$$
+0 = 1^2 + 2(-5)\,\Delta S \;\Rightarrow\; \Delta S = 0{,}1\ \mathrm{m}
+$$
+
+**Passo 6 — o comprimento de rampa até o ponto mais alto.** Da base ($S = -2$) até o ponto de parada ($S = 1{,}5 + 0{,}1 = 1{,}6$):
+
+$$
+L = 2 + 1{,}5 + 0{,}1 = 3{,}6\ \mathrm{m}
+$$
+
+**Passo 7 — o ângulo da rampa.** Num plano liso a aceleração ao longo da rampa é $g\operatorname{sen}\theta$:
+
+$$
+5 = 10\operatorname{sen}\theta \;\Rightarrow\; \operatorname{sen}\theta = \frac12
+$$
+
+**Passo 8 — a altura.**
+
+$$
+\boxed{h = L\operatorname{sen}\theta = 3{,}6\cdot\frac12 = 1{,}8\ \mathrm{m}}
+$$
+
+<Caixa tipo="dica" rotulo="Por que as velocidades se trocam">
+
+Conservação do momento com massas iguais dá $v_A + v_B = v_A' + v_B'$, e o choque perfeitamente elástico dá $v_B' - v_A' = -(v_B - v_A)$. A única solução é $v_A' = v_B$ e $v_B' = v_A$.
+
+</Caixa>
+</Passos>
