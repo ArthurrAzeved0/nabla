@@ -1,0 +1,55 @@
+---
+origem: "2026.2"
+tema: "Paridade · e^(r cos θ) cos(r sen θ) é par"
+temaId: funcao-par-e-impar
+pontos: 1,0 pt
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q37.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Mostre que $f(\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta)$ é uma função par de $\theta$.
+
+<Gabarito>
+$$
+f(-\theta) = e^{r\cos(-\theta)}\cos\big(r\operatorname{sen}(-\theta)\big) = e^{r\cos\theta}\cos(-r\operatorname{sen}\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = f(\theta)
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — o que é preciso mostrar.** $f$ é par quando $f(-\theta) = f(\theta)$ para todo $\theta$.
+
+**Passo 2 — trocar $\theta$ por $-\theta$.**
+
+$$
+f(-\theta) = e^{r\cos(-\theta)}\cos\big(r\operatorname{sen}(-\theta)\big)
+$$
+
+**Passo 3 — usar a paridade do cosseno e do seno.** $\cos(-\theta) = \cos\theta$ (par) e $\operatorname{sen}(-\theta) = -\operatorname{sen}\theta$ (ímpar):
+
+$$
+f(-\theta) = e^{r\cos\theta}\cos(-r\operatorname{sen}\theta)
+$$
+
+**Passo 4 — o cosseno de fora também é par.** $\cos(-r\operatorname{sen}\theta) = \cos(r\operatorname{sen}\theta)$:
+
+$$
+\boxed{f(-\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = f(\theta)}
+$$
+
+<Caixa tipo="dica">
+
+O sinal que o seno deixa sair de dentro é "engolido" pelo cosseno de fora. Se a função fosse $e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta)$, o sinal sobreviveria e ela seria **ímpar**: é a parte imaginária de $e^{re^{i\theta}}$, que tem só senos.
+
+</Caixa>
+</Passos>
