@@ -1,0 +1,69 @@
+---
+origem: "2025.2"
+tema: "Frobenius · raízes indiciais em x = 0"
+temaId: frobenius
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q13.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Determine as raízes indiciais da equação
+
+$$
+2xy'' + (1 + x)\,y' + y = 0
+$$
+
+<Gabarito>
+$p_0 = \tfrac12$, $q_0 = 0$
+
+$$
+r(r-1) + \tfrac12\,r = 0 \;\Rightarrow\; r_1 = \tfrac12, \quad r_2 = 0
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — forma padrão.** Dividindo por $2x$:
+
+$$
+y'' + \frac{1 + x}{2x}\,y' + \frac{1}{2x}\,y = 0
+\qquad
+P(x) = \frac{1 + x}{2x} \qquad Q(x) = \frac{1}{2x}
+$$
+
+Os dois explodem em $x = 0$: esse é o ponto singular.
+
+**Passo 2 — os limites.**
+
+$$
+p_0 = \lim_{x\to 0} x\,P(x) = \lim_{x\to 0}\frac{1 + x}{2} = \frac12
+\qquad
+q_0 = \lim_{x\to 0} x^2\,Q(x) = \lim_{x\to 0}\frac{x}{2} = 0
+$$
+
+Os dois existem, então $x = 0$ é **singular regular** e o método de Frobenius vale.
+
+**Passo 3 — a equação indicial.** $r(r-1) + p_0\,r + q_0 = 0$:
+
+$$
+r^2 - r + \frac12\,r = r^2 - \frac12\,r = r\left(r - \frac12\right) = 0
+\;\Rightarrow\;
+\boxed{r_1 = \tfrac12, \quad r_2 = 0}
+$$
+
+<Caixa tipo="dica">
+
+As raízes diferem por $\tfrac12$, que não é inteiro: as duas dão soluções em série independentes, $y_1 = \sum a_n x^{n + 1/2}$ e $y_2 = \sum b_n x^n$, sem termo com logaritmo.
+
+</Caixa>
+</Passos>
