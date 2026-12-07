@@ -1,0 +1,95 @@
+---
+origem: "2026.2"
+tema: "Cauchy-Riemann · Escoamento em torno de um cilindro, w = U(z + R²/z)"
+temaId: cauchy-riemann
+pontos: 1,0 pt
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q47.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Um modelo clássico de escoamento laminar bidimensional, incompressível e irrotacional, o mesmo que, pela transformação de Joukowski, gera o perfil de um aerofólio, descreve localmente o fluxo sobre a seção de uma asa dianteira de Fórmula 1. O escoamento potencial ao redor de um cilindro de raio $R > 0$ é dado pelo potencial complexo
+
+$$
+w(z) = U\left(z + \frac{R^2}{z}\right), \qquad U > 0
+$$
+
+em que $U$ é a velocidade do escoamento incidente (m/s), $R$ é um parâmetro geométrico ligado à espessura do perfil (m) e $z = x + iy$, com $z \neq 0$.
+
+1. Escreva $w(z) = \varphi(x,y) + i\,\psi(x,y)$, explicitando o potencial de velocidade $\varphi$ e a função de corrente $\psi$.
+2. Verifique que $\varphi$ e $\psi$ satisfazem as equações de Cauchy-Riemann em $\mathbb{C}\setminus\{0\}$. O que isso implica sobre $w$?
+3. Calcule a velocidade complexa $\dfrac{dw}{dz}$ e o módulo da velocidade $|V|$ num ponto genérico.
+
+<Gabarito>
+**1.** $\varphi = Ux\left(1 + \dfrac{R^2}{x^2 + y^2}\right)$, $\quad\psi = Uy\left(1 - \dfrac{R^2}{x^2 + y^2}\right)$
+
+**2.** $\varphi_x = \psi_y$ e $\varphi_y = -\psi_x$ fora da origem: $w$ é analítica em $\mathbb{C}\setminus\{0\}$.
+
+**3.** $\dfrac{dw}{dz} = U\left(1 - \dfrac{R^2}{z^2}\right)$, $\quad|V| = U\left|1 - \dfrac{R^2}{z^2}\right|$; no cilindro, $|V| = 2U|\operatorname{sen}\theta|$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — separar $\frac1z$.** Multiplicando em cima e embaixo pelo conjugado, com $\rho = x^2 + y^2$:
+
+$$
+\frac{R^2}{z} = \frac{R^2\,\bar z}{z\bar z} = \frac{R^2(x - iy)}{\rho}
+$$
+
+**Passo 2 (item 1) — a parte real e a imaginária.**
+
+$$
+w = U\left(x + \frac{R^2x}{\rho}\right) + i\,U\left(y - \frac{R^2y}{\rho}\right)
+\qquad\Longrightarrow\qquad
+\varphi = Ux\left(1 + \frac{R^2}{\rho}\right),
+\quad
+\psi = Uy\left(1 - \frac{R^2}{\rho}\right)
+$$
+
+Em polares, $z = re^{i\theta}$: $\varphi = U\left(r + \frac{R^2}{r}\right)\cos\theta$ e $\psi = U\left(r - \frac{R^2}{r}\right)\operatorname{sen}\theta$. Em $r = R$ fica $\psi = 0$: o próprio cilindro é uma linha de corrente, a parede por onde o fluido escorrega.
+
+**Passo 3 (item 2) — Cauchy-Riemann.** Com $\partial\rho/\partial x = 2x$ e $\partial\rho/\partial y = 2y$:
+
+$$
+\varphi_x = U\left(1 + R^2\,\frac{y^2 - x^2}{\rho^2}\right)
+\qquad
+\psi_y = U\left(1 + R^2\,\frac{y^2 - x^2}{\rho^2}\right)
+$$
+
+$$
+\varphi_y = -U\,\frac{2R^2xy}{\rho^2}
+\qquad
+\psi_x = U\,\frac{2R^2xy}{\rho^2}
+$$
+
+$\varphi_x = \psi_y$ e $\varphi_y = -\psi_x$ em todo ponto com $\rho \neq 0$, e as parciais são contínuas ali. Então **$w$ é analítica em $\mathbb{C}\setminus\{0\}$**. Fisicamente: $\varphi$ e $\psi$ são harmônicas, o que é o escoamento ser **irrotacional** e **incompressível**.
+
+**Passo 4 (item 3) — a velocidade complexa.** Derivando em $z$ com as regras do Cálculo 1:
+
+$$
+\boxed{\frac{dw}{dz} = U\left(1 - \frac{R^2}{z^2}\right)}
+$$
+
+Ela vale $u - iv$, onde $(u, v) = (\varphi_x, \varphi_y)$ é o vetor velocidade: o **conjugado** do vetor. O módulo não muda com a conjugação:
+
+$$
+\boxed{|V| = \left|\frac{dw}{dz}\right| = U\left|1 - \frac{R^2}{z^2}\right|}
+$$
+
+**Leitura física.** Longe do cilindro, $\frac{R^2}{z^2} \to 0$ e $|V| \to U$: o escoamento não perturbado. Sobre o cilindro, $z = Re^{i\theta}$:
+
+$$
+|V| = U\left|1 - e^{-2i\theta}\right| = 2U|\operatorname{sen}\theta|
+$$
+
+zero em $\theta = 0$ e $\theta = \pi$ (os pontos de estagnação, na frente e atrás) e máximo $2U$ no topo e na base.
+</Passos>
