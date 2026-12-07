@@ -1,0 +1,45 @@
+---
+origem: "2026.2"
+tema: "Harmônicas · u = xy é harmônica?"
+temaId: conjugada-harmonica
+pontos: 0,5 pt
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q43.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Suponha que a parte real de uma função $f(z)$ seja $u(x,y) = xy$. Verifique se $u(x,y)$ é harmônica.
+
+<Gabarito>
+$u_{xx} = 0$ e $u_{yy} = 0$, então $u_{xx} + u_{yy} = 0$ em todo o plano: $u$ é **harmônica**.
+</Gabarito>
+
+<Passos>
+**Passo 1 — o que é ser harmônica.** $u$ (com derivadas segundas contínuas) é harmônica quando satisfaz a equação de Laplace, $u_{xx} + u_{yy} = 0$.
+
+**Passo 2 — derivar.**
+
+$$
+u_x = y,\quad u_{xx} = 0
+\qquad\qquad
+u_y = x,\quad u_{yy} = 0
+$$
+
+**Passo 3 — testar Laplace.**
+
+$$
+\boxed{u_{xx} + u_{yy} = 0 + 0 = 0}
+$$
+
+em todo ponto do plano: $u = xy$ é harmônica. $u$ é polinômio, então as derivadas segundas são contínuas.
+</Passos>
