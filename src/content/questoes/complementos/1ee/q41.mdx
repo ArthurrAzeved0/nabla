@@ -1,0 +1,59 @@
+---
+origem: "2026.2"
+tema: "Analiticidade e período · e^z por Cauchy-Riemann, e o período 2πi"
+temaId: periodicidade-da-exponencial
+pontos: 1,0 pt
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q41.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Mostre que $f(z) = e^z$ é analítica e periódica de período $2\pi i$.
+
+<Gabarito>
+$u = e^x\cos y$, $v = e^x\operatorname{sen} y$: $u_x = v_y = e^x\cos y$ e $u_y = -v_x = -e^x\operatorname{sen} y$ em todo o plano, com parciais contínuas, então $e^z$ é analítica em $\mathbb{C}$ (inteira).
+
+$$
+e^{z + 2\pi i} = e^z\,e^{2\pi i} = e^z(\cos 2\pi + i\operatorname{sen} 2\pi) = e^z
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — separar $u$ e $v$.** Com $z = x + iy$ e a fórmula de Euler:
+
+$$
+e^z = e^{x}e^{iy} = e^x\cos y + i\,e^x\operatorname{sen} y
+\qquad
+u = e^x\cos y, \quad v = e^x\operatorname{sen} y
+$$
+
+**Passo 2 — as quatro parciais.**
+
+$$
+u_x = e^x\cos y \qquad u_y = -e^x\operatorname{sen} y \qquad v_x = e^x\operatorname{sen} y \qquad v_y = e^x\cos y
+$$
+
+**Passo 3 — Cauchy-Riemann.** $u_x = v_y$ e $u_y = -v_x$ valem em **todo** ponto, e as quatro parciais são contínuas. Então $e^z$ é analítica no plano inteiro, e $f'(z) = u_x + i\,v_x = e^x\cos y + i\,e^x\operatorname{sen} y = e^z$.
+
+**Passo 4 — o período.** Somar $2\pi i$ a $z$ não muda a parte real e soma $2\pi$ ao ângulo:
+
+$$
+\boxed{e^{z + 2\pi i} = e^z\,e^{2\pi i} = e^z(\cos 2\pi + i\operatorname{sen} 2\pi) = e^z\cdot 1 = e^z}
+$$
+
+<Caixa tipo="dica" rotulo="Por que isso importa">
+
+É esse período que faz o logaritmo complexo ter infinitos valores: se $e^{z} = w$, então $e^{z + 2k\pi i} = w$ também, e daí vem o $+2k\pi i$ de $\log w$.
+
+</Caixa>
+</Passos>
