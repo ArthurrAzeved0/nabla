@@ -9,6 +9,7 @@ unidades:
       - { id: ed-lineares, titulo: "Lineares de 1ª ordem (fator integrante)" }
       - { id: ed-exatas, titulo: "Equações exatas" }
       - { id: ed-bernoulli, titulo: "Equação de Bernoulli" }
+      - { id: ed-substituicoes, titulo: "Substituições: homogêneas e y' = f(ax + by + c)" }
       - { id: ed-aplicacoes1, titulo: "Aplicações de 1ª ordem" }
       - { id: ed-homogenea, titulo: "2ª ordem homogênea e equação característica" }
       - { id: ed-wronskiano, titulo: "Wronskiano, Abel e redução de ordem" }
@@ -306,7 +307,100 @@ No 1º EE 2025.1 a Bernoulli veio "de trás para frente": $y - y' = 3y^3e^{-2x}$
 
 </Topico>
 
-<Topico id="ed-aplicacoes1" num="06" titulo="Aplicações de 1ª ordem">
+<Topico id="ed-substituicoes" num="06" titulo="Substituições: equações homogêneas e y' = f(ax + by + c)">
+
+### A ideia
+
+Algumas equações de 1ª ordem não são separáveis, nem lineares, nem exatas, mas **viram separáveis** depois de uma troca de variável bem escolhida. A Bernoulli da seção anterior já era isso. Aqui vão as outras duas trocas que caem em prova, e o que denuncia cada uma é a **cara do lado direito**:
+
+- tudo escrito em função de $y/x$ → troque $y = vx$;
+- aparece sempre a mesma combinação $ax + by$ → troque $u = ax + by + c$.
+
+### Caso 1 — equação homogênea: $y = vx$
+
+Uma função $M(x, y)$ é **homogênea de grau $n$** quando trocar $x \to tx$ e $y \to ty$ só faz sair um $t^n$ na frente: $M(tx, ty) = t^n M(x, y)$. Por exemplo, $2x^2y + y^3$ é de grau 3, porque cada termo tem grau total 3.
+
+Se em $M\,dx + N\,dy = 0$ as duas funções são homogêneas **do mesmo grau**, a equação é homogênea, e dá para escrever $y' = F(y/x)$. A troca que resolve é:
+
+<Formula rotulo="Substituição na homogênea">
+
+$$
+y = vx \qquad dy = v\,dx + x\,dv \qquad\Longrightarrow\qquad \text{separável em } x \text{ e } v
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $v = y/x$ — a nova incógnita, uma função de $x$;
+- $dy = v\,dx + x\,dv$ — a regra do produto aplicada a $y = vx$; o erro nº 1 é escrever só $dy = x\,dv$;
+- $n$ — o grau: soma dos expoentes de $x$ e $y$ em cada termo, que precisa ser o mesmo em todos os termos de $M$ e $N$.
+
+</Caixa>
+
+Receita: (1) confira que todos os termos de $M$ e $N$ têm o mesmo grau; (2) troque $y = vx$ e $dy = v\,dx + x\,dv$; (3) o $x^n$ sai de todos os termos e cancela; (4) separe $x$ de $v$ e integre; (5) volte com $v = y/x$.
+
+<Caixa tipo="exemplo">
+
+Resolver $y' = \dfrac{x + y}{x}$. O lado direito é $1 + \dfrac{y}{x}$, só função de $y/x$. Com $y = vx$, $y' = v + xv'$:
+
+$$
+v + xv' = 1 + v \;\Rightarrow\; xv' = 1 \;\Rightarrow\; v = \ln|x| + C \;\Rightarrow\; y = x\ln|x| + Cx
+$$
+
+</Caixa>
+
+### Caso 2 — combinação linear: $u = ax + by + c$
+
+Quando o lado direito só depende de uma combinação fixa $ax + by + c$, ela vira a nova variável:
+
+<Formula rotulo="Substituição u = ax + by + c">
+
+$$
+y' = f(ax + by + c) \qquad u = ax + by + c \qquad u' = a + b\,y' = a + b\,f(u)
+$$
+
+$$
+\int \frac{du}{a + b\,f(u)} = \int dx
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $u$ — a combinação que aparece repetida, agora como incógnita;
+- $u' = a + b\,y'$ — derivar $u$ com $y$ como função de $x$: o $a$ vem do $ax$, e o $b\,y'$ do $by$;
+- $f(u)$ — o lado direito original, reescrito com $u$ no lugar da combinação.
+
+</Caixa>
+
+Receita: (1) ache a combinação repetida e chame de $u$; (2) derive: $u' = a + b\,y'$; (3) troque $y'$ pela equação; (4) separe e integre em $u$; (5) use a condição inicial em $u$ (é mais fácil) e só no fim volte para $y$.
+
+<Caixa tipo="exemplo">
+
+Resolver $y' = (x + y)^2$. Com $u = x + y$: $u' = 1 + y' = 1 + u^2$.
+
+$$
+\int \frac{du}{1 + u^2} = \int dx \;\Rightarrow\; \arctan u = x + C \;\Rightarrow\; y = \tan(x + C) - x
+$$
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+Quando a integral em $u$ for $\displaystyle\int \frac{du}{u^2 - k^2}$, use frações parciais: $\dfrac{1}{u^2 - k^2} = \dfrac{1}{2k}\left(\dfrac{1}{u - k} - \dfrac{1}{u + k}\right)$, que dá $\dfrac{1}{2k}\ln\left|\dfrac{u - k}{u + k}\right|$. Ao isolar $u$, a resposta costuma sair como uma tangente hiperbólica.
+
+</Caixa>
+
+<Caixa tipo="macete">
+
+Dividir pela expressão em $u$ (ou por $v^3$, $y^2$...) pode **perder soluções constantes**. Antes de dividir, veja quais valores zeram o divisor: se $u' = u^2 - 9$, as retas $u = 3$ e $u = -3$ também são soluções. Numa equação homogênea, confira também se $y = 0$ satisfaz a equação original.
+
+</Caixa>
+
+</Topico>
+
+<Topico id="ed-aplicacoes1" num="07" titulo="Aplicações de 1ª ordem">
 
 ### A ideia
 
@@ -433,7 +527,7 @@ Nas questões de Newton, escolha $t=0$ no primeiro dado. O $k$ sai sempre de uma
 
 </Topico>
 
-<Topico id="ed-homogenea" num="07" titulo="2ª ordem homogênea — equação característica">
+<Topico id="ed-homogenea" num="08" titulo="2ª ordem homogênea — equação característica">
 
 ### A ideia
 
@@ -511,7 +605,7 @@ A Q2 do 1º EE 2024.1 pede a solução geral de QUATRO equações de uma vez —
 
 </Topico>
 
-<Topico id="ed-wronskiano" num="08" titulo="Wronskiano, fórmula de Abel e redução de ordem">
+<Topico id="ed-wronskiano" num="09" titulo="Wronskiano, fórmula de Abel e redução de ordem">
 
 ### A ideia
 
@@ -577,7 +671,7 @@ Dois clássicos: 1º EE 2025.1 — $(x-1)y'' - xy' + y = 0$ com $y_1 = e^x$ (red
 
 </Topico>
 
-<Topico id="ed-coef-indeterminados" num="09" titulo="Não homogêneas — coeficientes indeterminados">
+<Topico id="ed-coef-indeterminados" num="10" titulo="Não homogêneas — coeficientes indeterminados">
 
 ### A ideia
 
@@ -633,7 +727,7 @@ Prova real: $y'' - 3y' + 2y = e^{3x}(1+x)$ — como $3$ não é raiz de $\lambda
 
 </Topico>
 
-<Topico id="ed-variacao-parametros" num="10" titulo="Variação de parâmetros">
+<Topico id="ed-variacao-parametros" num="11" titulo="Variação de parâmetros">
 
 ### A ideia
 
@@ -678,7 +772,7 @@ Questão típica da POLI: $(1-x)y'' + xy' - y = ...$ com $y_1 = e^x$ e $y_2 = x$
 
 </Topico>
 
-<Topico id="ed-aplicacoes2" num="11" titulo="Aplicações: oscilador amortecido e circuito RLC">
+<Topico id="ed-aplicacoes2" num="12" titulo="Aplicações: oscilador amortecido e circuito RLC">
 
 ### A ideia
 
@@ -697,7 +791,7 @@ $$
 - $x(t)$ — posição do bloco em relação ao equilíbrio;
 - $m$ — massa (inércia); $b$ — coeficiente de atrito/amortecimento; $k$ — rigidez da mola;
 - $F(t)$ — força externa (zero = oscilação livre);
-- $\Delta = b^2 - 4mk$ — decide o regime de amortecimento (os 3 casos da seção 7!).
+- $\Delta = b^2 - 4mk$ — decide o regime de amortecimento (os 3 casos da seção 8!).
 
 </Caixa>
 
@@ -756,7 +850,7 @@ Dicionário mecânico–elétrico: $m \leftrightarrow L$, $b \leftrightarrow R$,
 
 </Topico>
 
-<Topico id="ed-cauchy-euler" num="12" titulo="Ordem superior e equação de Cauchy-Euler">
+<Topico id="ed-cauchy-euler" num="13" titulo="Ordem superior e equação de Cauchy-Euler">
 
 ### A ideia
 
@@ -801,7 +895,7 @@ No 2º EE 2025.2 caiu a versão com parâmetro: $x^2y'' + xy' - p^2y = 0$ $\Righ
 
 </Topico>
 
-<Topico id="ed-sistemas" num="13" titulo="Sistemas de EDOs lineares — método dos autovalores">
+<Topico id="ed-sistemas" num="14" titulo="Sistemas de EDOs lineares — método dos autovalores">
 
 ### A ideia
 
@@ -968,7 +1062,7 @@ Na revisão do 2º EE do prof. César: sistema com $\lambda = -3, -4$ e $\mathbf
 
 </Topico>
 
-<Topico id="ed-sistemas-casos" num="14" titulo="Sistemas: autovalores complexos, repetidos e sistemas não homogêneos">
+<Topico id="ed-sistemas-casos" num="15" titulo="Sistemas: autovalores complexos, repetidos e sistemas não homogêneos">
 
 ### A ideia
 
@@ -1043,7 +1137,7 @@ Da revisão do César: complexos $\lambda = -2 \pm 3i$; repetido $\lambda = 3$ c
 
 </Topico>
 
-<Topico id="ed-series" num="15" titulo="Séries de potências — pontos ordinários">
+<Topico id="ed-series" num="16" titulo="Séries de potências — pontos ordinários">
 
 ### A ideia
 
@@ -1090,7 +1184,7 @@ Dois padrões recorrentes na POLI: $y' + xy = \alpha + \beta x$ (recorrência de
 
 </Topico>
 
-<Topico id="ed-frobenius" num="16" titulo="Pontos singulares e método de Frobenius">
+<Topico id="ed-frobenius" num="17" titulo="Pontos singulares e método de Frobenius">
 
 ### A ideia
 

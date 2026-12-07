@@ -197,6 +197,7 @@
       "fator-integrante-exatas": "ed-exatas",
       "equacoes-exatas": "ed-exatas",
       "bernoulli": "ed-bernoulli",
+      "substituicoes": "ed-substituicoes",
       "equacao-caracteristica": "ed-homogenea",
       "reducao-de-ordem": "ed-wronskiano",
       "coeficientes-indeterminados": "ed-coef-indeterminados",
