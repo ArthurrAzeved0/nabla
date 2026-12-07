@@ -1,0 +1,106 @@
+---
+origem: "2026.2"
+tema: "Corpo rígido · Disco rolando por dentro de uma trajetória circular"
+temaId: equacoes-movimento-plano
+pontos: 4,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q38.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+O disco de massa $m$ e raio $r$ gira sem deslizar na trajetória circular de raio $R$. Determine a força normal que a trajetória exerce sobre o disco e a aceleração angular do disco se, no instante mostrado, o disco tem velocidade angular $\omega$.
+
+<Figura>
+  <svg viewBox="0 0 300 190" role="img" aria-label="Disco de raio r rolando por dentro de uma pista circular de raio R, com o centro do disco a um ângulo theta da vertical">
+    <path d="M 60 140 A 150 150 0 0 0 248 133" fill="none" stroke="var(--ink-2)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="20" r="3" fill="var(--ink-2)"/>
+    <text x="134" y="16" font-size="10" fill="var(--ink-2)">O</text>
+    <line x1="150" y1="20" x2="150" y2="170" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="150" y1="20" x2="213" y2="156" stroke="var(--ink-3)" stroke-width="1"/>
+    <path d="M 150 60 A 40 40 0 0 0 167 56" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="153" y="74" font-size="10" fill="var(--ink-3)">θ</text>
+    <text x="190" y="82" font-size="10" fill="var(--ink-2)">R</text>
+    <circle cx="203" cy="135" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+    <circle cx="203" cy="135" r="2.5" fill="var(--accent)"/>
+    <line x1="203" y1="135" x2="185" y2="148" stroke="var(--accent)" stroke-width="1"/>
+    <text x="186" y="140" font-size="9" fill="var(--accent)">r</text>
+    <path d="M 226 120 A 28 28 0 0 0 214 108" fill="none" stroke="var(--warn)" stroke-width="1.4"/>
+    <path d="M 214 108 l 6 -1 l -2 6 z" fill="var(--warn)"/>
+    <text x="230" y="112" font-size="11" fill="var(--warn)">ω</text>
+  </svg>
+  <figcaption>
+
+O centro do disco fica a $R - r$ de $O$, a um ângulo $\theta$ da vertical. A pista é fixa.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$$
+N = mg\cos\theta + \frac{m\,r^2\omega^2}{R - r}
+\qquad
+\alpha = \frac{2g\operatorname{sen}\theta}{3r}
+$$
+
+$\alpha$ no sentido que acelera o centro do disco em direção ao ponto mais baixo da pista; o atrito vale $\frac13 mg\operatorname{sen}\theta$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — a trajetória do centro.** O centro $G$ do disco não anda no círculo de raio $R$, e sim no de raio $R - r$, centrado em $O$. Rolando sem deslizar, a velocidade de $G$ é $v_G = r\omega$ (o ponto de contato com a pista fixa tem velocidade zero).
+
+**Passo 2 — as forças.** Peso $mg$ para baixo; normal $N$ apontando para $O$; atrito $F$ tangente à pista. Com eixos $n$ (para $O$) e $t$ (tangente, apontando para o ponto mais baixo):
+
+$$
+P_n = -mg\cos\theta \qquad P_t = mg\operatorname{sen}\theta
+$$
+
+**Passo 3 — direção normal.** A aceleração de $G$ para o centro é $\dfrac{v_G^2}{R - r}$:
+
+$$
+N - mg\cos\theta = m\,\frac{r^2\omega^2}{R - r}
+\qquad\Longrightarrow\qquad
+\boxed{N = mg\cos\theta + \frac{m\,r^2\omega^2}{R - r}}
+$$
+
+**Passo 4 — direção tangencial.** Com $F$ positivo no sentido de $t$:
+
+$$
+mg\operatorname{sen}\theta + F = m\,a_t
+$$
+
+**Passo 5 — momentos em relação a $G$.** Peso e normal passam por $G$; só o atrito gera momento, com $I_G = \frac12 mr^2$. Sem deslizar, $a_t = r\alpha$, com $\alpha$ no sentido de giro que leva $G$ para baixo. Quando o centro acelera num sentido, o ponto de contato fica parado; por isso o atrito que **ajuda** $G$ a avançar gira o disco **contra** esse sentido:
+
+$$
+-F\,r = \frac12 m r^2\,\alpha \;\Rightarrow\; F = -\frac12 m r\,\alpha
+$$
+
+**Passo 6 — resolver.** Substituindo no passo 4:
+
+$$
+mg\operatorname{sen}\theta - \frac12 m r\alpha = m r\alpha
+\;\Rightarrow\;
+\frac32 r\alpha = g\operatorname{sen}\theta
+\;\Rightarrow\;
+\boxed{\alpha = \frac{2g\operatorname{sen}\theta}{3r}}
+$$
+
+e $F = -\frac13 mg\operatorname{sen}\theta$: o atrito aponta contra $t$, morro acima, e vale $\frac13 mg\operatorname{sen}\theta$.
+
+**Conferência pela energia.** A energia cinética de um disco rolando é $\frac12 mv_G^2 + \frac12\cdot\frac12 mr^2\omega^2 = \frac34 mv_G^2$. Derivando e igualando à potência do peso, $\frac32 m v_G\,a_t = mg\operatorname{sen}\theta\,v_G$, então $a_t = \frac23 g\operatorname{sen}\theta$ e $\alpha = \frac{a_t}{r} = \frac{2g\operatorname{sen}\theta}{3r}$. Bate.
+
+<Caixa tipo="dica" rotulo="O sinal do momento do atrito">
+
+O erro mais comum aqui é escrever $F r = +I_G\alpha$, que dá $\alpha = 2g\operatorname{sen}\theta/r$, três vezes maior. Se o disco rolasse sem atrito nenhum, ele só deslizaria; é o atrito que o faz girar, e por isso freia a translação enquanto acelera a rotação. O fator $\frac23$ é o mesmo do cilindro descendo um plano inclinado.
+
+</Caixa>
+</Passos>
