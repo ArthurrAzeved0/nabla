@@ -1,0 +1,65 @@
+---
+origem: "2023.2"
+tema: "Sistema · autovalores reais (λ = −1 e 5)"
+temaId: sistemas-autovalores-reais
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q23.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Considere o sistema de EDO
+
+$$
+\begin{cases} x_1' = x_1 + 2x_2 \\ x_2' = 4x_1 + 3x_2 \end{cases}
+$$
+
+Determine a solução para $x_1(t)$ e $x_2(t)$.
+
+<Gabarito>
+$\lambda_1 = -1$, $\vec V_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$; $\lambda_2 = 5$, $\vec V_2 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+
+$$
+x_1 = c_1e^{-t} + c_2e^{5t} \qquad x_2 = -c_1e^{-t} + 2c_2e^{5t}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — forma matricial.**
+
+$$
+X' = AX \qquad A = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}
+$$
+
+**Passo 2 — os autovalores.**
+
+$$
+\det(A - \lambda I) = (1 - \lambda)(3 - \lambda) - 8 = \lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1) = 0
+$$
+
+$\lambda_1 = -1$ e $\lambda_2 = 5$.
+
+**Passo 3 — os autovetores.**
+
+Para $\lambda_1 = -1$: $(A + I)V = 0 \Rightarrow 2v_1 + 2v_2 = 0 \Rightarrow v_2 = -v_1$, e $\vec V_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+
+Para $\lambda_2 = 5$: $(A - 5I)V = 0 \Rightarrow -4v_1 + 2v_2 = 0 \Rightarrow v_2 = 2v_1$, e $\vec V_2 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$.
+
+**Passo 4 — a solução.**
+
+$$
+X = c_1\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t} + c_2\begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{5t}
+\;\Rightarrow\;
+\boxed{\begin{aligned} x_1 &= c_1e^{-t} + c_2e^{5t} \\ x_2 &= -c_1e^{-t} + 2c_2e^{5t} \end{aligned}}
+$$
+</Passos>
