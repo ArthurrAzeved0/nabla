@@ -61,12 +61,11 @@ const ALVOS = [
 
 /* Uma questão nova muda a contagem, então regerar "a cada divergência" daria
    um PNG novo em quase todo commit — e PNG não faz delta no git. O gancho usa
-   a MESMA folga do `npm run verificar` (5%, mínimo 3): assim o CI nunca pega o
+   a MESMA folga do `npm run verificar` (3 unidades): assim o CI nunca pega o
    cartão atrasado e o repositório não engorda por um número de diferença.
    Já `npm run cartao` sem a flag deixa exato, sempre. */
 const folgado = ALVOS.every(([rotulo, valor]) => {
-  const folga = Math.max(3, Math.round(valor * 0.05));
-  return valor - numero(rotulo) <= folga;
+  return valor - numero(rotulo) <= 3;
 });
 /* A folga existe para o gancho de pre-commit não redesenhar o PNG a cada
    questão nova — mas ela deixou o cartão da v2.15.0 sair dizendo 532 com o

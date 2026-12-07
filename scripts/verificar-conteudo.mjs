@@ -233,12 +233,13 @@ console.log("\n== cartão social ==");
        dizer 147 com 226 no site, uma defasagem de 35%.
 
        Então: sempre imprime os dois números, e falha quando o cartão está
-       atrasado além de 5% (ou 3 unidades, para os números pequenos). */
+       atrasado mais de 3 unidades. Era 5% (mínimo 3), mas com ~700 questões isso
+       deixava o cartão 35 atrás sem reclamar; ele pediu um limite fixo. */
     const conferir = (rotulo, real) => {
       const dito = declarado(rotulo);
       if (dito === null) return erro(`cartão social: não achei o número de "${rotulo}"`);
       if (real === null) return console.log(`  ${rotulo.padEnd(20)} ${dito}`);
-      const folga = Math.max(3, Math.round(real * 0.05));
+      const folga = 3;
       const atraso = real - dito;
       if (atraso > folga) {
         erro(
