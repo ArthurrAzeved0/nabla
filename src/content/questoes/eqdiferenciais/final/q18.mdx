@@ -1,0 +1,69 @@
+---
+origem: "2024.2"
+tema: "Cauchy-Euler · raízes complexas com condição inicial"
+temaId: cauchy-euler
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q18.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Encontre a solução geral da EDO
+
+$$
+x^2y'' + 3xy' + 5y = 0, \quad x > 0
+$$
+
+satisfazendo as condições $y(1) = 1$ e $y'(1) = -1$.
+
+<Gabarito>
+$m^2 + 2m + 5 = 0 \Rightarrow m = -1 \pm 2i$
+
+$$
+y = x^{-1}\big[c_1\cos(2\ln x) + c_2\,\operatorname{sen}(2\ln x)\big]
+\qquad
+y = \frac{\cos(2\ln x)}{x}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a equação auxiliar.** É Cauchy-Euler: com $y = x^m$,
+
+$$
+m(m-1) + 3m + 5 = 0 \;\Rightarrow\; m^2 + 2m + 5 = 0
+\;\Rightarrow\;
+m = \frac{-2 \pm \sqrt{4 - 20}}{2} = -1 \pm 2i
+$$
+
+**Passo 2 — raízes complexas.** Com $m = \alpha \pm i\beta$, as soluções são $x^\alpha\cos(\beta\ln x)$ e $x^\alpha\,\operatorname{sen}(\beta\ln x)$. Aqui $\alpha = -1$ e $\beta = 2$:
+
+$$
+y = x^{-1}\big[c_1\cos(2\ln x) + c_2\,\operatorname{sen}(2\ln x)\big]
+$$
+
+**Passo 3 — $y(1) = 1$.** Como $\ln 1 = 0$: $y(1) = c_1 = 1$.
+
+**Passo 4 — $y'(1) = -1$.** Derivando pela regra do produto:
+
+$$
+y' = -x^{-2}\big[c_1\cos(2\ln x) + c_2\,\operatorname{sen}(2\ln x)\big] + x^{-1}\cdot\frac{2}{x}\big[-c_1\,\operatorname{sen}(2\ln x) + c_2\cos(2\ln x)\big]
+$$
+
+Em $x = 1$: $y'(1) = -c_1 + 2c_2 = -1$. Com $c_1 = 1$, sai $c_2 = 0$.
+
+**Passo 5 — a solução.**
+
+$$
+\boxed{y = \frac{\cos(2\ln x)}{x}}
+$$
+</Passos>
