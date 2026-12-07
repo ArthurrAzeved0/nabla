@@ -1,0 +1,69 @@
+---
+origem: "2025.2"
+tema: "Sistema · autovalor repetido (λ = 0)"
+temaId: sistemas-autovalor-repetido
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q15.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Encontre a solução geral do sistema de equações
+
+$$
+X' = \begin{pmatrix} 4 & -2 \\ 8 & -4 \end{pmatrix}X
+$$
+
+<Gabarito>
+$\lambda_1 = \lambda_2 = 0$, $K = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$, $P = \begin{pmatrix} 0 \\ -\tfrac12 \end{pmatrix}$
+
+$$
+X = c_1\begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2\left[\begin{pmatrix} 1 \\ 2 \end{pmatrix}t + \begin{pmatrix} 0 \\ -\tfrac12 \end{pmatrix}\right]
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — os autovalores.**
+
+$$
+\det(A - \lambda I) = \begin{vmatrix} 4 - \lambda & -2 \\ 8 & -4 - \lambda \end{vmatrix} = (4 - \lambda)(-4 - \lambda) + 16 = \lambda^2 = 0
+$$
+
+Um só autovalor, $\lambda = 0$, de multiplicidade 2.
+
+**Passo 2 — o autovetor.** $(A - 0I)K = 0$:
+
+$$
+\begin{cases} 4k_1 - 2k_2 = 0 \\ 8k_1 - 4k_2 = 0 \end{cases} \;\Rightarrow\; k_2 = 2k_1
+\qquad
+K = \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+$$
+
+As duas linhas são a mesma equação: só há **um** autovetor independente. A primeira solução é $X_1 = Ke^{0t} = K$.
+
+**Passo 3 — a segunda solução.** Com autovalor repetido e um só autovetor, $X_2 = Kte^{\lambda t} + Pe^{\lambda t}$, onde $P$ sai de $(A - \lambda I)P = K$:
+
+$$
+\begin{cases} 4p_1 - 2p_2 = 1 \\ 8p_1 - 4p_2 = 2 \end{cases}
+$$
+
+Basta uma solução qualquer. Com $p_1 = 0$: $p_2 = -\tfrac12$, e $P = \begin{pmatrix} 0 \\ -\tfrac12 \end{pmatrix}$.
+
+**Passo 4 — a solução geral.** Como $e^{0t} = 1$:
+
+$$
+\boxed{X = c_1\begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2\left[\begin{pmatrix} 1 \\ 2 \end{pmatrix}t + \begin{pmatrix} 0 \\ -\tfrac12 \end{pmatrix}\right]}
+$$
+
+Conferindo $X_2$: $X_2' = K$ e $AX_2 = (AK)\,t + AP = 0 + K$. Bate.
+</Passos>
