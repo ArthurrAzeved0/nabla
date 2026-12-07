@@ -1,0 +1,113 @@
+---
+origem: "2026.2"
+tema: "EDP · Equação do calor com uma ponta a 0 °C e a outra isolada"
+temaId: problema-do-calor
+pontos: 3,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q40.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Considere uma barra, termicamente isolada em uma extremidade e mantida à temperatura de $0\ ^\circ\mathrm{C}$ na outra. Determine, explicando os detalhes não triviais, uma função $u(x,t)$, em $\mathbb{R}$, tal que
+
+$$
+\begin{cases}
+u_t = k\,u_{xx}, & t > 0\\
+u(0,t) = u_x(\pi,t) = 0, & t > 0\\
+u(x,0) = f(x) = \begin{cases} 1, & 0 \le x \le \pi\\ -1, & -\pi \le x < 0\end{cases}
+\end{cases}
+$$
+
+<Gabarito>
+$\lambda_n = \left(\dfrac{2n-1}{2}\right)^2$, $X_n = \operatorname{sen}\left(\dfrac{2n-1}{2}\,x\right)$, $b_n = \dfrac{4}{(2n-1)\pi}$
+
+$$
+u(x,t) = \frac4\pi\sum_{n=1}^{\infty}\frac{1}{2n-1}\,\operatorname{sen}\!\left(\frac{2n-1}{2}\,x\right)e^{-k\left(\frac{2n-1}{2}\right)^2t}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — ler o contorno.** As duas condições são de tipos diferentes:
+
+- $u(0,t) = 0$ é **Dirichlet**: a ponta $x = 0$ é mantida a $0\ ^\circ\mathrm{C}$;
+- $u_x(\pi,t) = 0$ é **Neumann**: fluxo nulo, a ponta $x = \pi$ é a isolada.
+
+É um contorno **misto**, e as autofunções não serão nem os senos $\operatorname{sen}(nx)$ nem os cossenos $\cos(nx)$ de sempre.
+
+**Passo 2 — separar variáveis.** Com $u = X(x)\,T(t)$:
+
+$$
+X\,T' = k\,X''\,T
+\qquad\Longrightarrow\qquad
+\frac{T'}{k\,T} = \frac{X''}{X} = -\lambda
+$$
+
+o que dá $X'' + \lambda X = 0$ com $X(0) = 0$, $X'(\pi) = 0$, e $T' + k\lambda T = 0$.
+
+**Passo 3 — os três casos de $\lambda$.**
+
+**$\lambda \lt 0$** ($\lambda = -\mu^2$): $X = A\cosh(\mu x) + B\operatorname{senh}(\mu x)$. $X(0) = A = 0$; $X'(\pi) = B\mu\cosh(\mu\pi) = 0$ dá $B = 0$, porque $\cosh$ nunca zera. Só a solução nula.
+
+**$\lambda = 0$**: $X = A + Bx$. $X(0) = A = 0$ e $X'(\pi) = B = 0$. Só a solução nula. Diferente da barra isolada nas duas pontas, **aqui o modo constante não conta**: a ponta a $0\ ^\circ\mathrm{C}$ o mata.
+
+**$\lambda > 0$** ($\lambda = \mu^2$): $X = A\cos(\mu x) + B\operatorname{sen}(\mu x)$. $X(0) = A = 0$, e $X'(\pi) = B\mu\cos(\mu\pi) = 0$ exige $\cos(\mu\pi) = 0$, ou seja, $\mu\pi$ é múltiplo **ímpar** de $\frac\pi2$:
+
+$$
+\mu_n = \frac{2n-1}{2},
+\qquad
+\lambda_n = \left(\frac{2n-1}{2}\right)^2
+$$
+
+$$
+X_n(x) = \operatorname{sen}\!\left(\frac{2n-1}{2}\,x\right),
+\qquad n = 1, 2, 3, \dots
+$$
+
+**Passo 4 — o tempo e a superposição.** $T_n = e^{-k\lambda_nt}$, e somando os modos:
+
+$$
+u(x,t) = \sum_{n=1}^{\infty}b_n\operatorname{sen}\!\left(\frac{2n-1}{2}\,x\right)e^{-k\left(\frac{2n-1}{2}\right)^2t}
+$$
+
+**Passo 5 — os coeficientes.** As $X_n$ são ortogonais em $[0,\pi]$, com $\int_0^\pi X_n^2\,dx = \frac\pi2$. Então, com $f = 1$ na barra:
+
+$$
+b_n = \frac2\pi\int_0^\pi 1\cdot\operatorname{sen}\!\left(\frac{2n-1}{2}\,x\right)dx
+= \frac2\pi\cdot\frac{2}{2n-1}\left[1 - \cos\frac{(2n-1)\pi}{2}\right]
+= \frac{4}{(2n-1)\pi}
+$$
+
+porque $\cos\frac{(2n-1)\pi}{2} = 0$ para todo $n$.
+
+**Passo 6 — a solução.**
+
+$$
+\boxed{u(x,t) = \frac4\pi\sum_{n=1}^{\infty}\frac{1}{2n-1}\,\operatorname{sen}\!\left(\frac{2n-1}{2}\,x\right)e^{-k\left(\frac{2n-1}{2}\right)^2t}}
+$$
+
+**O detalhe não trivial: o $f = -1$ em $[-\pi, 0)$.** As autofunções $\operatorname{sen}\left(\frac{2n-1}{2}x\right)$ são **ímpares**, e o $f$ do enunciado também é: $1$ de um lado, $-1$ do outro. Os coeficientes saem só da barra, $[0,\pi]$, e a série reproduz o $-1$ em $[-\pi,0)$ sozinha, por imparidade. Por isso o enunciado pode falar em $u$ "em $\mathbb{R}$": a extensão ímpar é a que é compatível com $u(0,t) = 0$.
+
+**O sentido físico.** Todas as exponenciais decaem, então $u \to 0$: a barra perde calor pela ponta a $0\ ^\circ\mathrm{C}$ até esfriar inteira. O modo mais lento é $n = 1$, com $e^{-kt/4}$.
+
+<Caixa tipo="macete" rotulo="Os três contornos da barra, lado a lado">
+
+| contorno | autofunções | modo constante | $t \to \infty$ |
+|---|---|---|---|
+| $u = 0$ nas duas pontas | $\operatorname{sen}(nx)$ | não | $0$ |
+| $u_x = 0$ nas duas pontas | $\cos(nx)$, $n \ge 0$ | sim | média de $f$ |
+| $u(0) = 0$ e $u_x(\pi) = 0$ | $\operatorname{sen}\left(\frac{2n-1}{2}x\right)$ | não | $0$ |
+
+O misto pega o seno da ponta Dirichlet e só os meios-inteiros, que fazem a derivada zerar em $\pi$. Ver a q22 e a q35 desta unidade para o caso isolado.
+
+</Caixa>
+</Passos>
