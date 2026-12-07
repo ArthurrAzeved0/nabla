@@ -1,0 +1,65 @@
+---
+origem: "2026.2"
+tema: "Singularidade essencial · z² e^(1/z²) e um resíduo nulo"
+temaId: singularidade-essencial
+pontos: 3,0 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q45.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Seja $f(z) = z^2 e^{\frac{1}{z^2}}$. Qual a natureza da singularidade de $f(z)$? Calcule, usando seus conhecimentos da teoria dos resíduos e série de Laurent, a integral de $f(z)$ em relação a uma curva que envolva a origem.
+
+<Gabarito>
+$z = 0$ é **singularidade essencial**; a série só tem potências **pares**, então $\operatorname{Res}(f, 0) = 0$ e
+
+$$
+\oint_\gamma z^2 e^{1/z^2}\,dz = 2\pi i\cdot 0 = 0
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — onde está a singularidade.** $e^{1/z^2}$ só não está definida em $z = 0$. É a única singularidade, e toda curva que envolve a origem a tem dentro.
+
+**Passo 2 — a série de Laurent.** Partindo de $e^w = \sum_{n\ge0} w^n/n!$ com $w = 1/z^2$:
+
+$$
+e^{1/z^2} = \sum_{n=0}^{\infty}\frac{1}{n!\,z^{2n}} = 1 + \frac{1}{z^2} + \frac{1}{2!\,z^4} + \frac{1}{3!\,z^6} + \cdots
+$$
+
+Multiplicando por $z^2$, cada expoente sobe 2:
+
+$$
+f(z) = \sum_{n=0}^{\infty}\frac{z^{2-2n}}{n!} = z^2 + 1 + \frac{1}{2\,z^2} + \frac{1}{6\,z^4} + \frac{1}{24\,z^6} + \cdots
+$$
+
+**Passo 3 — a natureza.** A parte principal (as potências negativas) tem **infinitos** termos: $z = 0$ é uma **singularidade essencial**. Não é polo, porque polo tem parte principal finita, e não é removível, porque a parte principal não é nula.
+
+**Passo 4 — o resíduo.** É o coeficiente de $\dfrac1z$. Os expoentes são $2 - 2n$: sempre **pares**, e $-1$ é ímpar. O termo $\frac1z$ não existe:
+
+$$
+\operatorname{Res}(f, 0) = c_{-1} = 0
+$$
+
+**Passo 5 — a integral.** Pelo teorema dos resíduos, para qualquer curva fechada simples, anti-horária, com a origem dentro:
+
+$$
+\boxed{\oint_\gamma z^2 e^{1/z^2}\,dz = 2\pi i\,\operatorname{Res}(f, 0) = 0}
+$$
+
+<Caixa tipo="macete" rotulo="Essencial não quer dizer resíduo diferente de zero">
+
+A integral dá zero, mas **não** por Cauchy-Goursat: $f$ não é analítica dentro da curva. Ela zera porque a série só tem potências pares. Compare com a q27 desta unidade, $z^2 e^{1/z}$, em que aparecem todas as potências e o resíduo é $\frac{1}{3!}$. Com $e^{1/z^2}$, só um fator **ímpar** na frente faria aparecer o $\frac1z$: $z\,e^{1/z^2}$ tem resíduo 1.
+
+</Caixa>
+</Passos>
