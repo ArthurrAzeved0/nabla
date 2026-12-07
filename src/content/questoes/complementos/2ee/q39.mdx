@@ -1,0 +1,61 @@
+---
+origem: "2026.2"
+tema: "Laplace · Transformada da derivada, por partes"
+temaId: transformada-da-derivada
+pontos: 1,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q39.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Qual o resultado da aplicação da transformada de Laplace na derivada de uma função $f(x)$?
+
+<Gabarito>
+$$
+\mathcal{L}\{f'(x)\} = s\,\mathcal{L}\{f(x)\} - f(0)
+$$
+
+para $f$ contínua e de ordem exponencial ($|f(x)| \le Me^{cx}$), com $s > c$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — a definição.**
+
+$$
+\mathcal{L}\{f'(x)\}(s) = \int_0^\infty e^{-sx}f'(x)\,dx
+$$
+
+**Passo 2 — por partes.** Com $u = e^{-sx}$ e $dv = f'(x)\,dx$, vem $du = -s\,e^{-sx}dx$ e $v = f(x)$:
+
+$$
+\int_0^\infty e^{-sx}f'(x)\,dx = \Big[e^{-sx}f(x)\Big]_0^\infty + s\int_0^\infty e^{-sx}f(x)\,dx
+$$
+
+**Passo 3 — o termo de fronteira.** Em $x = 0$ ele vale $f(0)$. No infinito, se $|f(x)| \le Me^{cx}$ (ordem exponencial), então $|e^{-sR}f(R)| \le Me^{-(s-c)R} \to 0$ para $s > c$. Fica
+
+$$
+\Big[e^{-sx}f(x)\Big]_0^\infty = 0 - f(0) = -f(0)
+$$
+
+**Passo 4 — reconhecer a transformada de $f$.** A integral que sobrou é $\mathcal{L}\{f\}$:
+
+$$
+\boxed{\mathcal{L}\{f'(x)\} = s\,\mathcal{L}\{f(x)\} - f(0) = sF(s) - f(0)}
+$$
+
+<Caixa tipo="dica" rotulo="Derivadas de ordem maior">
+
+Aplicando de novo, $\mathcal{L}\{f''\} = s^2F(s) - s\,f(0) - f'(0)$, e em geral $\mathcal{L}\{f^{(n)}\} = s^nF(s) - s^{n-1}f(0) - \cdots - f^{(n-1)}(0)$. É essa regra que transforma uma EDO com condições iniciais em uma equação algébrica em $s$.
+
+</Caixa>
+</Passos>
