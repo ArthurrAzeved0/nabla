@@ -1,0 +1,88 @@
+---
+origem: "2023.2"
+tema: "Variação de parâmetros · 3ª ordem, y''' − y' = t"
+temaId: variacao-de-parametros
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q22.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Use o método de variação dos parâmetros para determinar a solução geral da equação diferencial
+
+$$
+y''' - y' = t
+$$
+
+<Gabarito>
+$y_h = c_1 + c_2e^t + c_3e^{-t}$, $W = 2$
+
+$$
+y = c_1 + c_2e^t + c_3e^{-t} - \frac{t^2}{2}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a homogênea.** $r^3 - r = r(r^2 - 1) = 0 \Rightarrow r = 0,\ 1,\ -1$:
+
+$$
+y_h = c_1 + c_2e^t + c_3e^{-t} \qquad y_1 = 1,\ y_2 = e^t,\ y_3 = e^{-t}
+$$
+
+**Passo 2 — o wronskiano.**
+
+$$
+W = \begin{vmatrix} 1 & e^t & e^{-t} \\ 0 & e^t & -e^{-t} \\ 0 & e^t & e^{-t} \end{vmatrix}
+= 1\cdot\big(e^te^{-t} + e^te^{-t}\big) = 2
+$$
+
+**Passo 3 — os determinantes $W_k$.** Troca-se a coluna $k$ por $(0,\ 0,\ g)$, com $g = t$:
+
+$$
+W_1 = \begin{vmatrix} 0 & e^t & e^{-t} \\ 0 & e^t & -e^{-t} \\ t & e^t & e^{-t} \end{vmatrix} = t\,(-1 - 1) = -2t
+$$
+
+$$
+W_2 = \begin{vmatrix} 1 & 0 & e^{-t} \\ 0 & 0 & -e^{-t} \\ 0 & t & e^{-t} \end{vmatrix} = 1\cdot\big(0 + te^{-t}\big) = te^{-t}
+\qquad
+W_3 = \begin{vmatrix} 1 & e^t & 0 \\ 0 & e^t & 0 \\ 0 & e^t & t \end{vmatrix} = te^t
+$$
+
+**Passo 4 — as derivadas dos parâmetros.** $u_k' = W_k/W$:
+
+$$
+u_1' = -t \qquad u_2' = \frac{t\,e^{-t}}{2} \qquad u_3' = \frac{t\,e^t}{2}
+$$
+
+**Passo 5 — integrar** (os dois últimos por partes):
+
+$$
+u_1 = -\frac{t^2}{2} \qquad u_2 = -\frac{e^{-t}(t + 1)}{2} \qquad u_3 = \frac{e^t(t - 1)}{2}
+$$
+
+**Passo 6 — a particular.**
+
+$$
+y_p = u_1\cdot 1 + u_2e^t + u_3e^{-t} = -\frac{t^2}{2} - \frac{t + 1}{2} + \frac{t - 1}{2} = -\frac{t^2}{2} - 1
+$$
+
+A constante $-1$ é solução da homogênea e entra em $c_1$.
+
+**Passo 7 — a solução geral.**
+
+$$
+\boxed{y = c_1 + c_2e^t + c_3e^{-t} - \frac{t^2}{2}}
+$$
+
+Conferindo: $y_p = -\tfrac{t^2}{2}$ dá $y_p' = -t$ e $y_p''' = 0$, e $0 - (-t) = t$.
+</Passos>
