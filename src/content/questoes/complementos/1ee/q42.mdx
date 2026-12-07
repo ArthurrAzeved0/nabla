@@ -1,0 +1,69 @@
+---
+origem: "2026.2"
+tema: "Potência complexa · Calcular i^(i+1) pelo ramo principal"
+temaId: potencia-complexa
+pontos: 1,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q42.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Calcule $i^{\,i+1}$.
+
+<Gabarito>
+$\operatorname{Log} i = i\dfrac{\pi}{2}$
+
+$$
+i^{\,i+1} = e^{(i+1)\,i\pi/2} = e^{-\pi/2}\,e^{i\pi/2} = i\,e^{-\pi/2}
+$$
+
+Com todos os ramos: $i^{\,i+1} = i\,e^{-\pi/2 - 2k\pi}$, $k \in \mathbb{Z}$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — potência vira exponencial.** Por definição, $z^\alpha = e^{\alpha\log z}$:
+
+$$
+i^{\,i+1} = e^{(i+1)\log i}
+$$
+
+**Passo 2 — o logaritmo de $i$.** O ponto $i$ está a distância 1 da origem, no eixo imaginário para cima: $|i| = 1$ e $\operatorname{Arg} i = \frac\pi2$.
+
+$$
+\operatorname{Log} i = \ln 1 + i\,\frac\pi2 = i\,\frac\pi2
+$$
+
+**Passo 3 — multiplicar pelo expoente**, lembrando que $i^2 = -1$:
+
+$$
+(i + 1)\,i\,\frac\pi2 = i^2\,\frac\pi2 + i\,\frac\pi2 = -\frac\pi2 + i\,\frac\pi2
+$$
+
+**Passo 4 — separar a exponencial.** A parte real vira um número positivo e a imaginária vira rotação:
+
+$$
+e^{-\pi/2 + i\pi/2} = e^{-\pi/2}\,e^{i\pi/2} = e^{-\pi/2}\cdot i
+$$
+
+$$
+\boxed{i^{\,i+1} = i\,e^{-\pi/2} \approx 0{,}208\,i}
+$$
+
+**Passo 5 — os outros ramos.** Com $\log i = i\left(\frac\pi2 + 2k\pi\right)$, a mesma conta dá $e^{-(\pi/2 + 2k\pi)}\,e^{i(\pi/2 + 2k\pi)} = i\,e^{-\pi/2 - 2k\pi}$. Todos sobre o eixo imaginário; $k = 0$ é o ramo principal.
+
+<Caixa tipo="macete" rotulo="O atalho">
+
+$i^{\,i+1} = i^{\,i}\cdot i^{1}$, e $i^{\,i} = e^{-\pi/2}$ é o resultado clássico (um número **real**). Multiplicando por $i$, sai $i\,e^{-\pi/2}$ em uma linha.
+
+</Caixa>
+</Passos>
