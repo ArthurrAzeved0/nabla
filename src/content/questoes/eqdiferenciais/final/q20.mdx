@@ -1,0 +1,81 @@
+---
+origem: "2024.2"
+tema: "Substituição u = y − 2x · problema de valor inicial"
+temaId: substituicoes
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q20.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Resolva
+
+$$
+\frac{dy}{dx} = (-2x + y)^2 - 7, \qquad y(0) = 0
+$$
+
+<Gabarito>
+$u = -2x + y \Rightarrow u' = u^2 - 9$
+
+$$
+y = 2x - 3\tanh(3x) = 2x - \frac{3\,(e^{6x} - 1)}{e^{6x} + 1}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a troca.** O lado direito só depende de $-2x + y$. Chamando $u = -2x + y$:
+
+$$
+u' = -2 + y' = -2 + u^2 - 7 = u^2 - 9
+$$
+
+E a condição inicial vira $u(0) = -2\cdot 0 + 0 = 0$.
+
+**Passo 2 — separar.**
+
+$$
+\int \frac{du}{u^2 - 9} = \int dx
+$$
+
+**Passo 3 — frações parciais.** $\dfrac{1}{u^2 - 9} = \dfrac16\left(\dfrac{1}{u - 3} - \dfrac{1}{u + 3}\right)$, então
+
+$$
+\frac16\ln\left|\frac{u - 3}{u + 3}\right| = x + C
+$$
+
+**Passo 4 — a constante.** Em $x = 0$, $u = 0$: $\dfrac16\ln\left|\dfrac{-3}{3}\right| = \dfrac16\ln 1 = 0$, logo $C = 0$.
+
+**Passo 5 — isolar $u$.** Tirando o módulo: em $u = 0$ a fração $\frac{u - 3}{u + 3}$ vale $-1$, negativa, e ela continua negativa enquanto $-3 \lt u \lt 3$. Então
+
+$$
+\frac{u - 3}{u + 3} = -e^{6x}
+\;\Rightarrow\;
+u - 3 = -e^{6x}u - 3e^{6x}
+\;\Rightarrow\;
+u = \frac{3\,(1 - e^{6x})}{1 + e^{6x}} = -3\tanh(3x)
+$$
+
+**Passo 6 — voltar para $y$.** $y = u + 2x$:
+
+$$
+\boxed{y = 2x - 3\tanh(3x)}
+$$
+
+Conferindo: $y' = 2 - 9\,\operatorname{sech}^2(3x) = 2 - 9 + 9\tanh^2(3x) = (-3\tanh 3x)^2 - 7 = (-2x + y)^2 - 7$, e $y(0) = 0$.
+
+<Caixa tipo="dica">
+
+As retas $u = 3$ e $u = -3$, isto é, $y = 2x \pm 3$, também resolvem a EDO, mas não passam por $(0, 0)$. A solução encontrada fica sempre entre as duas.
+
+</Caixa>
+</Passos>
