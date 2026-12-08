@@ -1,0 +1,82 @@
+---
+origem: "2024.2 · 2025.2"
+tema: "Energia de corpo rígido · Pneu rolando rampa abaixo"
+temaId: energia-corpo-rigido
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q14.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Um pneu de automóvel tem massa de $7\ \mathrm{kg}$, raio de $0{,}4\ \mathrm{m}$ e raio de giração $k_G = 0{,}3\ \mathrm{m}$. Se ele é solto do repouso em $A$ na inclinação, determine sua velocidade angular quando atinge o plano horizontal. O pneu rola sem deslizar.
+
+<Figura>
+  <svg viewBox="0 0 300 160" role="img" aria-label="Pneu de raio 0,4 metro no alto de uma rampa de 30 graus; o centro dele desce 5 metros até o plano horizontal">
+    <path d="M 10 135 L 110 135 Q 130 135 150 124 L 236 74 L 290 74" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+    <circle cx="246" cy="52" r="20" fill="var(--line-2)" stroke="var(--ink-2)" stroke-width="5"/>
+    <circle cx="246" cy="52" r="3" fill="var(--ink-2)"/>
+    <text x="256" y="30" font-size="11" fill="var(--ink-2)">G</text>
+    <text x="226" y="90" font-size="11" fill="var(--ink-2)">A</text>
+    <text x="104" y="150" font-size="11" fill="var(--ink-2)">B</text>
+    <path d="M 196 97 A 22 22 0 0 0 202 94" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <line x1="170" y1="113" x2="215" y2="113" stroke="var(--ink-3)" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <text x="206" y="108" font-size="9" fill="var(--ink-3)">30°</text>
+    <line x1="276" y1="52" x2="276" y2="113" stroke="var(--ink-3)" stroke-width="1"/>
+    <line x1="246" y1="52" x2="282" y2="52" stroke="var(--ink-3)" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <line x1="220" y1="113" x2="282" y2="113" stroke="var(--ink-3)" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <text x="280" y="88" font-size="10" fill="var(--ink-2)">5 m</text>
+    <text x="196" y="50" font-size="9" fill="var(--ink-3)">0,4 m</text>
+  </svg>
+  <figcaption>
+
+O centro $G$ do pneu desce $5\ \mathrm{m}$ entre $A$ e o plano horizontal. O pneu tem raio $0{,}4\ \mathrm{m}$, e o centro fica sempre $0{,}4\ \mathrm{m}$ acima da pista.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$$
+mg\,\Delta h = \frac12 m\left(r^2 + k_G^2\right)\omega^2
+\;\Rightarrow\;
+\omega = \sqrt{\frac{2(9{,}81)(5)}{0{,}4^2 + 0{,}3^2}} \approx 19{,}8\ \mathrm{rad/s}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — conservação de energia.** O pneu rola sem deslizar: o atrito age no ponto de contato, que tem velocidade zero, e não trabalha. A energia mecânica se conserva. Só importa quanto o centro $G$ desce: $\Delta h = 5\ \mathrm{m}$.
+
+**Passo 2 — a energia cinética de um corpo rolando.** Translação de $G$ mais rotação em torno de $G$, com $I_G = mk_G^2$ e $v_G = r\omega$:
+
+$$
+T = \frac12 m v_G^2 + \frac12 m k_G^2\omega^2 = \frac12 m\left(r^2 + k_G^2\right)\omega^2
+$$
+
+**Passo 3 — igualar.** Partindo do repouso:
+
+$$
+m g\,\Delta h = \frac12 m\left(r^2 + k_G^2\right)\omega^2
+\;\Rightarrow\;
+\omega^2 = \frac{2(9{,}81)(5)}{0{,}16 + 0{,}09} = 392{,}4
+$$
+
+$$
+\boxed{\omega \approx 19{,}8\ \mathrm{rad/s}}
+$$
+
+A massa cancela: $7\ \mathrm{kg}$ não entra na conta.
+
+<Caixa tipo="dica">
+
+Se tratasse o pneu como um ponto, $v = \sqrt{2g\Delta h} = 9{,}9\ \mathrm{m/s}$ daria $\omega = 24{,}8\ \mathrm{rad/s}$. Parte da energia vai para girar o pneu, por isso $\omega$ sai menor: $v_G = 0{,}4\cdot 19{,}8 = 7{,}9\ \mathrm{m/s}$.
+
+</Caixa>
+</Passos>
