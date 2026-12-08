@@ -1,0 +1,75 @@
+---
+origem: "2024.2 · 2025.2"
+tema: "Impulso angular · Carrinho preso a uma barra com binário e tração variáveis"
+temaId: momento-angular
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q13.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Uma barra de massa desprezível, de $4\ \mathrm{m}$, está sujeita a um momento de binário $M = (30t^2)\ \mathrm{N\cdot m}$, e o motor do carro fornece uma força de tração $F = 15t\ \mathrm{N}$ às rodas, onde $t$ está em segundos. Determine a velocidade do carro no instante $t = 5\ \mathrm{s}$. O carro parte do repouso. A massa total do carro e do motorista é $150\ \mathrm{kg}$. Despreze a dimensão do carro.
+
+<Figura>
+  <svg viewBox="0 0 280 150" role="img" aria-label="Vista de cima: barra de 4 metros presa a um pivô com momento M, e na outra ponta um carrinho empurrado pela força F perpendicular à barra">
+    <circle cx="40" cy="90" r="9" fill="var(--line-2)" stroke="var(--ink-2)" stroke-width="1.2"/>
+    <circle cx="40" cy="90" r="2.5" fill="var(--ink-2)"/>
+    <line x1="40" y1="90" x2="220" y2="90" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="214" y="72" width="40" height="36" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="218" y="94" font-size="9" fill="var(--warn)">150 kg</text>
+    <path d="M 58 72 A 26 26 0 1 0 64 104" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+    <path d="M 58 68 l 5 5 l -7 2 z" fill="var(--accent)"/>
+    <text x="54" y="50" font-size="10" fill="var(--accent)">M = 30t² N·m</text>
+    <line x1="262" y1="128" x2="262" y2="96" stroke="var(--accent)" stroke-width="1.8"/>
+    <path d="M 258 100 L 262 92 L 266 100 Z" fill="var(--accent)"/>
+    <text x="214" y="140" font-size="10" fill="var(--accent)">F = 15t N</text>
+    <line x1="40" y1="120" x2="234" y2="120" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="130" y="134" font-size="10" fill="var(--ink-3)">4 m</text>
+  </svg>
+  <figcaption>
+
+Vista de cima: o pivô gira com o binário $M$, e a tração $F$ empurra o carro perpendicularmente à barra.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$$
+\int_0^5\left(30t^2 + 15t\cdot 4\right)dt = 1250 + 750 = 2000\ \mathrm{N\cdot m\cdot s}
+\qquad
+v = \frac{2000}{150\cdot 4} = 3{,}33\ \mathrm{m/s}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — por que impulso angular.** As forças variam com o tempo e o carro gira em torno do pivô. O momento angular em relação ao eixo do pivô é $H = r\,m\,v$, com $r = 4\ \mathrm{m}$, e muda pelo impulso angular de tudo que gira o sistema. As forças do pivô e o peso não dão momento em relação a esse eixo; a barra não tem massa.
+
+**Passo 2 — o momento total em relação ao eixo.**
+
+$$
+M_{\text{total}} = M + F\,r = 30t^2 + 15t\cdot 4 = 30t^2 + 60t
+$$
+
+**Passo 3 — o impulso angular de $0$ a $5\ \mathrm{s}$.**
+
+$$
+\int_0^5\left(30t^2 + 60t\right)dt = \left[10t^3 + 30t^2\right]_0^5 = 1250 + 750 = 2000\ \mathrm{N\cdot m\cdot s}
+$$
+
+**Passo 4 — princípio do impulso e momento angular.** Partindo do repouso:
+
+$$
+0 + 2000 = r\,m\,v = 4\cdot 150\cdot v
+\;\Rightarrow\;
+\boxed{v = \frac{2000}{600} = 3{,}33\ \mathrm{m/s}}
+$$
+</Passos>
