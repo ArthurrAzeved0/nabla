@@ -1,0 +1,76 @@
+---
+origem: "2024.1"
+tema: "Conservação de energia · Corrente saindo de um tubo em quarto de círculo"
+temaId: conservacao-energia
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q09.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Uma mangueira oca com um quarto de circunferência $AB$ e raio médio $r$ contém uma corrente lisa que possui massa por comprimento unitário $m_0$. Se a corrente for solta do repouso a partir da posição mostrada, determine a velocidade quando ela aparecer completamente fora do tubo.
+
+<Figura>
+  <svg viewBox="0 0 260 170" role="img" aria-label="Tubo em quarto de círculo de centro O e raio r, da ponta A, no alto e à direita de O, até a ponta B, no chão logo abaixo de O">
+    <path d="M 160 30 L 250 30" stroke="var(--ink-3)" stroke-width="1.5"/>
+    <path d="M 20 140 L 250 140" stroke="var(--ink-3)" stroke-width="1.5"/>
+    <path d="M 160 30 A 110 110 0 0 1 50 140" fill="none" stroke="var(--ink-2)" stroke-width="12" stroke-linecap="butt"/>
+    <path d="M 160 30 A 110 110 0 0 1 50 140" fill="none" stroke="var(--accent-soft)" stroke-width="8"/>
+    <path d="M 160 30 A 110 110 0 0 1 50 140" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 2"/>
+    <circle cx="50" cy="30" r="3" fill="var(--ink-2)"/>
+    <text x="34" y="26" font-size="11" fill="var(--ink-2)">O</text>
+    <line x1="50" y1="30" x2="50" y2="134" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="50" y1="30" x2="128" y2="108" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="92" y="64" font-size="11" fill="var(--ink-3)">r</text>
+    <text x="162" y="22" font-size="11" fill="var(--ink-2)">A</text>
+    <text x="36" y="134" font-size="11" fill="var(--ink-2)">B</text>
+  </svg>
+  <figcaption>
+
+O tubo vai de $A$, na altura de $O$, até $B$, no chão bem abaixo de $O$. A corrente (tracejada) ocupa o tubo inteiro e sai por $B$, deitando no chão.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+O centro de massa da corrente desce de $\dfrac{2r}{\pi}$ abaixo de $O$ até $r$ abaixo de $O$:
+
+$$
+v = \sqrt{2gr\left(1 - \frac{2}{\pi}\right)} \approx 0{,}853\sqrt{gr}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a ideia.** O tubo e a corrente são lisos: não há atrito, e a energia mecânica se conserva. Toda a corrente anda com a mesma velocidade, então a energia cinética é a de uma massa só, $M = m_0L$, com $L = \frac{\pi r}{2}$.
+
+**Passo 2 — a altura inicial do centro de massa.** Medindo $\varphi$ a partir de $OA$, um pedaço $dL = r\,d\varphi$ está a $r\operatorname{sen}\varphi$ abaixo de $O$. A média sobre o quarto de círculo:
+
+$$
+\bar y_1 = -\frac{1}{\pi/2}\int_0^{\pi/2} r\operatorname{sen}\varphi\,d\varphi = -\frac{2r}{\pi}
+$$
+
+**Passo 3 — a altura final.** Fora do tubo, a corrente está toda no chão, na altura de $B$: $\bar y_2 = -r$. A queda do centro de massa é
+
+$$
+\Delta h = r - \frac{2r}{\pi} = r\left(1 - \frac{2}{\pi}\right)
+$$
+
+**Passo 4 — energia.** Partindo do repouso:
+
+$$
+\frac12\,(m_0L)\,v^2 = (m_0L)\,g\,r\left(1 - \frac2\pi\right)
+\;\Rightarrow\;
+\boxed{v = \sqrt{2gr\left(1 - \frac{2}{\pi}\right)} \approx 0{,}853\sqrt{gr}}
+$$
+
+A massa $m_0L$ cancela: a resposta não depende de quanto pesa a corrente.
+</Passos>
