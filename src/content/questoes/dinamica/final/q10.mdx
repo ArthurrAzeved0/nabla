@@ -1,0 +1,76 @@
+---
+origem: "2024.1"
+tema: "Coordenadas retangulares · Velocidade e aceleração numa hélice"
+temaId: coordenadas-retangulares
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q10.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Quando estamos em parques de diversões, nem imaginamos quanta física está por trás dos brinquedos. Imagine uma montanha-russa onde o carrinho desce em uma pista de trajetória helicoidal com velocidade escalar constante de acordo com as equações:
+
+$$
+x = A\operatorname{sen}(kt) \qquad y = A\cos(kt) \qquad z = C - Bt
+$$
+
+Sabendo que $A$, $B$, $C$ e $k$ são constantes, determine a velocidade e a aceleração para um instante $t$ qualquer.
+
+<Gabarito>
+$$
+\vec v = Ak\cos(kt)\,\hat\imath - Ak\operatorname{sen}(kt)\,\hat\jmath - B\,\hat k
+\qquad
+|\vec v| = \sqrt{A^2k^2 + B^2}
+$$
+
+$$
+\vec a = -Ak^2\operatorname{sen}(kt)\,\hat\imath - Ak^2\cos(kt)\,\hat\jmath
+\qquad
+|\vec a| = Ak^2
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — a velocidade é a derivada da posição**, componente por componente:
+
+$$
+v_x = \dot x = Ak\cos(kt)
+\qquad
+v_y = \dot y = -Ak\operatorname{sen}(kt)
+\qquad
+v_z = \dot z = -B
+$$
+
+**Passo 2 — o módulo.** Como $\cos^2 + \operatorname{sen}^2 = 1$:
+
+$$
+\boxed{|\vec v| = \sqrt{A^2k^2\cos^2(kt) + A^2k^2\operatorname{sen}^2(kt) + B^2} = \sqrt{A^2k^2 + B^2}}
+$$
+
+Não depende de $t$: é a "velocidade escalar constante" do enunciado.
+
+**Passo 3 — a aceleração é a derivada da velocidade.**
+
+$$
+a_x = -Ak^2\operatorname{sen}(kt)
+\qquad
+a_y = -Ak^2\cos(kt)
+\qquad
+a_z = 0
+$$
+
+$$
+\boxed{|\vec a| = Ak^2}
+$$
+
+**Leitura física.** $\vec a = -k^2\,(x\,\hat\imath + y\,\hat\jmath)$: aponta horizontalmente para o eixo da hélice. A velocidade escalar não muda, então não há aceleração tangencial; toda a aceleração é a normal (centrípeta) da curva.
+</Passos>
