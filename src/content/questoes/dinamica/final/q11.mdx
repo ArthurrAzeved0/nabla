@@ -1,0 +1,80 @@
+---
+origem: "2024.2 · 2025.2"
+tema: "Retilíneo · Aceleração em função da velocidade, a = 10 − 0,9v²"
+temaId: aceleracao-funcao-velocidade
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q11.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Uma bola de boliche é solta de um barco até que atinja a superfície de um lago com velocidade de $8\ \mathrm{m/s}$. Considerando que a bola experimenta uma aceleração de $a = 10 - 0{,}9v^2$ quando está na água, determine a velocidade da bola quando ela atinge o fundo do lago, a $10\ \mathrm{m}$ de profundidade.
+
+<Figura>
+  <svg viewBox="0 0 220 160" role="img" aria-label="Barco na superfície de um lago de 10 metros de profundidade, com uma bola entrando na água">
+    <rect x="10" y="40" width="200" height="110" fill="var(--accent-soft)" opacity="0.6"/>
+    <line x1="10" y1="40" x2="210" y2="40" stroke="var(--accent)" stroke-width="1.5"/>
+    <line x1="10" y1="150" x2="210" y2="150" stroke="var(--ink-2)" stroke-width="2"/>
+    <path d="M 100 40 L 112 26 L 196 26 L 186 40 Z" fill="var(--line-2)" stroke="var(--ink-2)" stroke-width="1.2"/>
+    <circle cx="80" cy="48" r="6" fill="var(--ink-2)"/>
+    <line x1="80" y1="58" x2="80" y2="78" stroke="var(--warn)" stroke-width="1.5"/>
+    <path d="M 76 74 L 80 82 L 84 74 Z" fill="var(--warn)"/>
+    <text x="86" y="72" font-size="10" fill="var(--warn)">8 m/s</text>
+    <line x1="150" y1="44" x2="150" y2="146" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="156" y="100" font-size="10" fill="var(--ink-2)">10 m</text>
+  </svg>
+  <figcaption>
+
+A bola entra na água a $8\ \mathrm{m/s}$; dentro dela, a aceleração depende da velocidade.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$$
+v^2 = \frac{10 + 47{,}6\,e^{-18}}{0{,}9}
+\;\Rightarrow\;
+v \approx 3{,}33\ \mathrm{m/s}
+$$
+
+É praticamente a velocidade terminal, $\sqrt{10/0{,}9} = 3{,}33\ \mathrm{m/s}$.
+</Gabarito>
+
+<Passos>
+**Passo 1 — escolher a forma certa.** A aceleração vem em função de $v$, e a distância percorrida é dada. Use $a = v\,\dfrac{dv}{ds}$, que liga $v$ a $s$ sem passar pelo tempo:
+
+$$
+v\,\frac{dv}{ds} = 10 - 0{,}9v^2
+\;\Rightarrow\;
+\int_8^{v}\frac{v\,dv}{10 - 0{,}9v^2} = \int_0^{10}ds
+$$
+
+**Passo 2 — integrar.** Com $u = 10 - 0{,}9v^2$, $du = -1{,}8v\,dv$:
+
+$$
+-\frac{1}{1{,}8}\ln\left(\frac{10 - 0{,}9v^2}{10 - 0{,}9\cdot 64}\right) = 10
+\;\Rightarrow\;
+\frac{10 - 0{,}9v^2}{-47{,}6} = e^{-18}
+$$
+
+**Passo 3 — isolar $v$.**
+
+$$
+0{,}9v^2 = 10 + 47{,}6\,e^{-18}
+\;\Rightarrow\;
+\boxed{v \approx 3{,}33\ \mathrm{m/s}}
+$$
+
+O termo $47{,}6\,e^{-18} \approx 7\times10^{-7}$ é desprezível.
+
+**Leitura física.** A bola entra mais rápido do que a velocidade terminal: $a = 10 - 0{,}9\cdot 64 = -47{,}6\ \mathrm{m/s^2}$, ela freia forte. A aceleração some quando $0{,}9v^2 = 10$, em $v = 3{,}33\ \mathrm{m/s}$, e a bola se aproxima desse valor muito antes de chegar ao fundo.
+</Passos>
