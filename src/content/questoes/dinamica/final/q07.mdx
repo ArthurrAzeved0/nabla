@@ -1,0 +1,70 @@
+---
+origem: "2024.1"
+tema: "Retilíneo · Velocidade dada em função da posição, v = −2s²"
+temaId: aceleracao-funcao-posicao
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q07.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Um objeto move-se ao longo de uma linha reta de modo que sua velocidade é definida como $v = (-2s^2)\ \mathrm{m/s}$, em que $s$ está em metros. Se $s = 2\ \mathrm{m}$ quando $t = 0\ \mathrm{s}$, determine a velocidade e a aceleração em $t = 2\ \mathrm{s}$.
+
+<Gabarito>
+$s(t) = \dfrac{2}{1 + 4t}$, então $s(2) = \dfrac29\ \mathrm{m}$
+
+$$
+v = -\frac{8}{81} \approx -0{,}0988\ \mathrm{m/s}
+\qquad
+a = \frac{64}{729} \approx 0{,}0878\ \mathrm{m/s^2}
+$$
+</Gabarito>
+
+<Passos>
+**Passo 1 — achar $s(t)$.** A velocidade é dada em função de $s$, então separe as variáveis em $v = ds/dt$:
+
+$$
+\frac{ds}{dt} = -2s^2
+\;\Rightarrow\;
+\int_2^{s}\frac{ds}{s^2} = -2\int_0^t dt
+\;\Rightarrow\;
+-\frac1s + \frac12 = -2t
+\;\Rightarrow\;
+s = \frac{2}{1 + 4t}
+$$
+
+**Passo 2 — a posição em $t = 2\ \mathrm{s}$.** $s = \dfrac{2}{9}\ \mathrm{m} \approx 0{,}222\ \mathrm{m}$.
+
+**Passo 3 — a velocidade.**
+
+$$
+\boxed{v = -2s^2 = -2\left(\frac29\right)^2 = -\frac{8}{81} \approx -0{,}0988\ \mathrm{m/s}}
+$$
+
+O sinal negativo diz que o objeto anda no sentido de $s$ decrescente.
+
+**Passo 4 — a aceleração.** Com $v$ função de $s$, use $a = v\,\dfrac{dv}{ds}$:
+
+$$
+a = (-2s^2)(-4s) = 8s^3 = 8\left(\frac29\right)^3 = \frac{64}{729}
+\qquad
+\boxed{a \approx 0{,}0878\ \mathrm{m/s^2}}
+$$
+
+Positiva, contra a velocidade: o objeto está freando.
+
+<Caixa tipo="dica" rotulo="Qual fórmula usar">
+
+$a = dv/dt$ serve quando $v$ é dada em $t$; quando $v$ vem em $s$, a regra da cadeia dá $a = \dfrac{dv}{ds}\dfrac{ds}{dt} = v\,\dfrac{dv}{ds}$, sem precisar de $s(t)$. Aqui $s(t)$ só é necessária para saber **onde** o objeto está em $t = 2\ \mathrm{s}$.
+
+</Caixa>
+</Passos>
