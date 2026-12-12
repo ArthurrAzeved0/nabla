@@ -404,7 +404,7 @@ Dividir pela expressão em $u$ (ou por $v^3$, $y^2$...) pode **perder soluções
 
 ### A ideia
 
-Aqui a prova testa se você sabe **traduzir o enunciado em EDO** e depois usar os dados numéricos para achar as constantes. São três modelos que se repetem há anos:
+Aqui a prova testa se você sabe **traduzir o enunciado em EDO** e depois usar os dados numéricos para achar as constantes. São quatro modelos que se repetem há anos:
 
 ### Crescimento/decaimento exponencial
 
@@ -504,6 +504,55 @@ $$
 - $c_e$ — concentração da solução que entra (kg/L); $r_e$ — vazão de entrada (L/min);
 - $A/V(t)$ — concentração dentro do tanque; $r_s$ — vazão de saída;
 - Se $r_e = r_s$, o volume é constante; senão, $V(t) = V_0 + (r_e - r_s)t$. É uma linear de 1ª ordem.
+
+</Caixa>
+
+### Queda com resistência do meio e velocidade limite
+
+**A ideia.** Um corpo que cai sente duas forças: o peso, que puxa para baixo, e o meio (ar, água), que freia. O freio cresce com a velocidade. Enquanto ele é menor que o peso, o corpo acelera; quando os dois empatam, a aceleração some e o corpo passa a cair com velocidade constante, a **velocidade limite**. Com o eixo positivo para baixo, a 2ª lei de Newton dá a EDO, e o enunciado diz qual é o freio:
+
+<Formula rotulo="Resistência proporcional a v">
+
+$$
+m\frac{dv}{dt} = mg - kv \quad\Longrightarrow\quad v(t) = \frac{mg}{k} + \left(v_0 - \frac{mg}{k}\right)e^{-kt/m}
+$$
+
+</Formula>
+
+<Formula rotulo="Resistência proporcional a v²">
+
+$$
+m\frac{dv}{dt} = mg - kv^2 \quad\Longrightarrow\quad \frac{v_L + v}{v_L - v} = \frac{v_L + v_0}{v_L - v_0}\;e^{2\sqrt{kg/m}\,t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $v(t)$ — velocidade do corpo, positiva para baixo; $v_0 = v(0)$ — velocidade inicial;
+- $m$ — massa; $g$ — gravidade; $mg$ — o peso;
+- $k$ — constante da resistência do meio ($kv$ ou $kv^2$ é a força que freia);
+- $v_L$ — velocidade limite: $\dfrac{mg}{k}$ no caso linear, $\sqrt{\dfrac{mg}{k}}$ no caso quadrático.
+
+</Caixa>
+
+A **velocidade limite sai sem resolver a EDO**: é só zerar a aceleração. $\dfrac{dv}{dt} = 0$ dá $mg = kv_L$ ou $mg = kv_L^2$. A EDO resolvida só é necessária quando pedem $v(t)$.
+
+O caso linear é uma linear de 1ª ordem (ou separável). O quadrático é separável: escreva $mg - kv^2 = k\,(v_L^2 - v^2)$, separe $\dfrac{dv}{v_L^2 - v^2} = \dfrac{k}{m}\,dt$ e use frações parciais, $\dfrac{1}{v_L^2 - v^2} = \dfrac{1}{2v_L}\left(\dfrac{1}{v_L - v} + \dfrac{1}{v_L + v}\right)$. Partindo do repouso, $v_0 = 0$, a razão da direita vale $1$, e isolando $v$:
+
+$$
+v(t) = v_L\,\frac{1 - e^{-2\sqrt{kg/m}\,t}}{1 + e^{-2\sqrt{kg/m}\,t}} = v_L\tanh\!\left(\sqrt{\frac{kg}{m}}\;t\right)
+$$
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+Corpo de $m = 1$ kg solto do repouso num meio com resistência $0{,}1\,v^2$, com $g = 10$ m/s². Velocidade limite: $v_L = \sqrt{\dfrac{1\cdot 10}{0{,}1}} = \sqrt{100} = 10$ m/s. A taxa da exponencial é $\sqrt{kg/m} = \sqrt{0{,}1\cdot 10/1} = 1$ s⁻¹, então $v(t) = 10\tanh t$. Depois de 1 s: $v(1) = 10\tanh 1 \approx 10\cdot 0{,}762 = 7{,}62$ m/s, já três quartos da velocidade limite.
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+1º EE 2022.2: corpo lançado para baixo com $v_0$, resistência $kv^2$; pedem a relação entre $v$ e $t$, a prova de que, partindo do repouso, $v = \sqrt{mg/k}\;\dfrac{1 - e^{-2\sqrt{kg/m}\,t}}{1 + e^{-2\sqrt{kg/m}\,t}}$, e a velocidade limite. Valeu 4 pontos.
 
 </Caixa>
 
