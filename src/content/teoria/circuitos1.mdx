@@ -1347,6 +1347,100 @@ A corrente do indutor começa em zero **e com derivada zero** — ela vai demora
 
 </Caixa>
 
+### Quando o circuito tem fonte controlada
+
+**A ideia.** A fonte controlada **não** é elemento armazenador: ela não guarda nada de um instante para o outro. Seu valor é sempre "$k$ vezes alguma coisa do circuito", e essa coisa pode saltar no chaveamento. Então a controlada entra nos três circuitos do roteiro — $0^-$, $0^+$ e o da derivada — **como fonte, nunca desativada**, e é recalculada em cada um a partir do valor que a variável de controle tem **naquele** circuito.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_1$, $i_1$, $i_x$ — a **variável de controle**: a tensão ou a corrente de algum elemento, que a fonte copia;
+- $k$ — o ganho da fonte, que dá o valor dela: $k\,v_1$, $k\,i_x$ (em $\mathrm{A/V}$, $\mathrm{V/A}$ ou adimensional, conforme o tipo);
+- $v_C(0^+)$, $i_L(0^+)$ — continuam sendo as **únicas** grandezas que atravessam o chaveamento.
+
+</Caixa>
+
+O roteiro de três circuitos não muda. Muda o que se faz com a controlada em cada um:
+
+1. **Em $0^-$**, com capacitor aberto e indutor em fio, ache a variável de controle e, com ela, o valor da fonte. Se a controlada não tem nenhuma fonte independente que a alimente — o capacitor aberto bloqueia o caminho, por exemplo —, ela vale **zero**: uma fonte de corrente de $0\ \mathrm{A}$ é um **aberto**, e uma de tensão de $0\ \mathrm{V}$ é um **curto**.
+2. **Na continuidade**, só $v_C$ e $i_L$ passam. O valor da controlada **não** passa.
+3. **Em $0^+$**, com o capacitor como fonte de $v_C(0^+)$ e o indutor como fonte de $i_L(0^+)$, ache de novo a variável de controle — ela é uma grandeza qualquer do circuito novo — e daí o novo valor da fonte. É comum ela **saltar** de zero para um valor grande, e é ela que acorda o resto do circuito.
+
+<Caixa tipo="macete">
+
+**O laço que só fecha com zero.** Em regime, se a controlada fica num laço ou num nó **só com o próprio resistor que a controla**, escreva a LKT ou a LKC desse trecho. Sai algo como $v_1 = 2v_1$ ou $2v_1 = \tfrac{v_1}{5} + \tfrac{v_1}{6} + \tfrac{v_1}{6}$, e a única solução é $v_1 = 0$: a controlada não consegue se sustentar sozinha. Não é atalho, é a conta — mas, sabendo dela, você já espera o zero.
+
+</Caixa>
+
+<Caixa tipo="dica" rotulo="O erro de desativar a controlada">
+
+Ao montar o circuito de $0^+$, **não** zere a controlada como se fosse fonte independente, nem a "congele" no valor de $0^-$. As duas coisas dão a mesma resposta errada, porque nos quesitos de prova a controlada quase sempre vale zero em $0^-$ e é justamente o salto dela que faz $di/dt$ ou $dv/dt$ não serem zero.
+
+</Caixa>
+
+<Circuito
+  alt="Fonte de 10 + 20u(t) V em série com capacitor de 0,1 F e resistor de 5 Ω com tensão v1; à direita, fonte controlada de corrente v1/2 A alimentando um 6 Ω e um indutor de 2 H em paralelo, com a corrente i no indutor"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "10 + 20u(t) V" },
+    { t: "C", de: [0, 0], para: [2.6, 0], valor: "0,1 F" },
+    { t: "tensao", de: [2.6, 0], para: [0, 0], rotulo: "v_C", abaixo: true },
+    { t: "R", de: [2.6, 0], para: [2.6, 2.6], valor: "5 Ω", abaixo: true },
+    { t: "tensao", de: [2.6, 2.6], para: [2.6, 0], rotulo: "v_1", abaixo: false },
+    { t: "Id", de: [4.6, 2.6], para: [4.6, 0], rotulo: "v_1/2 A", abaixo: true },
+    { t: "fio", pts: [[4.6, 0], [8.6, 0]] },
+    { t: "no", em: [6.6, 0] },
+    { t: "R", de: [6.6, 0], para: [6.6, 2.6], valor: "6 Ω", abaixo: true },
+    { t: "L", de: [8.6, 0], para: [8.6, 2.6], valor: "2 H", abaixo: true },
+    { t: "corrente", de: [8.6, 0.4], para: [8.6, 1.1], rotulo: "i", abaixo: false },
+    { t: "fio", pts: [[0, 2.6], [8.6, 2.6]] },
+    { t: "no", em: [2.6, 2.6] },
+    { t: "no", em: [4.6, 2.6] },
+    { t: "no", em: [6.6, 2.6] },
+    { t: "terra", em: [3.6, 2.6] },
+  ]}
+>
+
+A fonte da esquerda vale $10\ \mathrm{V}$ antes de $t = 0$ e $30\ \mathrm{V}$ depois. A controlada da direita copia a tensão $v_1$ do $5\ \Omega$ — que só existe enquanto o capacitor deixar passar corrente.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a controlada que acorda em 0⁺">
+
+No circuito da figura, ache $dv_C/dt$ e $di/dt$ em $0^+$.
+
+**$0^-$** (fonte em $10\ \mathrm{V}$, capacitor aberto, indutor em fio): sem corrente no $5\ \Omega$, $v_1 = 0$ e a controlada vale $0\ \mathrm{A}$ — um aberto. Nada alimenta a direita:
+
+$$
+v_C(0^-) = 10\ \mathrm{V}
+\qquad\qquad
+i(0^-) = 0
+$$
+
+**$0^+$** (fonte em $30\ \mathrm{V}$, capacitor como fonte de $10\ \mathrm{V}$, indutor como fonte de $0\ \mathrm{A}$): a LKT da malha da esquerda dá a nova variável de controle, e com ela a nova controlada:
+
+$$
+v_1(0^+) = 30 - 10 = 20\ \mathrm{V}
+\qquad\Longrightarrow\qquad
+\frac{v_1}{2} = 10\ \mathrm{A}
+$$
+
+A controlada **saltou** de $0$ para $10\ \mathrm{A}$. Na esquerda, a corrente do $5\ \Omega$ é a do capacitor; na direita, com o indutor valendo $0\ \mathrm{A}$, os $10\ \mathrm{A}$ descem todos pelo $6\ \Omega$, cuja tensão é a do indutor:
+
+$$
+i_C(0^+) = \frac{20}{5} = 4\ \mathrm{A}
+\quad\Longrightarrow\quad
+\frac{dv_C(0^+)}{dt} = \frac{4}{0{,}1} = 40\ \mathrm{V/s}
+$$
+
+$$
+v_L(0^+) = 6 \cdot 10 = 60\ \mathrm{V}
+\quad\Longrightarrow\quad
+\frac{di(0^+)}{dt} = \frac{60}{2} = 30\ \mathrm{A/s}
+$$
+
+Quem tivesse "congelado" a controlada no zero de $0^-$ acharia $di/dt = 0$. O salto de $v_1$ é o quesito inteiro ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-natural" num="15" titulo="Resposta natural: RC e RL sem excitação">
