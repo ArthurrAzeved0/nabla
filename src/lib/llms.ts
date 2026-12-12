@@ -57,7 +57,7 @@ export async function textoCadeira(id: string): Promise<string> {
         d.estiloDeProva && "questão no estilo da prova (sem prova antiga confirmada)",
       ].filter(Boolean);
       partes.push(
-        `## ${ROTULO_PROVA[p]} · Questão ${String(q.numero).padStart(2, "0")}\n\n` +
+        `## ${ROTULO_PROVA[p]} · Questão ${String(q.ordem).padStart(2, "0")}\n\n` +
           `${meta.join(" · ")}\n\n${mdxParaTexto(q.entry.body ?? "")}`,
       );
     }

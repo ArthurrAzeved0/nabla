@@ -43,7 +43,12 @@ export interface InfoQuestao {
   entry: EntradaQuestao;
   cadeira: string;
   prova: Prova;
+  /** número do ARQUIVO (qNN). Fixa o id — e o progresso salvo no navegador. */
   numero: number;
+  /** número EXIBIDO: a posição na avaliação, 1..N. Quando uma questão repetida
+      é fundida noutra, o arquivo some e a numeração na tela não fica com
+      buraco — sem mexer no id das outras, que guardam o progresso do aluno. */
+  ordem: number;
   /** âncora e chave do progresso: <cadeira>-<prova>-<NN> */
   id: string;
   assunto: Assunto;
@@ -115,6 +120,7 @@ export async function questoesDa(cadeira: string): Promise<InfoQuestao[]> {
         cadeira,
         prova,
         numero,
+        ordem: 0,
         id: `${cadeira}-${prova}-${String(numero).padStart(2, "0")}`,
         assunto,
         periodos: periodos(d.origem),
@@ -122,8 +128,13 @@ export async function questoesDa(cadeira: string): Promise<InfoQuestao[]> {
         metadados,
       };
     })
-    .sort((a, b) => PROVAS.indexOf(a.prova) - PROVAS.indexOf(b.prova) || a.numero - b.numero);
+    .sort((a, b) => PROVAS.indexOf(a.prova) - PROVAS.indexOf(b.prova) || a.numero - b.numero)
+    .map((q, i, todas) => ({ ...q, ordem: todas.slice(0, i + 1).filter((x) => x.prova === q.prova).length }));
 }
+
+/* Questão sem semestre na origem ("Banco", "2ª chamada", "sem data") ganha
+   este valor no filtro de período, para não sumir de todo filtro. */
+export const SEM_DATA = "sem-data";
 
 /* As opções dos filtros, montadas só com o que aparece na lista dada — chip
    que filtraria para zero questões não é mostrado. */
@@ -154,15 +165,17 @@ export function facetasDe(lista: InfoQuestao[], voc: Vocabulario | undefined): F
       opcoes: idsAss.map((id) => ({ id, rotulo: rotAss.get(id) ?? id, n: nAss.get(id)! })),
     });
 
-  const nPer = conta((q) => q.periodos);
+  const nPer = conta((q) => (q.periodos.length ? q.periodos : [SEM_DATA]));
   if (nPer.size > 1)
     out.push({
       chave: "periodo",
       rotulo: "Período",
       opcoes: [...nPer.keys()]
+        .filter((p) => p !== SEM_DATA)
         .sort()
         .reverse()
-        .map((p) => ({ id: p, rotulo: p, n: nPer.get(p)! })),
+        .map((p) => ({ id: p, rotulo: p, n: nPer.get(p)! }))
+        .concat(nPer.has(SEM_DATA) ? [{ id: SEM_DATA, rotulo: "Sem data", n: nPer.get(SEM_DATA)! }] : []),
     });
 
   for (const [chave, f] of Object.entries(voc?.metadados ?? {})) {
@@ -177,7 +190,7 @@ export function facetasDe(lista: InfoQuestao[], voc: Vocabulario | undefined): F
 export function atributosFiltro(q: InfoQuestao): Record<string, string> {
   const a: Record<string, string> = {
     "data-f-assunto": q.assunto?.id ?? "",
-    "data-f-periodo": q.periodos.join(" "),
+    "data-f-periodo": q.periodos.length ? q.periodos.join(" ") : SEM_DATA,
   };
   for (const [k, v] of Object.entries(q.metadados)) a[`data-f-${k}`] = v.join(" ");
   return a;

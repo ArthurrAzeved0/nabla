@@ -57,7 +57,7 @@ const grupos = agrupar
       {g.itens.map(({ q, Conteudo }) => (
         <Questao
           id={q.id}
-          numero={q.numero}
+          numero={q.ordem}
           prova={ROTULO_PROVA[q.prova]}
           origem={q.entry.data.origem}
           tema={q.assunto?.rotulo ?? ""}
