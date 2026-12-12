@@ -1,0 +1,89 @@
+---
+/* **************************************************************************
+   * Nabla — Guia do aluno POLI/UPE                     ListaQuestoes.astro *
+   *------------------------------------------------------------------------*
+   * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+   * Todos os direitos reservados.                                          *
+   *                                                                        *
+   * Software proprietário — ver arquivo LICENSE.                           *
+   *                                                                        *
+   * Autor:   Arthur Epifanio De Azevedo                                    *
+   * Página:  https://github.com/ArthurrAzeved0                             *
+   * Contato: arthur_azevedo05@hotmail.com                                  *
+   ************************************************************************** */
+/* Lista de questões já resolvidas (InfoQuestao). Usada pela página da prova
+   e pela página "praticar" de uma seção da teoria — o cartão e o "Ver
+   material" saem iguais nas duas, porque vêm daqui.
+
+   `agrupar` põe um título por avaliação (1º EE, 2º EE, Final): é como a
+   página da seção mantém a divisão que o site já tem. */
+import { render } from "astro:content";
+import Questao from "./Questao.astro";
+import Gabarito from "./Gabarito.astro";
+import Passos from "./Passos.astro";
+import Figura from "./Figura.astro";
+import Circuito from "./Circuito.astro";
+import DiagramaMoody from "./DiagramaMoody.astro";
+import Caixa from "./Caixa.astro";
+import { PROVAS, ROTULO_PROVA, atributosFiltro, type InfoQuestao } from "~/lib/questoes";
+
+interface Props {
+  itens: InfoQuestao[];
+  agrupar?: boolean;
+}
+const { itens, agrupar = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const MDX = { Gabarito, Passos, Figura, Caixa, Circuito, DiagramaMoody };
+
+const renderizadas = await Promise.all(
+  itens.map(async (q) => ({ q, Conteudo: (await render(q.entry)).Content })),
+);
+const grupos = agrupar
+  ? PROVAS.map((p) => ({ prova: p, itens: renderizadas.filter((r) => r.q.prova === p) })).filter(
+      (g) => g.itens.length,
+    )
+  : [{ prova: null, itens: renderizadas }];
+---
+
+{
+  grupos.map((g) => (
+    <div class="grupo" data-grupo>
+      {g.prova && (
+        <h2 class="titulo-grupo">
+          {ROTULO_PROVA[g.prova]}
+          <span class="num">{g.itens.length}</span>
+        </h2>
+      )}
+      {g.itens.map(({ q, Conteudo }) => (
+        <Questao
+          id={q.id}
+          numero={q.numero}
+          prova={ROTULO_PROVA[q.prova]}
+          origem={q.entry.data.origem}
+          tema={q.assunto?.rotulo ?? ""}
+          resumo={q.entry.data.resumo}
+          pontos={q.pontos}
+          estiloDeProva={q.entry.data.estiloDeProva}
+          material={q.assunto?.secao ? `${base}cadeiras/${q.cadeira}/#${q.assunto.secao}` : undefined}
+          filtro={atributosFiltro(q)}
+        >
+          <Conteudo components={MDX} />
+        </Questao>
+      ))}
+    </div>
+  ))
+}
+
+<style>
+  .titulo-grupo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin-top: var(--e-7);
+  }
+  .num {
+    font-family: var(--f-mono);
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+  }
+</style>

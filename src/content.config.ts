@@ -15,7 +15,7 @@
 
    Aqui está o ganho central da migração: o que antes era convenção
    combinada em comentário (e quebrava calada) agora é CONTRATO verificado
-   no build. Questão sem gabarito, tema que não existe no mapa da teoria ou
+   no build. Questão sem gabarito, assunto fora do vocabulário da cadeira ou
    prova fora de {1ee,2ee,final} viram ERRO DE BUILD, não bug silencioso.
    ========================================================================== */
 /* `z` vem de "astro/zod", não de "astro:content": a reexportação dali está
@@ -41,16 +41,14 @@ const cadeiras = defineCollection({
        renumerado a cada cadeira nova, e era uma decisão a tomar sem critério
        — "por que Cálculo 3 antes de Eletromagnetismo?". Alfabético não tem
        essa dúvida e não tem manutenção. */
-    /* Mapa tema -> id da seção da teoria. Alimenta os botões "Ver material"
-       (na questão) e "Praticar este assunto" (na teoria). Antes vivia solto
-       em js/cursos.js; agora é validado. */
-    teoria: z.record(z.string(), z.string()),
+    /* O mapa assunto -> seção da teoria NÃO mora aqui: está no vocabulário
+       da cadeira, em src/content/assuntos/<id>.json. */
   }),
 });
 
 /* ------------------------------------------------------------------ teoria
    Um arquivo MDX por cadeira. As seções são <section class="topico"> com id
-   — o mesmo id que o mapa `teoria` da cadeira aponta. */
+   — o mesmo id que a `secao` dos assuntos da cadeira aponta. */
 const teoria = defineCollection({
   loader: glob({ base: "src/content/teoria", pattern: "**/*.mdx" }),
   schema: z.object({
@@ -94,12 +92,24 @@ const questoes = defineCollection({
 
        Ausente só nas questões inventadas, que se declaram por estiloDeProva. */
     origem: z.string().optional(),
-    /* Rótulo legível do assunto: "Limites", "Campo magnético · Fios num quadrado". */
-    tema: z.string(),
-    /* CHAVE do mapa `teoria` da cadeira. É o que liga a questão à seção
-       certa do conteúdo; validado contra o mapa em tempo de build. */
-    temaId: z.string(),
-    pontos: z.string().optional(),
+    /* ASSUNTO: chave do vocabulário da cadeira (src/content/assuntos/<cadeira>.json).
+       É a etiqueta que aparece, o filtro "por assunto" e o "Ver material" —
+       uma coisa só, escrita uma vez no vocabulário. Por isso a questão não
+       digita rótulo: "Teorema de Green" não tem como virar "Green · integral
+       no triângulo" num arquivo e "Teorema de Green" noutro. Validado contra
+       o vocabulário em tempo de build (verificar-conteudo + página da prova). */
+    assunto: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    /* Descrição curta do problema ("Pneu rolando rampa abaixo"). Não é
+       etiqueta: fica como dica no assunto e alimenta o llms.txt. */
+    resumo: z.string().optional(),
+    /* Facetas extras para filtro, declaradas no vocabulário da cadeira com
+       valores fechados (ex.: amortecimento: subamortecido). Só onde fazem
+       sentido — a questão que não se encaixa simplesmente não tem a chave. */
+    metadados: z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional(),
+    /* Valor da questão na prova, como NÚMERO (2.5). O rótulo "2,5 pts" é
+       formatado na exibição, então não existe mais "1,50 pt" ao lado de
+       "1,5 pts". */
+    pontos: z.number().positive().optional(),
     /* Questão inventada/prevista, sem prova antiga confirmada. */
     estiloDeProva: z.boolean().default(false),
     })
@@ -110,6 +120,37 @@ const questoes = defineCollection({
         "questão sem procedência: informe `origem` ou marque `estiloDeProva: true`",
       path: ["origem"],
     }),
+});
+
+/* ---------------------------------------------------------------- assuntos
+   O vocabulário de assuntos de cada cadeira: um JSON por cadeira, com o
+   mesmo nome da cadeira. Cada assunto pertence a UMA seção da teoria (é para
+   lá que o "Ver material" aponta), e uma seção pode ter vários assuntos.
+   `metadados` declara as facetas extras com os valores permitidos. */
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const assuntos = defineCollection({
+  loader: glob({ base: "src/content/assuntos", pattern: "*.json" }),
+  schema: z.object({
+    assuntos: z
+      .array(
+        z.object({
+          id: slug,
+          /* Curto e sem "·": é etiqueta e é chip de filtro. */
+          rotulo: z.string().max(40).refine((r) => !r.includes("·"), "rótulo sem ·"),
+          secao: z.string(),
+        }),
+      )
+      .min(1),
+    metadados: z
+      .record(
+        slug,
+        z.object({
+          rotulo: z.string(),
+          valores: z.array(z.object({ id: slug, rotulo: z.string() })).min(2),
+        }),
+      )
+      .default({}),
+  }),
 });
 
 /* -------------------------------------------------------------------- grade
@@ -196,6 +237,6 @@ const grade = defineCollection({
     }),
 });
 
-export const collections = { cadeiras, teoria, questoes, grade };
+export const collections = { cadeiras, teoria, questoes, assuntos, grade };
 export { PROVAS };
 export type Prova = (typeof PROVAS)[number];

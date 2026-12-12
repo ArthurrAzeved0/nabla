@@ -11,8 +11,10 @@
    * Página:  https://github.com/ArthurrAzeved0                             *
    * Contato: arthur_azevedo05@hotmail.com                                  *
    ************************************************************************** */
-/* Painel de estudo da prova: progresso, filtro por status e simulado.
+/* Painel de estudo da prova: progresso, filtros e simulado.
    Fica acima da lista de questões. A ilha em painel.ts liga tudo. */
+import type { Faceta } from "~/lib/questoes";
+
 interface Props {
   cadeira: string;
   prova: string;
@@ -20,8 +22,10 @@ interface Props {
   ids: string[];
   /** total de questões da cadeira inteira, para a barra de progresso */
   totalCadeira: number;
+  /** filtros por assunto, período e metadados (só o que existe nesta lista) */
+  facetas?: Faceta[];
 }
-const { cadeira, prova, ids, totalCadeira } = Astro.props;
+const { cadeira, prova, ids, totalCadeira, facetas = [] } = Astro.props;
 ---
 
 <section
@@ -81,11 +85,34 @@ const { cadeira, prova, ids, totalCadeira } = Astro.props;
     </button>
   </div>
 
+  {
+    facetas.length > 0 && (
+      <div class="facetas" role="group" aria-label="Filtrar por assunto, período e tipo">
+        {facetas.map((f) => (
+          <label class="faceta">
+            <span class="rot-f">{f.rotulo}</span>
+            <select data-faceta={f.chave}>
+              <option value="">Todos</option>
+              {f.opcoes.map((o) => (
+                <option value={o.id}>
+                  {o.rotulo} ({o.n})
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <button type="button" class="btn-txt oculto" data-limpar-facetas>
+          Limpar filtros
+        </button>
+      </div>
+    )
+  }
+
   <p class="aviso-vazio oculto" data-vazio>Nenhuma questão neste filtro.</p>
 
   <form class="config-sim oculto" data-config-simulado>
     <p class="explica">
-      Sorteia questões desta prova, esconde os gabaritos e roda um cronômetro. No fim, você
+      Sorteia questões desta lista (respeitando os filtros de assunto e período), esconde os gabaritos e roda um cronômetro. No fim, você
       corrige e vê a nota.
     </p>
     <label>
@@ -200,6 +227,43 @@ const { cadeira, prova, ids, totalCadeira } = Astro.props;
     color: var(--rev);
   }
 
+  .facetas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--e-3);
+    margin-top: var(--e-3);
+  }
+  .faceta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 160px;
+    max-width: 320px;
+  }
+  .rot-f {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .faceta select {
+    font: inherit;
+    font-size: var(--t-sm);
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-botao);
+    padding: 5px 8px;
+    min-width: 0;
+    width: 100%;
+  }
+  .faceta select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
   .filtros {
     display: flex;
     gap: var(--e-2);

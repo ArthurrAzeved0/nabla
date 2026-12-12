@@ -1,0 +1,58 @@
+{
+  "assuntos": [
+    { "id": "equacao-linear-1a-ordem", "rotulo": "Equação linear de 1ª ordem", "secao": "ed-lineares" },
+    { "id": "equacao-exata", "rotulo": "Equação exata", "secao": "ed-exatas" },
+    { "id": "fator-integrante-exata", "rotulo": "Fator integrante para tornar exata", "secao": "ed-exatas" },
+    { "id": "equacao-de-bernoulli", "rotulo": "Equação de Bernoulli", "secao": "ed-bernoulli" },
+    { "id": "substituicoes", "rotulo": "Substituições em EDO de 1ª ordem", "secao": "ed-substituicoes" },
+    { "id": "crescimento-exponencial", "rotulo": "Crescimento e decaimento exponencial", "secao": "ed-aplicacoes1" },
+    { "id": "arrefecimento-de-newton", "rotulo": "Lei do arrefecimento de Newton", "secao": "ed-aplicacoes1" },
+    { "id": "queda-com-resistencia", "rotulo": "Queda com resistência do meio", "secao": "ed-aplicacoes1" },
+    { "id": "equacao-caracteristica", "rotulo": "Equação característica", "secao": "ed-homogenea" },
+    { "id": "reducao-de-ordem", "rotulo": "Redução de ordem", "secao": "ed-wronskiano" },
+    { "id": "coeficientes-indeterminados", "rotulo": "Coeficientes indeterminados", "secao": "ed-coef-indeterminados" },
+    { "id": "variacao-de-parametros", "rotulo": "Variação de parâmetros", "secao": "ed-variacao-parametros" },
+    { "id": "oscilador-e-rlc", "rotulo": "Oscilador amortecido e circuito RLC", "secao": "ed-aplicacoes2" },
+    { "id": "cauchy-euler", "rotulo": "Equação de Cauchy-Euler", "secao": "ed-cauchy-euler" },
+    { "id": "sistemas-autovalores-reais", "rotulo": "Sistemas: autovalores reais distintos", "secao": "ed-sistemas" },
+    { "id": "analise-qualitativa", "rotulo": "Análise qualitativa de sistemas", "secao": "ed-sistemas" },
+    { "id": "sistemas-autovalores-complexos", "rotulo": "Sistemas: autovalores complexos", "secao": "ed-sistemas-casos" },
+    { "id": "sistemas-autovalor-repetido", "rotulo": "Sistemas: autovalor repetido", "secao": "ed-sistemas-casos" },
+    { "id": "sistemas-nao-homogeneos", "rotulo": "Sistemas não homogêneos", "secao": "ed-sistemas-casos" },
+    { "id": "series-ponto-ordinario", "rotulo": "Séries de potências (ponto ordinário)", "secao": "ed-series" },
+    { "id": "frobenius", "rotulo": "Pontos singulares e Frobenius", "secao": "ed-frobenius" }
+  ],
+  "metadados": {
+    "raizes": {
+      "rotulo": "Raízes da equação característica",
+      "valores": [
+        { "id": "reais-distintas", "rotulo": "Reais distintas" },
+        { "id": "repetida", "rotulo": "Raiz repetida" },
+        { "id": "complexas", "rotulo": "Complexas" }
+      ]
+    },
+    "ordem": {
+      "rotulo": "Ordem da EDO linear",
+      "valores": [
+        { "id": "segunda", "rotulo": "2ª ordem" },
+        { "id": "terceira", "rotulo": "3ª ordem" },
+        { "id": "quarta", "rotulo": "4ª ordem" }
+      ]
+    },
+    "amortecimento": {
+      "rotulo": "Amortecimento",
+      "valores": [
+        { "id": "subamortecido", "rotulo": "Subamortecido" },
+        { "id": "critico", "rotulo": "Crítico" },
+        { "id": "superamortecido", "rotulo": "Superamortecido" }
+      ]
+    },
+    "dimensao": {
+      "rotulo": "Tamanho do sistema",
+      "valores": [
+        { "id": "2x2", "rotulo": "2 × 2" },
+        { "id": "3x3", "rotulo": "3 × 3" }
+      ]
+    }
+  }
+}

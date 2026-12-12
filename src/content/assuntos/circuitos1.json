@@ -1,0 +1,39 @@
+{
+  "assuntos": [
+    { "id": "associacao-de-resistores", "rotulo": "Associação de resistores", "secao": "ckt-ohm" },
+    { "id": "leis-de-kirchhoff", "rotulo": "Leis de Kirchhoff", "secao": "ckt-kirchhoff" },
+    { "id": "analise-nodal", "rotulo": "Análise nodal", "secao": "ckt-nodal" },
+    { "id": "superposicao", "rotulo": "Princípio da superposição", "secao": "ckt-superposicao" },
+    { "id": "thevenin-norton", "rotulo": "Equivalentes de Thévenin e Norton", "secao": "ckt-thevenin" },
+    { "id": "maxima-transferencia-de-potencia", "rotulo": "Máxima transferência de potência", "secao": "ckt-maxpot" },
+    { "id": "amplificador-operacional", "rotulo": "Amplificador operacional ideal", "secao": "ckt-ampop" },
+    { "id": "condicoes-iniciais", "rotulo": "Condições iniciais em 0⁻ e 0⁺", "secao": "ckt-chaveamento" },
+    { "id": "circuito-de-primeira-ordem", "rotulo": "Circuito de 1ª ordem (RC e RL)", "secao": "ckt-roteiro1" },
+    { "id": "varios-chaveamentos", "rotulo": "Vários chaveamentos e pulso", "secao": "ckt-multichave" },
+    { "id": "circuito-rlc", "rotulo": "Circuito RLC (2ª ordem)", "secao": "ckt-degrau2" }
+  ],
+  "metadados": {
+    "fontes": {
+      "rotulo": "Fontes do circuito",
+      "valores": [
+        { "id": "so-independentes", "rotulo": "Só independentes" },
+        { "id": "com-controlada", "rotulo": "Com fonte controlada" }
+      ]
+    },
+    "elemento": {
+      "rotulo": "Elemento armazenador",
+      "valores": [
+        { "id": "rc", "rotulo": "Capacitor (RC)" },
+        { "id": "rl", "rotulo": "Indutor (RL)" }
+      ]
+    },
+    "amortecimento": {
+      "rotulo": "Amortecimento",
+      "valores": [
+        { "id": "superamortecido", "rotulo": "Superamortecido" },
+        { "id": "criticamente-amortecido", "rotulo": "Criticamente amortecido" },
+        { "id": "subamortecido", "rotulo": "Subamortecido" }
+      ]
+    }
+  }
+}

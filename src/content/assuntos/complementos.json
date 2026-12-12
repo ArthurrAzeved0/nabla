@@ -1,0 +1,204 @@
+{
+  "assuntos": [
+    {
+      "id": "numeros-complexos",
+      "rotulo": "Números complexos e operações",
+      "secao": "cm-complexos"
+    },
+    {
+      "id": "raizes-de-complexos",
+      "rotulo": "Raízes de números complexos",
+      "secao": "cm-polar"
+    },
+    {
+      "id": "exponencial-e-logaritmo",
+      "rotulo": "Exponencial e logaritmo complexos",
+      "secao": "cm-exp-log"
+    },
+    {
+      "id": "potencia-complexa",
+      "rotulo": "Potência complexa",
+      "secao": "cm-exp-log"
+    },
+    {
+      "id": "funcoes-trigonometricas-complexas",
+      "rotulo": "Funções trigonométricas complexas",
+      "secao": "cm-trig-hip"
+    },
+    {
+      "id": "cauchy-riemann",
+      "rotulo": "Equações de Cauchy-Riemann",
+      "secao": "cm-analiticas"
+    },
+    {
+      "id": "funcoes-harmonicas",
+      "rotulo": "Funções harmônicas e conjugada",
+      "secao": "cm-harmonicas"
+    },
+    {
+      "id": "integral-de-linha-complexa",
+      "rotulo": "Integral de linha complexa",
+      "secao": "cm-integral"
+    },
+    {
+      "id": "teorema-de-cauchy-goursat",
+      "rotulo": "Teorema de Cauchy-Goursat",
+      "secao": "cm-cauchy"
+    },
+    {
+      "id": "formula-integral-de-cauchy",
+      "rotulo": "Fórmula integral de Cauchy",
+      "secao": "cm-formula-cauchy"
+    },
+    {
+      "id": "formula-de-cauchy-para-derivadas",
+      "rotulo": "Fórmula de Cauchy para derivadas",
+      "secao": "cm-formula-cauchy"
+    },
+    {
+      "id": "serie-de-laurent",
+      "rotulo": "Série de Laurent",
+      "secao": "cm-laurent"
+    },
+    {
+      "id": "classificacao-de-singularidades",
+      "rotulo": "Classificação de singularidades",
+      "secao": "cm-singularidades"
+    },
+    {
+      "id": "teorema-dos-residuos",
+      "rotulo": "Teorema dos resíduos",
+      "secao": "cm-residuos"
+    },
+    {
+      "id": "integrais-reais-por-residuos",
+      "rotulo": "Integrais reais por resíduos",
+      "secao": "cm-integrais-reais"
+    },
+    {
+      "id": "edo-de-primeira-ordem",
+      "rotulo": "EDO de 1ª ordem por substituição",
+      "secao": "cm-edo"
+    },
+    {
+      "id": "funcoes-gama-e-beta",
+      "rotulo": "Funções Gama e Beta",
+      "secao": "cm-gama"
+    },
+    {
+      "id": "metodo-de-frobenius",
+      "rotulo": "Método de Frobenius",
+      "secao": "cm-frobenius"
+    },
+    {
+      "id": "paridade-de-funcoes",
+      "rotulo": "Paridade de funções",
+      "secao": "cm-ortogonalidade"
+    },
+    {
+      "id": "serie-de-fourier",
+      "rotulo": "Série de Fourier",
+      "secao": "cm-fourier"
+    },
+    {
+      "id": "identidade-de-parseval",
+      "rotulo": "Identidade de Parseval",
+      "secao": "cm-fourier-convergencia"
+    },
+    {
+      "id": "transformada-de-laplace",
+      "rotulo": "Transformada de Laplace",
+      "secao": "cm-laplace"
+    },
+    {
+      "id": "pvi-por-laplace",
+      "rotulo": "PVI pela transformada de Laplace",
+      "secao": "cm-laplace"
+    },
+    {
+      "id": "transformada-inversa-de-laplace",
+      "rotulo": "Transformada inversa de Laplace",
+      "secao": "cm-laplace-inversa"
+    },
+    {
+      "id": "equacao-do-calor",
+      "rotulo": "Equação do calor",
+      "secao": "cm-separacao"
+    },
+    {
+      "id": "equacao-da-onda",
+      "rotulo": "Equação da onda",
+      "secao": "cm-separacao"
+    }
+  ],
+  "metadados": {
+    "singularidade": {
+      "rotulo": "Tipo de singularidade",
+      "valores": [
+        {
+          "id": "removivel",
+          "rotulo": "Removível"
+        },
+        {
+          "id": "polo-simples",
+          "rotulo": "Polo simples"
+        },
+        {
+          "id": "polo-multiplo",
+          "rotulo": "Polo de ordem m"
+        },
+        {
+          "id": "essencial",
+          "rotulo": "Essencial"
+        }
+      ]
+    },
+    "serie": {
+      "rotulo": "Forma da série de Fourier",
+      "valores": [
+        {
+          "id": "senos",
+          "rotulo": "Só senos (função ímpar)"
+        },
+        {
+          "id": "cossenos",
+          "rotulo": "Só cossenos (função par)"
+        },
+        {
+          "id": "completa",
+          "rotulo": "Senos e cossenos"
+        }
+      ]
+    },
+    "contorno": {
+      "rotulo": "Condições de contorno",
+      "valores": [
+        {
+          "id": "dirichlet",
+          "rotulo": "Dirichlet (pontas a 0)"
+        },
+        {
+          "id": "neumann",
+          "rotulo": "Neumann (pontas isoladas)"
+        },
+        {
+          "id": "mista",
+          "rotulo": "Mista (uma de cada)"
+        }
+      ]
+    },
+    "tipo": {
+      "rotulo": "Tipo de pergunta",
+      "valores": [
+        {
+          "id": "conceitual",
+          "rotulo": "Conceitual"
+        },
+        {
+          "id": "demonstracao",
+          "rotulo": "Demonstração"
+        }
+      ]
+    }
+  }
+}

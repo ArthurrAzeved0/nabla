@@ -1,0 +1,32 @@
+{
+  "assuntos": [
+    { "id": "funcoes-de-varias-variaveis", "rotulo": "Domínio, imagem e gráfico", "secao": "c3-funcoes" },
+    { "id": "limites", "rotulo": "Limites e continuidade", "secao": "c3-limites" },
+    { "id": "derivadas-parciais", "rotulo": "Derivadas parciais", "secao": "c3-parciais" },
+    { "id": "derivada-direcional", "rotulo": "Gradiente e derivada direcional", "secao": "c3-gradiente" },
+    { "id": "plano-tangente", "rotulo": "Plano tangente e aproximação linear", "secao": "c3-gradiente" },
+    { "id": "maximos-e-minimos", "rotulo": "Máximos e mínimos", "secao": "c3-maxmin" },
+    { "id": "multiplicadores-de-lagrange", "rotulo": "Multiplicadores de Lagrange", "secao": "c3-lagrange" },
+    { "id": "integral-dupla", "rotulo": "Integral dupla", "secao": "c3-multiplas" },
+    { "id": "integral-tripla", "rotulo": "Integral tripla", "secao": "c3-multiplas" },
+    { "id": "integral-de-linha", "rotulo": "Integral de linha", "secao": "c3-linha" },
+    { "id": "campos-conservativos", "rotulo": "Campos conservativos", "secao": "c3-linha" },
+    { "id": "teorema-de-green", "rotulo": "Teorema de Green", "secao": "c3-green" },
+    { "id": "superficies-parametrizadas", "rotulo": "Superfícies parametrizadas", "secao": "c3-superficie" },
+    { "id": "area-de-superficie", "rotulo": "Área de superfície", "secao": "c3-superficie" },
+    { "id": "integral-de-superficie", "rotulo": "Integral de superfície e fluxo", "secao": "c3-superficie" },
+    { "id": "teorema-da-divergencia", "rotulo": "Teorema da divergência (Gauss)", "secao": "c3-gauss" },
+    { "id": "teorema-de-stokes", "rotulo": "Teorema de Stokes", "secao": "c3-stokes" }
+  ],
+  "metadados": {
+    "coordenadas": {
+      "rotulo": "Sistema de coordenadas",
+      "valores": [
+        { "id": "cartesianas", "rotulo": "Cartesianas" },
+        { "id": "polares", "rotulo": "Polares" },
+        { "id": "cilindricas", "rotulo": "Cilíndricas" },
+        { "id": "esfericas", "rotulo": "Esféricas" }
+      ]
+    }
+  }
+}

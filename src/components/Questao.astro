@@ -31,8 +31,13 @@ interface Props {
   /** Procedência: "2023.2", "Banco", "Revisão · Prof. César". Ausente nas
       questões inventadas (que se identificam por estiloDeProva). */
   origem?: string;
+  /** Rótulo do assunto, do vocabulário da cadeira. */
   tema: string;
+  /** Descrição curta do problema: vira dica (title) na etiqueta do assunto. */
+  resumo?: string;
   pontos?: string;
+  /** data-f-* para o filtro do painel (assunto, período, metadados). */
+  filtro?: Record<string, string>;
   /** Questão inventada/prevista, sem prova antiga confirmada. */
   estiloDeProva?: boolean;
   /** Link para a seção da teoria correspondente. */
@@ -47,7 +52,9 @@ const {
   prova,
   origem,
   tema,
+  resumo,
   pontos,
+  filtro = {},
   estiloDeProva = false,
   material,
   estado = "nenhum",
@@ -56,12 +63,12 @@ const {
 const rotulo = String(numero).padStart(2, "0");
 ---
 
-<article class:list={["questao", `st-${estado}`]} id={id}>
+<article class:list={["questao", `st-${estado}`]} id={id} {...filtro}>
   <div class="topo">
     <a class="qid" href={`#${id}`} title="Copiar o link direto desta questão">Questão {rotulo}</a>
     <Etiqueta>{prova}</Etiqueta>
     {origem && <Etiqueta tom="neutra" titulo="Procedência">{origem}</Etiqueta>}
-    <Etiqueta quebra>{tema}</Etiqueta>
+    <Etiqueta quebra titulo={resumo}>{tema}</Etiqueta>
     {estiloDeProva && <Etiqueta tom="alerta">Estilo de prova</Etiqueta>}
     {pontos && <Etiqueta tom="neutra">{pontos}</Etiqueta>}
     {

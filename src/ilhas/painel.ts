@@ -35,6 +35,7 @@ export function ligarPainel() {
   if (!painel) return;
 
   const cadeira = painel.dataset.cadeira!;
+  const unidade = painel.dataset.prova === "praticar" ? "neste assunto" : "nesta prova";
   const idsProva = (painel.dataset.ids ?? "").split(",").filter(Boolean);
   const totalCadeira = Number(painel.dataset.totalCadeira ?? idsProva.length);
   void totalCadeira;
@@ -67,7 +68,7 @@ export function ligarPainel() {
     }
     const resumo = $("[data-resumo]");
     if (resumo) {
-      resumo.textContent = `${c.feitas} de ${idsProva.length} nesta prova`;
+      resumo.textContent = `${c.feitas} de ${idsProva.length} ${unidade}`;
     }
 
     /* contadores dos chips de filtro */
@@ -84,6 +85,50 @@ export function ligarPainel() {
     }
   }
 
+  /* ------------------------------------------------------------- facetas
+     Assunto, período e metadados: cada <select data-faceta="x"> casa com o
+     atributo data-f-x do <article> (lista separada por espaço). Os filtros
+     se somam (E), e vão para a URL — ?assunto=teorema-de-green — para que o
+     filtro possa ser compartilhado e para o botão da teoria cair já filtrado. */
+  const selects = [...painel.querySelectorAll<HTMLSelectElement>("select[data-faceta]")];
+  const limparFacetas = $("[data-limpar-facetas]");
+  const params = new URLSearchParams(window.location.search);
+  for (const s of selects) {
+    const v = params.get(s.dataset.faceta!);
+    if (v && [...s.options].some((o) => o.value === v)) s.value = v;
+  }
+
+  function casaFacetas(q: HTMLElement): boolean {
+    for (const s of selects) {
+      if (!s.value) continue;
+      const tem = (q.getAttribute(`data-f-${s.dataset.faceta}`) ?? "").split(" ");
+      if (!tem.includes(s.value)) return false;
+    }
+    return true;
+  }
+
+  function gravarURL() {
+    const url = new URL(window.location.href);
+    for (const s of selects) {
+      if (s.value) url.searchParams.set(s.dataset.faceta!, s.value);
+      else url.searchParams.delete(s.dataset.faceta!);
+    }
+    history.replaceState(null, "", url.toString());
+    limparFacetas?.classList.toggle("oculto", !selects.some((s) => s.value));
+  }
+
+  for (const s of selects)
+    s.addEventListener("change", () => {
+      gravarURL();
+      aplicarFiltro();
+    });
+  limparFacetas?.addEventListener("click", () => {
+    for (const s of selects) s.value = "";
+    gravarURL();
+    aplicarFiltro();
+  });
+  limparFacetas?.classList.toggle("oculto", !selects.some((s) => s.value));
+
   /* --------------------------------------------------------------- filtro */
   function aplicarFiltro() {
     let visiveis = 0;
@@ -98,15 +143,20 @@ export function ligarPainel() {
       }
       const s = status(id);
       const mostra =
-        filtro === "todas" ||
+        casaFacetas(q) &&
+        (filtro === "todas" ||
         (filtro === "nao" && !s) ||
         (filtro === "a" && s === "a") ||
         (filtro === "e" && s === "e") ||
-        (filtro === "r" && s === "r");
+        (filtro === "r" && s === "r"));
       q.hidden = !mostra;
       if (mostra) visiveis++;
     }
     $("[data-vazio]")?.classList.toggle("oculto", visiveis > 0);
+    /* na página de uma seção as questões vêm agrupadas por avaliação: o
+       título do grupo some junto quando nenhuma questão dele sobra */
+    for (const g of document.querySelectorAll<HTMLElement>("[data-grupo]"))
+      g.hidden = !g.querySelector(".questao:not([hidden])");
   }
 
   for (const b of painel.querySelectorAll<HTMLButtonElement>("[data-filtro]")) {
@@ -159,7 +209,13 @@ export function ligarPainel() {
   }
 
   function iniciarSimulado(n: number, minutos: number) {
-    const sorteados = embaralhar(idsProva).slice(0, Math.min(n, idsProva.length));
+    /* o sorteio respeita os filtros de assunto/período: dá para fazer um
+       simulado só de Green, ou só da prova de 2024.1 */
+    const pool = idsProva.filter((id) => {
+      const q = questaoDe.get(id);
+      return q ? casaFacetas(q) : false;
+    });
+    const sorteados = embaralhar(pool).slice(0, Math.min(n, pool.length));
     if (sorteados.length === 0) return;
 
     sim = { ids: new Set(sorteados), fim: Date.now() + minutos * 60_000, tique: 0, corrigindo: false };
