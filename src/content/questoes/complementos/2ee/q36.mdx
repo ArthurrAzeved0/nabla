@@ -1,10 +1,10 @@
 ---
 origem: "2026.2"
 assunto: serie-de-fourier
-resumo: "e^(r cos θ) cos(r sen θ) pela exponencial complexa"
+resumo: "e^(r cos θ) cos(r sen θ) pela exponencial complexa, e a paridade"
 metadados:
   serie: cossenos
-pontos: 2.5
+pontos: 3.5
 ---
 
 {/* **************************************************************************
@@ -20,24 +20,32 @@ pontos: 2.5
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-Calcule a série de Fourier de
+Seja
 
 $$
 f(\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta)
 $$
 
-vista como periódica, de período $2\pi$, no intervalo $[-\pi,\pi]$.
+**a)** Calcule a série de Fourier de $f$, vista como periódica, de período $2\pi$, no intervalo $[-\pi,\pi]$;
+
+**b)** mostre que $f$ é uma função par de $\theta$.
 
 <Gabarito>
-$a_0 = 2$, $a_n = \dfrac{r^n}{n!}$, $b_n = 0$
+**a)** $a_0 = 2$, $a_n = \dfrac{r^n}{n!}$, $b_n = 0$
 
 $$
 f(\theta) = 1 + \sum_{n=1}^{\infty}\frac{r^n}{n!}\cos(n\theta)
 $$
+
+**b)**
+
+$$
+f(-\theta) = e^{r\cos(-\theta)}\cos\big(r\operatorname{sen}(-\theta)\big) = e^{r\cos\theta}\cos(-r\operatorname{sen}\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = f(\theta)
+$$
 </Gabarito>
 
 <Passos>
-**Passo 1 — não integrar.** Pela definição, $a_n = \frac1\pi\int_{-\pi}^{\pi} e^{r\cos\theta}\cos(r\operatorname{sen}\theta)\cos(n\theta)\,d\theta$, uma integral sem primitiva elementar. O caminho é reconhecer $f$ como a parte real de uma exponencial complexa.
+**Passo 1 — não integrar (item a).** Pela definição, $a_n = \frac1\pi\int_{-\pi}^{\pi} e^{r\cos\theta}\cos(r\operatorname{sen}\theta)\cos(n\theta)\,d\theta$, uma integral sem primitiva elementar. O caminho é reconhecer $f$ como a parte real de uma exponencial complexa.
 
 **Passo 2 — a fórmula de Euler.** Com $z = re^{i\theta} = r\cos\theta + i\,r\operatorname{sen}\theta$:
 
@@ -76,6 +84,32 @@ $$
 <Caixa tipo="dica" rotulo="Por que não há senos">
 
 O item b pede para mostrar que $f$ é par, e isso já zera todos os $b_n$ antes de qualquer conta. A exponencial complexa confirma: a parte com senos ficou toda na parte **imaginária**, que foi descartada.
+
+</Caixa>
+
+**Passo 6 — o que é preciso mostrar (item b).** $f$ é par quando $f(-\theta) = f(\theta)$ para todo $\theta$.
+
+**Passo 7 — trocar $\theta$ por $-\theta$.**
+
+$$
+f(-\theta) = e^{r\cos(-\theta)}\cos\big(r\operatorname{sen}(-\theta)\big)
+$$
+
+**Passo 8 — usar a paridade do cosseno e do seno.** $\cos(-\theta) = \cos\theta$ (par) e $\operatorname{sen}(-\theta) = -\operatorname{sen}\theta$ (ímpar):
+
+$$
+f(-\theta) = e^{r\cos\theta}\cos(-r\operatorname{sen}\theta)
+$$
+
+**Passo 9 — o cosseno de fora também é par.** $\cos(-r\operatorname{sen}\theta) = \cos(r\operatorname{sen}\theta)$:
+
+$$
+\boxed{f(-\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = f(\theta)}
+$$
+
+<Caixa tipo="dica">
+
+O sinal que o seno deixa sair de dentro é "engolido" pelo cosseno de fora. Se a função fosse $e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta)$, o sinal sobreviveria e ela seria **ímpar**: é a parte imaginária de $e^{re^{i\theta}}$, que tem só senos.
 
 </Caixa>
 </Passos>
