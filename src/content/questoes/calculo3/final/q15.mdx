@@ -1,0 +1,59 @@
+---
+origem: "2026.1"
+tema: "Trabalho · campo conservativo"
+temaId: campos-conservativos
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q15.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Calcule o trabalho realizado pelo campo vetorial $\vec F$ para mover uma partícula de $P(1, 1)$ até $Q(2, 4)$.
+
+$$
+\vec F(x,y) = 2y^{3/2}\,\vec i + 3x\sqrt{y}\;\vec j
+$$
+
+<Gabarito>
+$W = 30$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** O enunciado não dá o caminho, só as pontas. Isso é sinal de campo conservativo, e é preciso confirmar. Com $P = 2y^{3/2}$ e $Q = 3x\sqrt y$:
+
+$$
+\frac{\partial P}{\partial y} = 2\cdot\frac32\,y^{1/2} = 3\sqrt y, \qquad \frac{\partial Q}{\partial x} = 3\sqrt y
+$$
+
+As derivadas cruzadas são iguais no semiplano $y \gt 0$, que é simplesmente conexo e contém $P$ e $Q$. Logo $\vec F$ é conservativo e o trabalho não depende do caminho.
+
+**Passo 2 —** Ache o potencial $\varphi$ com $\nabla\varphi = \vec F$. Integrando $P$ em $x$:
+
+$$
+\varphi = \int 2y^{3/2}\,dx = 2x\,y^{3/2} + g(y)
+$$
+
+**Passo 3 —** Derive em $y$ e compare com $Q$:
+
+$$
+\varphi_y = 2x\cdot\frac32\,y^{1/2} + g'(y) = 3x\sqrt y + g'(y) = 3x\sqrt y \;\Rightarrow\; g'(y) = 0
+$$
+
+Então $\varphi(x,y) = 2x\,y^{3/2}$.
+
+**Passo 4 —** Pelo teorema fundamental das integrais de linha:
+
+$$
+W = \varphi(2,4) - \varphi(1,1) = 2\cdot 2\cdot 4^{3/2} - 2\cdot 1\cdot 1 = 4\cdot 8 - 2 = \boxed{30}
+$$
+</Passos>
