@@ -646,6 +646,44 @@ No caso da raiz dupla, o $x$ multiplicando o segundo termo NÃO é opcional — 
 
 </Caixa>
 
+### Raízes complexas repetidas
+
+**A ideia.** Em ordem 4 ou mais, a equação característica pode ter o **mesmo par complexo duas vezes**, como em $(\lambda^2 + 1)^2 = 0$, que tem $\pm i$ duplas. A regra é a da raiz real dupla: o par já dá o bloco $e^{\alpha x}\cos\beta x$ e $e^{\alpha x}\operatorname{sen}\beta x$, e a repetição dá **o mesmo bloco multiplicado por $x$**. São quatro soluções independentes para quatro raízes.
+
+<Formula rotulo="Par α ± βi com multiplicidade 2">
+
+$$
+y = e^{\alpha x}\Big[(C_1 + C_2x)\cos\beta x + (C_3 + C_4x)\operatorname{sen}\beta x\Big]
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\alpha \pm \beta i$ — o par de raízes complexas que aparece duas vezes;
+- $C_1,\,\dots,\,C_4$ — quatro constantes livres, uma para cada raiz contada com repetição;
+- $x$ — o fator que separa a cópia repetida da original. Com multiplicidade 3, entraria também $x^2$, e assim por diante.
+
+</Caixa>
+
+Para achar as raízes, procure um **quadrado perfeito**: em ordem 4, a característica costuma ser $(\lambda^2 + b\lambda + c)^2$. Abra o quadrado de cabeça e compare com os coeficientes da EDO.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+$y'''' - 4y''' + 14y'' - 20y' + 25y = 0$. A característica $\lambda^4 - 4\lambda^3 + 14\lambda^2 - 20\lambda + 25 = 0$ é $(\lambda^2 - 2\lambda + 5)^2 = 0$: abrindo, $\lambda^4 - 4\lambda^3 + (4 + 10)\lambda^2 - 20\lambda + 25$ ✓. As raízes de $\lambda^2 - 2\lambda + 5 = 0$ são $\lambda = \dfrac{2 \pm \sqrt{4 - 20}}{2} = 1 \pm 2i$, cada uma dupla. Então $\alpha = 1$, $\beta = 2$:
+
+$$
+y = e^{x}\Big[(C_1 + C_2x)\cos 2x + (C_3 + C_4x)\operatorname{sen} 2x\Big]
+$$
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+Final 2023.2: $y'''' + 2y'' + y = 0$. A característica é $(\lambda^2 + 1)^2 = 0$, com $\pm i$ duplas ($\alpha = 0$, $\beta = 1$), e a resposta é $y = C_1\cos x + C_2\operatorname{sen} x + x\,(C_3\cos x + C_4\operatorname{sen} x)$.
+
+</Caixa>
+
 <Caixa tipo="dica">
 
 A Q2 do 1º EE 2024.1 pede a solução geral de QUATRO equações de uma vez — uma de cada caso, mais uma Cauchy-Euler. Treine reconhecer o caso em segundos: $y'' - 10y' + 25y = 0 \Rightarrow (\lambda-5)^2 \Rightarrow y = (C_1 + C_2x)e^{5x}$.
