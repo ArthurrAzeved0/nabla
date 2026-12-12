@@ -1,0 +1,116 @@
+---
+origem: "2026.2"
+tema: "Quantidade de movimento · Nível do tanque que zera a força no suporte"
+temaId: quantidade-de-movimento
+pontos: 1,60 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q80.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+O trecho (2)–(3) da tubulação, indicado na figura, está conectado ao tanque por meio de uma junta elástica, que impede a transmissão de esforços entre o tanque e a tubulação. Determine a altura $h$ do nível de água do tanque para que a força horizontal sobre o suporte $S$ seja nula. O regime é permanente e as perdas de carga são desprezíveis. Dados: $g = 10\ \mathrm{m/s^2}$; $\gamma = 10^4\ \mathrm{N/m^3}$; $\theta = 30^\circ$; $P_2 = 15\ \mathrm{kPa}$ e diâmetros $D_2 = 10\ \mathrm{cm}$; $D_3 = 7\ \mathrm{cm}$.
+
+<Figura>
+  <svg viewBox="0 0 460 240" role="img" aria-label="Tanque à esquerda com o nível h acima do eixo do tubo de saída. O tubo sai horizontal pelo pé do tanque, passa por uma junta elástica na seção 2, apoia-se no suporte S e curva para cima, terminando num bocal, seção 3, que lança o jato a theta da horizontal">
+    {/* tanque */}
+    <rect x="20" y="52" width="100" height="158" fill="var(--accent-soft)" opacity="0.6"/>
+    <path d="M20 20 L20 210 L120 210 L120 20" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+    <line x1="20" y1="52" x2="120" y2="52" stroke="var(--accent)" stroke-width="1.4"/>
+    <polygon points="66,44 74,44 70,51" fill="var(--accent)"/>
+    <text x="96" y="44" font-size="12" fill="var(--ink-2)">(1)</text>
+    {/* tubo: paredes, depois água */}
+    <path d="M114 180 L280 180 Q330 180 360 162.7 L400 139.6" fill="none" stroke="var(--ink-2)" stroke-width="18"/>
+    <path d="M114 180 L280 180 Q330 180 360 162.7 L400 139.6" fill="none" stroke="var(--accent-soft)" stroke-width="14"/>
+    {/* junta elástica na seção 2 */}
+    <g stroke="var(--ink-2)" stroke-width="1.2">
+      <line x1="160" y1="169" x2="160" y2="191"/><line x1="165" y1="169" x2="165" y2="191"/>
+      <line x1="170" y1="169" x2="170" y2="191"/><line x1="175" y1="169" x2="175" y2="191"/>
+      <line x1="180" y1="169" x2="180" y2="191"/>
+    </g>
+    <text x="146" y="150" font-size="11" fill="var(--ink-3)">junta elástica</text>
+    <text x="188" y="166" font-size="12" fill="var(--ink-2)">(2)</text>
+    {/* suporte S */}
+    <rect x="240" y="189" width="22" height="14" fill="var(--surface-2)" stroke="var(--ink-2)" stroke-width="1.3"/>
+    <text x="246" y="200" font-size="11" font-style="italic" fill="var(--ink-2)">S</text>
+    <line x1="228" y1="203" x2="274" y2="203" stroke="var(--ink-2)" stroke-width="1.6"/>
+    {/* escoamento */}
+    <line x1="210" y1="180" x2="236" y2="180" stroke="var(--accent)" stroke-width="1.8"/>
+    <polygon points="244,180 234,176 234,184" fill="var(--accent)"/>
+    {/* jato e ângulo */}
+    <line x1="400" y1="139.6" x2="452" y2="139.6" stroke="var(--ink-3)" stroke-width="0.8" stroke-dasharray="4 3"/>
+    <path d="M428 139.6 A28 28 0 0 0 424.2 125.6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="432" y="133" font-size="12" font-style="italic" fill="var(--ink-2)">θ</text>
+    <line x1="404" y1="137.3" x2="440" y2="116.5" stroke="var(--accent)" stroke-width="1.8"/>
+    <polygon points="447,112.5 434.6,113.6 439.6,122.2" fill="var(--accent)"/>
+    <text x="368" y="128" font-size="12" fill="var(--ink-2)">(3)</text>
+    {/* cota h */}
+    <line x1="20" y1="180" x2="114" y2="180" stroke="var(--ink-3)" stroke-width="0.8" stroke-dasharray="4 3"/>
+    <line x1="50" y1="60" x2="50" y2="172" stroke="var(--ink-3)" stroke-width="1"/>
+    <polygon points="50,53 47,62 53,62" fill="var(--ink-3)"/>
+    <polygon points="50,179 47,170 53,170" fill="var(--ink-3)"/>
+    <text x="56" y="122" font-size="13" font-style="italic" fill="var(--ink-2)">h</text>
+  </svg>
+  <figcaption>
+
+O nível $h$ é medido da superfície livre até o eixo do tubo em (2). A junta elástica isola o trecho (2)–(3), que só se apoia em $S$; o jato sai em (3) para a atmosfera, inclinado de $\theta$ sobre a horizontal.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$h \approx 2{,}48\ \mathrm{m}$ (com $v_2 \approx 4{,}42\ \mathrm{m/s}$ e $v_3 \approx 9{,}02\ \mathrm{m/s}$)
+</Gabarito>
+
+<Passos>
+**Passo 1 — o volume de controle.** Tome o trecho (2)–(3), do lado de fora da junta. Na direção horizontal agem nele a pressão em (2), $P_2A_2$, empurrando para a direita, e a força $R_x$ do suporte. Em (3) o jato sai para a atmosfera: $P_3 = 0$ (manométrica). O peso é vertical e não entra.
+
+**Passo 2 — a quantidade de movimento em $x$.** Com $Q_m = \rho\,Q$:
+
+$$
+P_2A_2 + R_x = Q_m\,(v_3\cos\theta - v_2)
+$$
+
+Força no suporte nula significa $R_x = 0$:
+
+$$
+P_2A_2 = \rho\,A_2\,v_2\,(v_3\cos\theta - v_2)
+$$
+
+**Passo 3 — a continuidade liga $v_3$ a $v_2$.**
+
+$$
+v_3 = v_2\left(\frac{D_2}{D_3}\right)^2 = v_2\left(\frac{10}{7}\right)^2 = 2{,}041\,v_2
+$$
+
+**Passo 4 — a velocidade em (2).** Substituindo, $A_2$ cancela:
+
+$$
+P_2 = \rho\,v_2^2\,(2{,}041\cos30^\circ - 1) = \rho\,v_2^2 \times 0{,}7674
+\quad\Rightarrow\quad
+v_2^2 = \frac{15\,000}{1000 \times 0{,}7674} \approx 19{,}55\ \mathrm{m^2/s^2}
+$$
+
+$$
+v_2 \approx 4{,}42\ \mathrm{m/s}, \qquad v_3 \approx 9{,}02\ \mathrm{m/s}
+$$
+
+Com $\rho = \gamma/g = 10^4/10 = 1000\ \mathrm{kg/m^3}$.
+
+**Passo 5 — Bernoulli de (1) a (2).** Plano de referência no eixo do tubo; em (1), na superfície do tanque, $P_1 = 0$ e $v_1 \approx 0$, com $z_1 = h$:
+
+$$
+h = \frac{P_2}{\gamma} + \frac{v_2^2}{2g} = \frac{15\,000}{10^4} + \frac{19{,}55}{20} = 1{,}5 + 0{,}98 \approx 2{,}48\ \mathrm{m}
+$$
+
+Repare que é a junta que permite fazer a conta só no trecho (2)–(3): sem ela, parte do esforço passaria para o tanque e o suporte não seria o único apoio.
+</Passos>
