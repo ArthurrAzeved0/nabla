@@ -21,6 +21,18 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# llms.txt e as versões em texto das cadeiras: sem o charset, o acento vira
+# lixo no NotebookLM e em quem mais buscar o arquivo.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/llms/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 # O tipo do manifesto não é adivinhado por todo servidor, e sem ele o
 # navegador ignora o arquivo em silêncio.
 /manifest.webmanifest
