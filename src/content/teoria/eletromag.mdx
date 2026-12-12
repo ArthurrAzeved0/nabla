@@ -1141,10 +1141,45 @@ $$
 
 </Caixa>
 
-O **efeito Hall** permite medir o sinal e a densidade dos portadores: o campo empurra portadores para um lado da fita, criando a tensão Hall $V_H = B i /(n e t)$.
-
 <Caixa tipo="macete">
 Regra da mão direita "tapa": dedos apontam $\vec v$, dobram para $\vec B$, o polegar (ou a palma empurrando) dá $\vec F$ para carga positiva. Para carga NEGATIVA, inverta o resultado. Treine com os símbolos ⊙ (saindo do papel) e ⊗ (entrando no papel) — as provas usam esses símbolos o tempo todo.
+</Caixa>
+
+### Efeito Hall
+
+**A ideia.** Numa fita condutora com corrente, dentro de um campo $\vec B$ perpendicular a ela, a força magnética $q\vec v_d\times\vec B$ empurra os portadores de carga para uma das bordas. Carga se acumula ali (e falta na borda oposta), e isso cria um campo elétrico **transversal** $E_H$ através da fita. O acúmulo para quando a força elétrica equilibra a magnética: $qE_H = qv_dB$. A d.d.p. entre as duas bordas é a **tensão Hall**.
+
+<Formula rotulo="Tensão Hall">
+
+$$
+E_H = v_d\,B \qquad\qquad V_H = E_H\,d = v_d\,B\,d \qquad\qquad V_H = \frac{i\,B}{n\,e\,t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $V_H$ — tensão Hall, medida entre as duas bordas da fita (V);
+- $E_H$ — campo elétrico transversal que se forma no equilíbrio (V/m);
+- $v_d$ — velocidade de deriva dos portadores (m/s);
+- $B$ — campo magnético, perpendicular à fita (T);
+- $d$ — largura da fita, a distância entre as bordas onde se mede $V_H$ (m);
+- $n$ — portadores por volume (m⁻³); $t$ — espessura da fita (m). A última forma vem de trocar $v_d = i/(n e A)$ com $A = d\,t$.
+
+</Caixa>
+
+O **sinal** de $V_H$ diz o sinal dos portadores: elétrons e cargas positivas andando no sentido da corrente são desviados para a **mesma** borda, então a borda carregada fica negativa num caso e positiva no outro. Foi assim que se mostrou que, nos metais, quem anda são os elétrons.
+
+<Caixa tipo="exemplo">
+
+Fita de largura $d = 1{,}0$ cm com portadores em deriva a $v_d = 1{,}0\times10^{-4}$ m/s, num campo $B = 1{,}5$ T:
+
+$$
+V_H = v_d B d = (1{,}0\times10^{-4})(1{,}5)(0{,}010) = 1{,}5\times10^{-6}\ \mathrm{V} = 1{,}5\ \mu\mathrm{V}
+$$
+
+Microvolts: a deriva nos metais é lenta, e por isso sensores Hall usam semicondutores, com poucos portadores e $v_d$ bem maior.
+
 </Caixa>
 
 </Topico>
