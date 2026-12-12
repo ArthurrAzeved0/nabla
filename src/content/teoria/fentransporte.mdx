@@ -1570,6 +1570,137 @@ $$
 
 </Caixa>
 
+### O tubo de Pitot: a pressão de estagnação
+
+**A ideia.** Ponha um tubinho dentro do escoamento com a boca virada **contra** a corrente. O fluido que entra nele não tem para onde ir e **para**. Toda a carga cinética que ele trazia vira pressão, e a coluna no tubo sobe **acima** da coluna de um piezômetro comum, ligado rente à parede. A diferença entre as duas colunas é exatamente $v^2/2g$. É o velocímetro mais simples que existe, e é ele que mede a velocidade de um avião.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $p$ — pressão **estática**, a que um piezômetro rente à parede mede, em $\mathrm{Pa}$;
+- $p_0$ — pressão de **estagnação**, a da boca do Pitot, onde a velocidade é zero, em $\mathrm{Pa}$;
+- $\dfrac{\rho\,v^2}{2}$ — pressão **dinâmica**, em $\mathrm{Pa}$;
+- $\Delta p = p_0 - p$ — a diferença entre o Pitot e a tomada estática, em $\mathrm{Pa}$;
+- $\Delta h$ — desnível entre a coluna do Pitot e a do piezômetro, em $\mathrm{m}$;
+- $\rho$ — massa específica do fluido **que escoa**, em $\mathrm{kg/m^3}$;
+- $v$ — velocidade do escoamento no ponto onde está a boca do tubo, em $\mathrm{m/s}$.
+
+</Caixa>
+
+O ponto $0$, bem na boca do tubo, é um **ponto de estagnação**: ali $v_0 = 0$. Aplicando Bernoulli entre um ponto $1$ do escoamento livre, logo a montante, e o ponto $0$, na mesma cota:
+
+$$
+\frac{p}{\gamma} + \frac{v^2}{2g} = \frac{p_0}{\gamma}
+\qquad\Longrightarrow\qquad
+p_0 = p + \frac{\rho\,v^2}{2}
+$$
+
+A pressão de estagnação é a estática **mais** a dinâmica. Isolando a velocidade:
+
+$$
+\boxed{\;v = \sqrt{\frac{2\,(p_0 - p)}{\rho}} = \sqrt{\frac{2\,\Delta p}{\rho}}\;}
+$$
+
+E, quando as duas pressões são lidas como colunas do próprio fluido, $\Delta p = \gamma\,\Delta h$, e a fórmula vira a de Torricelli:
+
+$$
+v = \sqrt{2\,g\,\Delta h}
+$$
+
+<Figura>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Conduto horizontal com água escoando da esquerda para a direita. À esquerda, um piezômetro rente à parede superior mostra uma coluna de água. À direita, um tubo de Pitot com a boca voltada contra o escoamento, no eixo do conduto, mostra uma coluna mais alta. O desnível entre as duas colunas é delta h, igual a v ao quadrado sobre 2g">
+    {/* conduto */}
+    <rect x="20" y="120" width="400" height="60" fill="var(--accent)" opacity="0.22"/>
+    <path d="M20 120 L126 120 M134 120 L286 120 M294 120 L420 120 M20 180 L420 180" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>
+    <line x1="10" y1="150" x2="430" y2="150" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="8 3 2 3"/>
+    <line x1="28" y1="150" x2="70" y2="150" stroke="var(--ink-2)" stroke-width="2"/>
+    <polygon points="78,150 68,146 68,154" fill="var(--ink-2)"/>
+    <text x="30" y="143" font-size="11" font-style="italic" fill="var(--ink-2)">v</text>
+    <circle cx="200" cy="150" r="3" fill="var(--ink-2)"/>
+    <text x="196" y="170" font-size="11" fill="var(--ink-2)">1</text>
+    {/* piezômetro: água até 90, ar acima */}
+    <path d="M130 120 L130 30" fill="none" stroke="var(--ink-2)" stroke-width="7"/>
+    <path d="M130 121 L130 90" fill="none" stroke="var(--accent-soft)" stroke-width="4"/>
+    <path d="M130 121 L130 90" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="4"/>
+    <path d="M130 90 L130 30" fill="none" stroke="var(--surface-2)" stroke-width="4"/>
+    <line x1="124" y1="90" x2="136" y2="90" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="96" y="22" font-size="11" fill="var(--ink-2)">piezômetro</text>
+    {/* Pitot: boca no eixo, voltada para a esquerda; água até 60 */}
+    <path d="M250 150 L290 150 L290 30" fill="none" stroke="var(--ink-2)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M249 150 L290 150 L290 60" fill="none" stroke="var(--accent-soft)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M249 150 L290 150 L290 60" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M290 60 L290 30" fill="none" stroke="var(--surface-2)" stroke-width="4"/>
+    <line x1="284" y1="60" x2="296" y2="60" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="276" y="22" font-size="11" fill="var(--ink-2)">Pitot</text>
+    <circle cx="246" cy="150" r="3" fill="var(--warn)"/>
+    <text x="226" y="170" font-size="11" fill="var(--warn)">0</text>
+    {/* desnível */}
+    <line x1="136" y1="90" x2="352" y2="90" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="3 2"/>
+    <line x1="296" y1="60" x2="352" y2="60" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="3 2"/>
+    <line x1="340" y1="66" x2="340" y2="84" stroke="var(--ink-3)" stroke-width="1"/>
+    <polygon points="340,60 337,68 343,68" fill="var(--ink-3)"/>
+    <polygon points="340,90 337,82 343,82" fill="var(--ink-3)"/>
+    <text x="348" y="79" font-size="11" fill="var(--ink-3)">Δh = v²/2g</text>
+    <text x="150" y="108" font-size="10" fill="var(--ink-3)">p/γ</text>
+  </svg>
+  <figcaption>
+
+O piezômetro, rente à parede, sente só a pressão **estática**. O Pitot, com a boca no ponto de estagnação $0$, sente a estática **mais** a dinâmica. O desnível entre as duas colunas é a carga cinética do escoamento.
+
+  </figcaption>
+</Figura>
+
+<Caixa tipo="dica" rotulo="Com manômetro diferencial, o ρ da fórmula é o do fluido que escoa">
+
+Quando o Pitot e a tomada estática vão para os dois ramos de um manômetro em U, a equação manométrica dá $\Delta p = (\gamma_m - \gamma)\,h$, e a velocidade sai de $v = \sqrt{2\,\Delta p/\rho}$ com o $\rho$ do fluido **que escoa**, nunca o do manométrico.
+
+Por exemplo, ar ($\rho = 1{,}2\ \mathrm{kg/m^3}$, $\gamma = 12\ \mathrm{N/m^3}$) medido com um manômetro de água que acusa $h = 2{,}0\ \mathrm{cm}$, com $g = 10\ \mathrm{m/s^2}$:
+
+$$
+\Delta p = (10\,000 - 12) \times 0{,}020 \approx 200\ \mathrm{Pa}
+\qquad
+v = \sqrt{\frac{2 \times 200}{1{,}2}} \approx 18{,}3\ \mathrm{m/s}
+$$
+
+Com o $\rho$ da água no denominador, sairia $0{,}63\ \mathrm{m/s}$: quase trinta vezes menos.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Quem mede o quê">
+
+- tubo **rente à parede** (piezômetro, tomada estática): carga de **pressão**, $p/\gamma$;
+- tubo **virado contra** o escoamento (Pitot): carga de pressão **mais** carga cinética, $p/\gamma + v^2/2g$;
+- a **diferença** entre os dois: só a carga cinética, $v^2/2g$.
+
+Se a questão dá só a coluna do Pitot, falta a pressão estática, e ela tem de vir de outro instrumento, em geral de um manômetro ligado a outra seção do conduto.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a vazão medida com Pitot e piezômetro">
+
+Água escoa num conduto de $D = 10\ \mathrm{cm}$. No eixo, a coluna do Pitot fica $20\ \mathrm{cm}$ acima da coluna de um piezômetro na mesma seção. Com $g = 10\ \mathrm{m/s^2}$ e o diagrama de velocidades uniforme, qual a vazão?
+
+A diferença entre as colunas é a carga cinética:
+
+$$
+\frac{v^2}{2g} = \Delta h = 0{,}20\ \mathrm{m}
+\qquad\Longrightarrow\qquad
+v = \sqrt{2 \times 10 \times 0{,}20} = 2{,}0\ \mathrm{m/s}
+$$
+
+Com o diagrama uniforme, a velocidade do eixo é a média da seção:
+
+$$
+A = \frac{\pi D^2}{4} = \frac{\pi\,(0{,}10)^2}{4} = 7{,}854 \times 10^{-3}\ \mathrm{m^2}
+$$
+
+$$
+Q = v\,A = 2{,}0 \times 7{,}854 \times 10^{-3} = 1{,}57 \times 10^{-2}\ \mathrm{m^3/s} = 15{,}7\ \mathrm{L/s}
+$$
+
+**Repare na hipótese:** o Pitot mede a velocidade **num ponto**. Ela só vale como média da seção porque o enunciado diz que o diagrama é uniforme. Num perfil real, o eixo é onde a velocidade é **máxima**.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ft-maquina" num="16" titulo="Equação da energia com máquina: bombas e turbinas">
