@@ -65,6 +65,46 @@ Duas exigências ao mesmo tempo: o radicando $\geq 0$ dá $x^2 + y^2 \leq 4$ (di
 
 </Caixa>
 
+### Imagem
+
+**A ideia.** O domínio responde "em que pontos posso entrar?"; a **imagem** responde "que alturas o terreno atinge?". É o conjunto de todos os valores que $f$ devolve, um subconjunto da reta real. Para achá-la, não se resolve equação nenhuma: olha-se para a fórmula e pergunta-se qual é o menor e o maior valor que ela consegue dar, e se esses extremos são alcançados ou só aproximados.
+
+<Formula rotulo="Imagem">
+
+$$
+\operatorname{Im}(f) = \{\, f(x,y) \;:\; (x,y) \in D \,\} \subseteq \mathbb{R}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $\operatorname{Im}(f)$ — a imagem: o conjunto das "alturas" que o gráfico atinge;
+- $D$ — o domínio, que tem de ser achado antes: a imagem depende dele;
+- $f(x,y)$ — o valor da função num ponto $(x,y)$ de $D$;
+- $\subseteq \mathbb{R}$ — a imagem é um conjunto de números (em geral um intervalo), não uma região do plano.
+
+</Caixa>
+
+O roteiro que resolve quase todo caso de prova:
+
+- **Isole os blocos que não podem ser negativos:** $x^2 \geq 0$, $y^2 \geq 0$, $\sqrt{\;\cdot\;} \geq 0$, $e^{(\cdot)} \gt 0$. Cada um limita a função por um lado;
+- **Veja se o extremo é atingido:** o limite de baixo de $x^2 + y^2$ é $0$ e é atingido em $(0,0)$, então entra com colchete; o valor $0$ de $e^{-(x^2+y^2)}$ nunca é atingido, então entra com parêntese;
+- **Veja se o outro lado é ilimitado:** se dá para fazer $f$ crescer sem parar (afastando $(x,y)$ da origem, por exemplo), a imagem vai até $+\infty$;
+- **Preencha o meio:** com $f$ contínua num domínio "inteiriço" (conexo), todo valor entre o menor e o maior é atingido, e a imagem é um intervalo.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — imagem">
+
+Ache a imagem de $f(x,y) = \sqrt{9 - x^2 - y^2}$.
+
+Domínio: $9 - x^2 - y^2 \geq 0$, ou seja, o disco $x^2 + y^2 \leq 9$. Como $x^2 + y^2$ vai de $0$ (na origem) a $9$ (na borda do disco), o radicando $9 - x^2 - y^2$ vai de $9$ a $0$, e a raiz vai de $\sqrt 9 = 3$ a $\sqrt 0 = 0$. Os dois extremos são atingidos: $f(0,0) = 3$ e $f(3,0) = 0$. Logo $\operatorname{Im}(f) = [0,\,3]$. O gráfico é o hemisfério superior da esfera de raio $3$, e as alturas dele vão mesmo de $0$ a $3$.
+
+</Caixa>
+
+<Caixa tipo="dica">
+Cuidado com o extremo que só é aproximado. Em $g(x,y) = \dfrac{1}{1 + x^2 + y^2}$, o maior valor é $g(0,0) = 1$, mas o menor nunca chega: longe da origem $g$ fica tão perto de $0$ quanto se queira, sem valer $0$. A imagem é $(0,\,1]$, com parêntese no $0$.
+</Caixa>
+
 ### Curvas e superfícies de nível
 
 A **curva de nível** $k$ é o conjunto dos pontos do domínio onde $f(x,y) = k$. É a "fatia horizontal" do gráfico projetada no plano $xy$ — exatamente como as curvas de altitude de um mapa topográfico. Para $f(x,y,z)$, o análogo é a **superfície de nível** $f(x,y,z)=k$.
