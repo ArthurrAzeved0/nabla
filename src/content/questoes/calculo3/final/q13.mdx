@@ -1,0 +1,57 @@
+---
+origem: "2026.1"
+tema: "Derivada direcional"
+temaId: derivada-direcional
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q13.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Calcule a derivada direcional de $f$ em $P(-1, 2, 3)$, no sentido do vetor $\vec v = 3\vec i + \vec j - 5\vec k$.
+
+$$
+f(x,y,z) = z^2\,e^{-xy}
+$$
+
+<Gabarito>
+$D_{\hat v} f(-1,2,3) = -\dfrac{75\,e^2}{\sqrt{35}} = -\dfrac{15\sqrt{35}}{7}\,e^2 \approx -93{,}67$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** Normalize o vetor direção $\vec v = (3, 1, -5)$:
+
+$$
+\|\vec v\| = \sqrt{9 + 1 + 25} = \sqrt{35}, \qquad \hat v = \frac{(3,\,1,\,-5)}{\sqrt{35}}
+$$
+
+**Passo 2 —** Calcule o gradiente. Pela regra da cadeia, derivar $e^{-xy}$ em $x$ solta um $-y$, e em $y$ solta um $-x$:
+
+$$
+f_x = -y\,z^2 e^{-xy}, \qquad f_y = -x\,z^2 e^{-xy}, \qquad f_z = 2z\,e^{-xy}
+$$
+
+**Passo 3 —** Avalie em $P(-1,2,3)$. Lá $xy = -2$, então $e^{-xy} = e^{2}$, e $z^2 = 9$:
+
+$$
+\nabla f(P) = \big(-2\cdot 9\,e^2,\; -(-1)\cdot 9\,e^2,\; 2\cdot 3\,e^2\big) = \big(-18e^2,\; 9e^2,\; 6e^2\big)
+$$
+
+**Passo 4 —** Produto escalar com a direção unitária:
+
+$$
+D_{\hat v}f = \frac{(-18)(3) + (9)(1) + (6)(-5)}{\sqrt{35}}\,e^2 = \frac{-54 + 9 - 30}{\sqrt{35}}\,e^2 = \boxed{-\frac{75\,e^2}{\sqrt{35}}}
+$$
+
+Racionalizando, $-\dfrac{75\sqrt{35}}{35}e^2 = -\dfrac{15\sqrt{35}}{7}e^2 \approx -93{,}67$. O sinal negativo diz que $f$ **decresce** nesse sentido.
+</Passos>
