@@ -107,6 +107,68 @@ Isso não é detalhe: é a condição de contorno que permite calcular tudo. Sem
 
 </Caixa>
 
+### Forças de corpo e de superfície
+
+**A ideia.** Toda força que age numa porção de fluido chega até ela de um de dois jeitos: **à distância**, atravessando o volume inteiro sem precisar encostar, ou **por contato**, empurrando ou arrastando a fronteira. A primeira família é a das forças de **corpo**; a segunda, a das forças de **superfície**. A classificação parece só vocabulário, mas é ela que organiza a cadeira: a estática é o equilíbrio entre o peso e a pressão, e a dinâmica acrescenta o cisalhamento.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $dV$ — volume de um elemento de fluido, em $\mathrm{m^3}$;
+- $dA$ — área de uma face desse elemento, em $\mathrm{m^2}$;
+- $\rho\,\vec g\,dV$ — **força de corpo** gravitacional (o peso do elemento), em $\mathrm{N}$;
+- $p\,dA$ — parcela **normal** da força de superfície, devida à pressão $p$, em $\mathrm{N}$;
+- $\tau\,dA$ — parcela **tangencial** da força de superfície, devida ao cisalhamento $\tau$, em $\mathrm{N}$.
+
+</Caixa>
+
+**Forças de corpo (ou de campo).** Agem sobre **cada partícula** do volume, através de um campo, e por isso são proporcionais ao **volume** (ou à massa):
+
+$$
+d\vec F_{corpo} = \rho\,\vec g\,dV
+$$
+
+O exemplo desta cadeira é o **peso**. Forças elétricas e magnéticas sobre um fluido carregado ou condutor também são de corpo.
+
+**Forças de superfície (ou de contato).** Agem sobre a **fronteira** do elemento, exercidas pelo fluido vizinho ou por uma parede, e por isso são proporcionais à **área**. Cada uma se decompõe em duas parcelas:
+
+$$
+dF_n = p\,dA \quad\text{(normal: a pressão)}
+\qquad\qquad
+dF_t = \tau\,dA \quad\text{(tangencial: o cisalhamento)}
+$$
+
+<Caixa tipo="dica" rotulo="Em repouso, sobram duas">
+
+Com o fluido **parado**, não há gradiente de velocidade, e pela lei de Newton da viscosidade, logo adiante, $\tau = 0$. Ficam só o **peso** (de corpo) e a **pressão** (de superfície). O equilíbrio entre essas duas é a estática dos fluidos inteira: é dele que sai a lei de Stevin. Em movimento, o cisalhamento volta, e é ele que gera a perda de carga.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — o cubo de água em equilíbrio">
+
+Imagine, dentro de um tanque de água parada, um cubo de água de $20\ \mathrm{cm}$ de aresta, com a face de cima a $1{,}0\ \mathrm{m}$ de profundidade. Com $\gamma = 10\,000\ \mathrm{N/m^3}$, verifique que as forças sobre ele se equilibram.
+
+**Força de corpo (peso):**
+
+$$
+G = \gamma\,V = 10\,000 \times (0{,}20)^3 = 10\,000 \times 0{,}008 = 80\ \mathrm{N}\ \text{(para baixo)}
+$$
+
+**Forças de superfície (pressão) nas faces horizontais**, cada uma com $A = 0{,}04\ \mathrm{m^2}$, usando a pressão efetiva $p = \gamma h$:
+
+$$
+F_{cima} = (10\,000 \times 1{,}0) \times 0{,}04 = 400\ \mathrm{N}\ \text{(para baixo)}
+$$
+
+$$
+F_{baixo} = (10\,000 \times 1{,}2) \times 0{,}04 = 480\ \mathrm{N}\ \text{(para cima)}
+$$
+
+A resultante das forças de superfície é $480 - 400 = 80\ \mathrm{N}$ para cima, exatamente o peso. Nas faces laterais, as pressões são iguais e opostas e se cancelam, e não há cisalhamento, porque a água está parada.
+
+**Repare no que a conta mostra:** a força de corpo cresce com o **volume** ($a^3$) e a de superfície com a **área** ($a^2$). Ainda assim elas se equilibram, porque a **diferença** de pressão entre as faces cresce com a aresta. Esse mesmo raciocínio, levado ao limite de um cubo infinitesimal, é a dedução da lei de Stevin.
+
+</Caixa>
+
 ### Tensão de cisalhamento
 
 A força que a placa faz no fluido se distribui pela área de contato. O que interessa é a força **por unidade de área**:
