@@ -622,6 +622,41 @@ Inserir um **dielétrico** (isolante) de constante $\kappa$ multiplica a capacit
 - Capacitor **desconectado** da bateria: $q$ constante → $V = q/C$ **cai**;
 - Capacitor **conectado** à bateria: $V$ constante → $q = CV$ **aumenta**.
 
+### Força entre as placas
+
+**A ideia.** As placas têm cargas opostas, então se **atraem**. A tentação é escrever $F = QE$ com o campo entre as placas, $E = \sigma/\epsilon_0$, mas isso conta o campo da própria placa, e nenhuma placa empurra a si mesma. Cada placa sente só o campo da **outra**, que é o de um plano infinito: $E_{\text{outra}} = \sigma/(2\epsilon_0)$, metade do campo total. Daí o fator $1/2$.
+
+<Formula rotulo="Força de atração entre as placas">
+
+$$
+F = Q\,\frac{\sigma}{2\epsilon_0} = \frac{Q^2}{2\epsilon_0 A}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $F$ — força de atração entre as placas (N);
+- $Q$ — módulo da carga em cada placa (C);
+- $\sigma = Q/A$ — densidade superficial de carga de cada placa (C/m²);
+- $A$ — área de cada placa (m²); $\epsilon_0 = 8{,}85\times10^{-12}\ \mathrm{C^2/(N\,m^2)}$.
+
+</Caixa>
+
+O mesmo resultado sai pela energia: com a carga fixa, $U = \dfrac{Q^2}{2C} = \dfrac{Q^2\,x}{2\epsilon_0 A}$ cresce em linha reta com a distância $x$ entre as placas, e a força é a derivada $F = dU/dx = Q^2/(2\epsilon_0 A)$. Repare que $F$ **não depende da distância**: com $Q$ fixo, o campo entre as placas não muda quando elas se afastam.
+
+<Caixa tipo="exemplo">
+
+Placas de $A = 200\ \mathrm{cm^2} = 0{,}020\ \mathrm{m^2}$ com $Q = 1{,}0\ \mu$C:
+
+$$
+F = \frac{Q^2}{2\epsilon_0 A} = \frac{(1{,}0\times10^{-6})^2}{2(8{,}85\times10^{-12})(0{,}020)} = \frac{1{,}0\times10^{-12}}{3{,}54\times10^{-13}} \approx 2{,}8\ \mathrm{N}
+$$
+
+Se uma das placas estiver presa a uma mola de $k = 100$ N/m, no equilíbrio $kx = F$ e a mola se distende $x = 2{,}8/100 = 2{,}8$ cm.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="em-corrente" num="06" titulo="Corrente e resistência elétrica">
