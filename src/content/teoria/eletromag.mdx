@@ -899,6 +899,53 @@ Fonte de $\varepsilon = 12$ V com $R_1 = 4\ \Omega$ e $R_2 = 2\ \Omega$ em séri
 Questões tipo "dado $i_6$, ache a fem" (1º EE 2025.2): trabalhe DE TRÁS PARA FRENTE. Ache a tensão no resistor conhecido, propague pelos paralelos (mesma tensão) e séries (mesma corrente) até chegar à fonte. É conta de padaria bem organizada — organize numa tabela $R$, $i$, $V$ por resistor.
 </Caixa>
 
+### Fonte real e máxima transferência de potência
+
+**A ideia.** Uma bateria de verdade não é só a fem $\varepsilon$: por dentro dela a corrente também atravessa material que resiste. Modela-se isso com uma **resistência interna** $r$ em série com uma fonte ideal. Consequência: quanto mais corrente a bateria entrega, mais tensão ela "perde por dentro", e a tensão nos terminais fica abaixo de $\varepsilon$. Ligando um resistor de carga $R$, a corrente é a de uma malha única com $R + r$.
+
+<Formula rotulo="Fonte real ligada a uma carga R">
+
+$$
+i = \frac{\varepsilon}{R + r} \qquad\qquad V_{\text{terminais}} = \varepsilon - r\,i \qquad\qquad P_R = R\,i^2 = \frac{\varepsilon^2 R}{(R + r)^2}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\varepsilon$ — fem da fonte (V): a tensão nos terminais quando ela **não** fornece corrente;
+- $r$ — resistência interna da fonte (Ω);
+- $R$ — resistência de carga ligada aos terminais (Ω);
+- $V_{\text{terminais}}$ — tensão que um voltímetro mede nos terminais com a carga ligada (V);
+- $P_R$ — potência entregue à carga (W).
+
+</Caixa>
+
+Qual $R$ tira mais potência da fonte? Se $R$ é muito pequeno, a corrente é grande mas a tensão em $R$ é quase zero; se $R$ é muito grande, a tensão é quase $\varepsilon$ mas a corrente é quase zero. O máximo fica no meio. Derivando $P_R$ em relação a $R$:
+
+$$
+\frac{dP_R}{dR} = \varepsilon^2\,\frac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = \varepsilon^2\,\frac{r - R}{(R + r)^3} = 0
+\quad\Longrightarrow\quad R = r
+$$
+
+<Formula rotulo="Máxima transferência de potência">
+
+$$
+R = r \qquad\Longrightarrow\qquad P_{\text{máx}} = \frac{\varepsilon^2}{4r}
+$$
+
+</Formula>
+
+<Caixa tipo="exemplo">
+
+Bateria de $\varepsilon = 12$ V e $r = 2{,}0\ \Omega$. Com $R = 2{,}0\ \Omega$: $i = 12/4 = 3{,}0$ A e $P_R = 2\cdot3^2 = 18$ W $= \varepsilon^2/(4r)$. Compare com os vizinhos: $R = 1{,}0\ \Omega$ dá $i = 4{,}0$ A e $P_R = 16$ W; $R = 4{,}0\ \Omega$ dá $i = 2{,}0$ A e $P_R = 16$ W. Os dois perdem para $R = r$. ✓
+
+</Caixa>
+
+<Caixa tipo="macete">
+Na máxima transferência a carga e a resistência interna dissipam a MESMA potência, então o rendimento é só 50%. Por isso "máxima potência" não é "máxima eficiência": a rede elétrica trabalha com $R \gg r$, e quem casa $R = r$ é antena e amplificador, onde o que importa é o sinal.
+</Caixa>
+
 ### Circuito RC
 
 Ligue um resistor e um capacitor em série com uma fonte: o capacitor não carrega instantaneamente — a carga sobe numa curva exponencial cujo "relógio" é a constante de tempo $\tau = RC$:
