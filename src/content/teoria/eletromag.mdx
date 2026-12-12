@@ -946,6 +946,44 @@ Bateria de $\varepsilon = 12$ V e $r = 2{,}0\ \Omega$. Com $R = 2{,}0\ \Omega$: 
 Na máxima transferência a carga e a resistência interna dissipam a MESMA potência, então o rendimento é só 50%. Por isso "máxima potência" não é "máxima eficiência": a rede elétrica trabalha com $R \gg r$, e quem casa $R = r$ é antena e amplificador, onde o que importa é o sinal.
 </Caixa>
 
+### Duas fontes na mesma malha: a bateria que está sendo carregada
+
+**A ideia.** Quando duas baterias ficam **uma contra a outra** na malha, as fems se subtraem e a mais forte decide o sentido da corrente. Na mais fraca, a corrente entra pelo terminal **+** e sai pelo **−**, ou seja, atravessa a bateria **contra** a fem dela. Ali a carga perde energia em vez de ganhar: a bateria **absorve** potência, e é isso que significa "estar sendo carregada". Em qualquer fonte, olhe o sentido da corrente: sai pelo **+** → fornece; entra pelo **+** → absorve.
+
+<Formula rotulo="Malha com duas fems opostas">
+
+$$
+i = \frac{\varepsilon_1 - \varepsilon_2}{R_{\text{total}}} \;\;(\varepsilon_1 \gt \varepsilon_2) \qquad\qquad P_{\text{fornecida}} = \varepsilon_1 i \qquad\qquad P_{\text{absorvida}} = \varepsilon_2 i
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\varepsilon_1$ — fem da bateria mais forte, que impõe o sentido da corrente (V);
+- $\varepsilon_2$ — fem da bateria mais fraca, ligada em oposição (V);
+- $R_{\text{total}}$ — soma de todas as resistências da malha, inclusive as internas (Ω);
+- $\varepsilon_1 i$ — potência que a bateria forte entrega ao circuito (W);
+- $\varepsilon_2 i$ — potência que a bateria fraca recebe e guarda como energia química (W).
+
+</Caixa>
+
+O balanço de energia fecha a conta: $\varepsilon_1 i = \varepsilon_2 i + R_{\text{total}}\,i^2$. O que a fonte forte entrega vai em parte para carregar a outra e em parte vira calor nos resistores. Se a corrente sair **negativa** na Lei das malhas, você só chutou o sentido errado: o módulo está certo e a corrente gira ao contrário.
+
+Com mais de uma malha (fontes em ramos paralelos), a ideia é a mesma: resolva por Kirchhoff, ache o sentido real da corrente em cada ramo com fonte, e veja se ela entra ou sai pelo **+**.
+
+<Caixa tipo="exemplo">
+
+Bateria de $\varepsilon_1 = 12$ V e bateria de $\varepsilon_2 = 9{,}0$ V em oposição, numa malha com $R_{\text{total}} = 3{,}0\ \Omega$:
+
+$$
+i = \frac{12 - 9{,}0}{3{,}0} = 1{,}0\ \mathrm{A}
+$$
+
+A de 12 V fornece $12\cdot1{,}0 = 12$ W; a de 9 V é carregada e absorve $9{,}0\cdot1{,}0 = 9{,}0$ W; os resistores dissipam $3{,}0\cdot1{,}0^2 = 3{,}0$ W. Confere: $12 = 9 + 3$. ✓
+
+</Caixa>
+
 ### Circuito RC
 
 Ligue um resistor e um capacitor em série com uma fonte: o capacitor não carrega instantaneamente — a carga sobe numa curva exponencial cujo "relógio" é a constante de tempo $\tau = RC$:
