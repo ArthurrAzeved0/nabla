@@ -1,0 +1,55 @@
+---
+origem: "2026.1"
+tema: "Integral tripla · Cilíndricas"
+temaId: integrais-triplas-cilindricas
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q14.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Sabendo que $E$ é a região contida dentro do cilindro $x^2 + y^2 = 16$, entre os planos $z = -5$ e $z = 4$, calcule a integral
+
+$$
+\iiint_E \sqrt{x^2 + y^2}\;dV
+$$
+
+<Gabarito>
+$\displaystyle\iiint_E \sqrt{x^2+y^2}\,dV = 384\pi$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** Cilindro e $\sqrt{x^2+y^2}$ pedem coordenadas cilíndricas: $x = r\cos\theta$, $y = r\sin\theta$, $z = z$, com $\sqrt{x^2+y^2} = r$ e $dV = r\,dz\,dr\,d\theta$.
+
+**Passo 2 —** Os limites saem direto do enunciado. O cilindro de raio $4$ dá $0\le r\le 4$; ele é inteiro, então $0\le\theta\le 2\pi$; e os planos dão $-5\le z\le 4$:
+
+$$
+\iiint_E \sqrt{x^2+y^2}\,dV = \int_0^{2\pi}\!\!\int_0^{4}\!\!\int_{-5}^{4} r\cdot r\;dz\,dr\,d\theta
+$$
+
+Não esqueça o $r$ do jacobiano: o integrando vira $r^2$, não $r$.
+
+**Passo 3 —** Os limites são todos constantes, então a integral se separa em três:
+
+$$
+\int_0^{2\pi} d\theta \cdot \int_0^{4} r^2\,dr \cdot \int_{-5}^{4} dz = 2\pi\cdot\frac{4^3}{3}\cdot 9 = 2\pi\cdot\frac{64}{3}\cdot 9
+$$
+
+**Passo 4 —** Resultado:
+
+$$
+\iiint_E \sqrt{x^2+y^2}\,dV = \boxed{384\pi}
+$$
+
+A altura é $4 - (-5) = 9$, não $4 - 5$: cuidado com o plano de baixo, que está em $z$ negativo.
+</Passos>
