@@ -331,6 +331,103 @@ Repare que $\gamma$ também sairia de $d \cdot \gamma_{\text{água}} = 0{,}83 \t
 
 </Caixa>
 
+### A massa específica de um gás: $\rho = p\mathcal{M}/RT$
+
+**A ideia.** Num líquido, $\rho$ é um número de tabela. Num gás, não: aperte o gás e ele fica mais denso, aqueça e ele fica mais leve. Quem diz quanto vale $\rho$ é a **equação de estado** do gás ideal, e é ela que entra em toda questão com gás escoando, porque a vazão volumétrica de um gás sozinha não diz quanta **massa** está passando.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $p$ — pressão **absoluta** do gás, em $\mathrm{Pa}$ ($1\ \mathrm{atm} = 1{,}013 \times 10^5\ \mathrm{Pa}$);
+- $T$ — temperatura **absoluta**, em $\mathrm{K}$;
+- $\mathcal{M}$ — massa molar do gás, em $\mathrm{kg/mol}$ (a tabela dá em $\mathrm{g/mol}$: divida por $1000$);
+- $R = 8{,}314\ \mathrm{J/(mol \cdot K)}$ — constante **universal** dos gases, a mesma para todos;
+- $n = m/\mathcal{M}$ — número de mols;
+- $\dot m = \rho\,Q$ — vazão mássica, em $\mathrm{kg/s}$, com $Q$ a vazão volumétrica em $\mathrm{m^3/s}$.
+
+</Caixa>
+
+Partindo de $pV = nRT$ e trocando o número de mols por $n = m/\mathcal{M}$:
+
+$$
+p\,V = \frac{m}{\mathcal{M}}\,R\,T
+\qquad\Longrightarrow\qquad
+\boxed{\;\rho = \frac{m}{V} = \frac{p\,\mathcal{M}}{R\,T}\;}
+$$
+
+A fórmula conta a história inteira: $\rho$ **sobe** com a pressão e com a massa molar, e **cai** com a temperatura. Ar ($\mathcal{M} = 29\ \mathrm{g/mol}$) a $2\ \mathrm{atm}$ e $300\ \mathrm{K}$, por exemplo:
+
+$$
+\rho = \frac{2{,}026 \times 10^5 \times 0{,}029}{8{,}314 \times 300} = 2{,}36\ \mathrm{kg/m^3}
+$$
+
+o dobro do ar ambiente, como deveria ser a $2\ \mathrm{atm}$.
+
+<Caixa tipo="dica" rotulo="As três conversões que derrubam a conta">
+
+- **pressão absoluta**, nunca efetiva. Se o enunciado der pressão manométrica, some a atmosférica;
+- **kelvin**, nunca Celsius: $T = \theta + 273$;
+- **massa molar em kg/mol**: $28\ \mathrm{g/mol} = 0{,}028\ \mathrm{kg/mol}$. Esquecer essa divisão multiplica $\rho$ por mil.
+
+</Caixa>
+
+### Mistura de gases: a temperatura de saída
+
+**A ideia.** Duas correntes de gás entram num misturador e sai uma só. O que se conserva é a **massa**, não o volume: cada corrente está numa pressão e numa temperatura, logo com o seu $\rho$, e $Q_3 \ne Q_1 + Q_2$. Por isso a temperatura da mistura **não** é a média das temperaturas de entrada. Ela é o que a equação de estado devolve na saída, depois que a massa fecha.
+
+O roteiro tem sempre os mesmos quatro passos:
+
+$$
+\rho_1,\ \rho_2 = \frac{p\,\mathcal{M}}{R\,T}
+\;\to\;
+\dot m_3 = \rho_1 Q_1 + \rho_2 Q_2
+\;\to\;
+\rho_3 = \frac{\dot m_3}{Q_3}
+\;\to\;
+T_3 = \frac{p_3\,\mathcal{M}_3}{R\,\rho_3}
+$$
+
+O segundo passo é a continuidade em regime permanente com duas entradas e uma saída; os outros três são a equação de estado, usada na ida e na volta.
+
+<Caixa tipo="macete" rotulo="Vazões volumétricas de gases não se somam">
+
+Somar $Q_1 + Q_2$ só funciona quando as massas específicas são iguais, isto é, com **líquido** incompressível. Com gás, cada metro cúbico carrega uma massa diferente. Se o enunciado dá $Q_3$ diferente de $Q_1 + Q_2$, não é erro: é o aviso de que a mistura mudou de estado.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — nitrogênio de duas linhas num só duto">
+
+Duas linhas de nitrogênio ($\mathcal{M} = 28\ \mathrm{g/mol}$) entram num misturador em regime permanente: a ① a $5\ \mathrm{atm}$, $350\ \mathrm{K}$ e $Q_1 = 0{,}020\ \mathrm{m^3/s}$; a ② a $2\ \mathrm{atm}$, $500\ \mathrm{K}$ e $Q_2 = 0{,}030\ \mathrm{m^3/s}$. Na saída ③, a $3\ \mathrm{atm}$, mede-se $Q_3 = 0{,}054\ \mathrm{m^3/s}$. Qual a temperatura de saída?
+
+**As massas específicas de entrada:**
+
+$$
+\rho_1 = \frac{5{,}065 \times 10^5 \times 0{,}028}{8{,}314 \times 350} = \frac{14\,182}{2909{,}9} = 4{,}874\ \mathrm{kg/m^3}
+$$
+
+$$
+\rho_2 = \frac{2{,}026 \times 10^5 \times 0{,}028}{8{,}314 \times 500} = \frac{5672{,}8}{4157} = 1{,}365\ \mathrm{kg/m^3}
+$$
+
+**A massa que sai é a soma da que entra:**
+
+$$
+\dot m_3 = 4{,}874 \times 0{,}020 + 1{,}365 \times 0{,}030 = 0{,}0975 + 0{,}0409 = 0{,}1384\ \mathrm{kg/s}
+$$
+
+**A massa específica e a temperatura na saída:**
+
+$$
+\rho_3 = \frac{0{,}1384}{0{,}054} = 2{,}563\ \mathrm{kg/m^3}
+$$
+
+$$
+T_3 = \frac{3{,}039 \times 10^5 \times 0{,}028}{8{,}314 \times 2{,}563} = \frac{8509}{21{,}31} = 399\ \mathrm{K}
+$$
+
+**Conferência:** $T_3$ caiu entre as duas temperaturas de entrada, $350$ e $500\ \mathrm{K}$ ✔ E ficou mais perto de $350$, porque a linha ① traz **70 %** da massa ✔ Note que a média simples das temperaturas daria $425\ \mathrm{K}$, e a soma das vazões, $0{,}050\ \mathrm{m^3/s}$: nenhum dos dois atalhos vale.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ft-viscosidade" num="03" titulo="Viscosidade dinâmica e cinemática">

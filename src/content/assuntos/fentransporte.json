@@ -4,6 +4,7 @@
     { "id": "forcas-e-tensoes", "rotulo": "Forças e tensões num fluido", "secao": "ft-fluido" },
     { "id": "lei-de-newton-da-viscosidade", "rotulo": "Lei de Newton da viscosidade", "secao": "ft-fluido" },
     { "id": "propriedades-dos-fluidos", "rotulo": "Propriedades dos fluidos", "secao": "ft-propriedades" },
+    { "id": "mistura-de-gases", "rotulo": "Gás ideal e mistura de gases", "secao": "ft-propriedades" },
     { "id": "viscosidade", "rotulo": "Viscosidade dinâmica e cinemática", "secao": "ft-viscosidade" },
     { "id": "fluidos-nao-newtonianos", "rotulo": "Fluidos newtonianos e não newtonianos", "secao": "ft-classificacao" },
     { "id": "capilaridade", "rotulo": "Tensão superficial e capilaridade", "secao": "ft-tensao-superficial" },
