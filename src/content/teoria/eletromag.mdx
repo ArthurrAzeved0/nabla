@@ -1253,6 +1253,41 @@ Atalho que agiliza a prova: $\mu_0/2\pi = 2\times10^{-7}$ em unidades do SI.
 
 </Caixa>
 
+### Campo no eixo de uma espira circular
+
+**A ideia.** O "centro de espira" acima é um caso particular. Num ponto do **eixo**, a uma distância $z$ do centro, todo pedacinho $d\vec s$ da espira está à mesma distância $r = \sqrt{R^2 + z^2}$ do ponto e é perpendicular à linha que os liga, então cada um gera $dB = \dfrac{\mu_0 i\,ds}{4\pi r^2}$. Esses $d\vec B$ apontam inclinados; as componentes **perpendiculares** ao eixo vêm de pedacinhos diametralmente opostos e se cancelam aos pares, e só sobra a componente **ao longo do eixo**, $dB\cos\alpha$ com $\cos\alpha = R/r$. Somando $ds$ na volta toda ($2\pi R$):
+
+<Formula rotulo="Campo no eixo de uma espira (N voltas)">
+
+$$
+B(z) = \frac{\mu_0\, N i\, R^2}{2\left(R^2 + z^2\right)^{3/2}}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $B(z)$ — módulo do campo num ponto do eixo (T), apontando ao longo do eixo pela regra da mão direita (dedos na corrente, polegar dá $\vec B$);
+- $N$ — número de voltas do enrolamento (cada volta soma o mesmo campo);
+- $i$ — corrente (A); $R$ — raio da espira (m);
+- $z$ — distância do centro da espira ao ponto, medida sobre o eixo (m).
+
+</Caixa>
+
+Dois limites conferem a fórmula. Em $z = 0$ ela vira $\mu_0 N i/(2R)$, o campo no centro. Para $z \gg R$, $B \approx \dfrac{\mu_0 N i R^2}{2z^3} = \dfrac{\mu_0\,\mu}{2\pi z^3}$, com $\mu = N i\,\pi R^2$ o momento de dipolo: de longe, a espira é um **dipolo magnético**, e o campo cai com $1/z^3$, como o do dipolo elétrico.
+
+<Caixa tipo="exemplo">
+
+Espira de uma volta, $R = 5{,}0$ cm, com $i = 2{,}0$ A. No centro, $B = \mu_0 i/(2R) = (4\pi\times10^{-7})(2{,}0)/(0{,}10) \approx 25\ \mu$T. No eixo, a $z = 5{,}0$ cm:
+
+$$
+B = \frac{(4\pi\times10^{-7})(2{,}0)(0{,}050)^2}{2\left[(0{,}050)^2 + (0{,}050)^2\right]^{3/2}} = \frac{6{,}28\times10^{-9}}{2(3{,}54\times10^{-4})} \approx 8{,}9\ \mu\mathrm{T}
+$$
+
+Afastar-se um raio pelo eixo já derruba o campo para cerca de um terço ($1/2\sqrt2 \approx 0{,}35$) do valor no centro.
+
+</Caixa>
+
 ### Força entre fios paralelos
 
 Junte as duas ideias: o fio 1 cria campo onde está o fio 2, e esse campo faz força na corrente do fio 2:
