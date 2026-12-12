@@ -1362,6 +1362,53 @@ A energia cinética passou de $2{,}25\ \mathrm{J}$ para $20{,}3\ \mathrm{J}$ —
 
 </Caixa>
 
+### Corpo rígido: $H = I\omega$, e o ginasta que encolhe
+
+**A ideia.** Um corpo que gira é um monte de partículas, cada uma com seu $m v d$ em relação ao eixo. Num corpo rígido todas giram com o **mesmo** $\omega$, e cada uma tem $v = \omega r$ — então a soma de $m\,(\omega r)\,r$ é $\omega$ vezes $\int r^2\,dm$, que é o **momento de inércia** (seção 27). O momento angular do corpo que gira vira um produto simples, o análogo exato de $p = mv$.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $H_G$ — momento angular em relação ao eixo pelo **centro de massa** $G$, em $\mathrm{kg\cdot m^2/s}$;
+- $H_O$ — o mesmo, em relação a um eixo **fixo** $O$ em torno do qual o corpo gira;
+- $I_G$, $I_O$ — momentos de inércia em relação a esses eixos;
+- $\omega$ — velocidade angular do corpo, em $\mathrm{rad/s}$.
+
+</Caixa>
+
+$$
+H_G = I_G\,\omega
+\qquad\qquad
+H_O = I_O\,\omega \ \ (\text{rotação em torno do eixo fixo } O)
+$$
+
+E a conservação tem a mesma condição de sempre: se a soma dos momentos externos em relação ao eixo é nula, $H$ não muda — **mesmo que o corpo mude de forma** e, com isso, de $I$:
+
+$$
+\sum M = 0 \quad\Longrightarrow\quad I_1\,\omega_1 = I_2\,\omega_2
+$$
+
+<Caixa tipo="macete">
+
+**Quem garante $\sum M = 0$.** Corpo no ar: o único esforço é o peso, aplicado em $G$, braço nulo em relação a $G$ — o ginasta, o mergulhador e o gato conservam $H_G$ durante todo o voo. Corpo num eixo vertical sem atrito: o peso e a reação do mancal são paralelos ao eixo ou passam por ele, momento nulo em relação ao eixo — a plataforma giratória e o disco em que se gruda uma massa conservam $H$.
+
+Diminuiu $I$ (encolheu, puxou a massa para perto do eixo), aumenta $\omega$ na mesma proporção. E a energia cinética $\tfrac{1}{2}I\omega^2 = \tfrac{H^2}{2I}$ **não** se conserva: cresce quando $I$ cai (os músculos fizeram trabalho) e cai quando $I$ cresce num choque.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a massa que gruda no disco">
+
+Um disco de $2{,}0\ \mathrm{kg}$ e raio $0{,}50\ \mathrm{m}$ gira num eixo vertical sem atrito a $10\ \mathrm{rad/s}$. Uma bolinha de massa de modelar de $1{,}0\ \mathrm{kg}$ cai na vertical e gruda na borda. Qual a nova velocidade angular?
+
+Antes, só o disco: $I_1 = \tfrac{1}{2}(2{,}0)(0{,}50)^2 = 0{,}25\ \mathrm{kg\cdot m^2}$. Depois, disco mais a bolinha a $0{,}50\ \mathrm{m}$ do eixo: $I_2 = 0{,}25 + (1{,}0)(0{,}50)^2 = 0{,}50\ \mathrm{kg\cdot m^2}$. A bolinha caiu na vertical, sem momento em relação ao eixo, então
+
+$$
+\omega_2 = \frac{I_1\,\omega_1}{I_2} = \frac{0{,}25 \times 10}{0{,}50} = 5{,}0\ \mathrm{rad/s}
+$$
+
+A energia passou de $\tfrac{1}{2}(0{,}25)(10)^2 = 12{,}5\ \mathrm{J}$ para $\tfrac{1}{2}(0{,}50)(5{,}0)^2 = 6{,}25\ \mathrm{J}$: metade se perdeu no choque, como numa colisão perfeitamente inelástica. O momento angular passou intacto.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-cr-tipos" num="23" titulo="Do ponto material ao corpo rígido: translação e rotação">
