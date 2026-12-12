@@ -944,6 +944,55 @@ contra os $2{,}40\ \mathrm{J}$ que já estavam guardados no equilíbrio. A difer
 
 </Caixa>
 
+### Corpo extenso: a altura que conta é a do centro de massa
+
+**A ideia.** $V_g = mgy$ foi escrito para um ponto. Uma corrente, uma corda ou uma barra têm cada pedaço numa altura diferente — e, se mudam de forma enquanto se movem, cada pedaço sobe ou desce um tanto. Somando $g\,y\,dm$ pedaço por pedaço, a soma dá exatamente $M g$ vezes a altura **do centro de massa**. Então o corpo extenso se trata como um ponto de massa $M$ posto em $G$, e o trabalho do peso vira $Mg$ vezes o quanto $G$ desceu.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $M$ — massa total do corpo; numa corrente de massa por comprimento $m_0$ e comprimento $L$, $M = m_0 L$;
+- $\bar y$ — altura do **centro de massa**, medida do nível de referência;
+- $dm$ — pedaço de massa, que está na altura $y$;
+- para um trecho reto e uniforme, $G$ fica no **meio** do trecho; para um arco de um quarto de circunferência de raio $r$, a $2r/\pi$ de cada um dos dois raios que o limitam.
+
+</Caixa>
+
+$$
+V_g = \int g\,y\,dm = M g\,\bar y
+\qquad\text{com}\qquad
+\bar y = \frac{1}{M}\int y\,dm
+$$
+
+<Caixa tipo="macete">
+
+**Quebre o corpo em trechos e some.** Uma corrente meio na mesa, meio pendurada, é dois trechos: o da mesa tem $V_g = 0$ (está na referência) e o pendurado, de comprimento $x$, tem $G$ a $x/2$ abaixo da borda, logo $V_g = -(m_0 x)\,g\,\tfrac{x}{2}$. Não tente achar o centro de massa do conjunto: some os $V_g$ de cada trecho.
+
+E a energia cinética continua simples quando o corpo é **inextensível** e todos os pedaços andam com a mesma velocidade escalar: $T = \tfrac{1}{2}Mv^2$, como se fosse um ponto. A corrente no tubo em arco é isso: a forma muda, o módulo da velocidade é o mesmo em todos os elos.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a corda que escorrega da mesa">
+
+Uma corda uniforme de $1{,}2\ \mathrm{m}$ está sobre uma mesa lisa, com $0{,}40\ \mathrm{m}$ pendurados pela borda, e é solta do repouso. Com que velocidade ela termina de sair da mesa?
+
+Referência no tampo da mesa e $m_0 = M/L$. No início, só o trecho pendurado conta, com $G$ a $0{,}20\ \mathrm{m}$ abaixo da borda; no fim, a corda inteira está na vertical, com $G$ a $0{,}60\ \mathrm{m}$ abaixo:
+
+$$
+V_1 = -\,m_0(0{,}40)\,g\,(0{,}20) \qquad V_2 = -\,m_0(1{,}2)\,g\,(0{,}60)
+$$
+
+A conservação $T_1 + V_1 = T_2 + V_2$, com $T_1 = 0$ e $T_2 = \tfrac{1}{2}(m_0 L)v^2$, faz $m_0$ cortar:
+
+$$
+v^2 = \frac{g\,(L^2 - x_0^2)}{L} = \frac{9{,}81\,(1{,}44 - 0{,}16)}{1{,}2} = 10{,}5
+\quad\Longrightarrow\quad
+v = 3{,}23\ \mathrm{m/s}
+$$
+
+Um bloco que caísse $0{,}40\ \mathrm{m}$ chegaria a $2{,}80\ \mathrm{m/s}$; a corda vai além porque o seu centro de massa desce mais do que isso.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-conservacao-energia" num="16" titulo="Conservação da energia mecânica">

@@ -14,6 +14,7 @@
     { "id": "trabalho-de-forca-variavel", "rotulo": "Trabalho de força variável", "secao": "din-trabalho" },
     { "id": "trabalho-e-energia", "rotulo": "Trabalho e energia cinética", "secao": "din-trabalho-energia" },
     { "id": "energia-elastica", "rotulo": "Energia potencial elástica", "secao": "din-energia-potencial" },
+    { "id": "energia-potencial-corpo-extenso", "rotulo": "Energia potencial de corpo extenso", "secao": "din-energia-potencial" },
     { "id": "conservacao-da-energia", "rotulo": "Conservação da energia", "secao": "din-conservacao-energia" },
     { "id": "energia-em-trajetoria-circular", "rotulo": "Energia em trajetória circular", "secao": "din-conservacao-energia" },
     { "id": "impulso-e-momento-linear", "rotulo": "Impulso e momento linear", "secao": "din-impulso-momento" },
