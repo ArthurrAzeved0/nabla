@@ -207,6 +207,47 @@ Logo $s = 14\text{ m}$. Note que o $v$ do numerador cancelou com o $v$ da aceler
 
 </Caixa>
 
+### Gráficos $a$–$t$, $v$–$t$ e $s$–$t$: área e inclinação
+
+**A ideia.** Às vezes o enunciado não dá a aceleração por fórmula, e sim por um **gráfico**. Não muda nada na física: as mesmas duas definições, $v = ds/dt$ e $a = dv/dt$, lidas no desenho. Derivada é **inclinação** da curva; integral é **área** sob a curva. Descer de $s$ para $a$ é medir inclinações; subir de $a$ para $s$ é somar áreas.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- inclinação do gráfico $s$–$t$ num instante — é a **velocidade** $v$ naquele instante;
+- inclinação do gráfico $v$–$t$ — é a **aceleração** $a$;
+- área sob o gráfico $a$–$t$ entre $t_1$ e $t_2$ — é a **variação de velocidade** $\Delta v = v_2 - v_1$;
+- área sob o gráfico $v$–$t$ entre $t_1$ e $t_2$ — é o **deslocamento** $\Delta s$ (área abaixo do eixo conta negativa).
+
+</Caixa>
+
+$$
+\Delta v = \int_{t_1}^{t_2} a\,dt \qquad\qquad \Delta s = \int_{t_1}^{t_2} v\,dt
+$$
+
+<Caixa tipo="macete">
+
+**O grau sobe um a cada integração.** Trecho de $a$ constante vira reta no $v$–$t$ e parábola no $s$–$t$; trecho de $a$ linear em $t$ vira parábola no $v$–$t$ e cúbica no $s$–$t$. E os gráficos de baixo são **contínuos**: $v$ e $s$ não saltam onde $a$ muda de fórmula — o valor final de um trecho é o inicial do seguinte. Trace os três empilhados, com o mesmo eixo de tempo, e marque os instantes de troca antes de qualquer conta.
+
+Para a **distância** percorrida, some as áreas do $v$–$t$ **em módulo**: o trecho abaixo do eixo é a partícula voltando.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — do gráfico a–t até a distância">
+
+Um carro parte do repouso. O gráfico $a$–$t$ tem $a = 2\ \mathrm{m/s^2}$ de $0$ a $10\ \mathrm{s}$ e $a = -1\ \mathrm{m/s^2}$ de $10$ a $30\ \mathrm{s}$. Quando ele para, e quanto andou?
+
+Áreas do $a$–$t$: o primeiro retângulo dá $\Delta v = 2 \times 10 = 20\ \mathrm{m/s}$, então $v(10) = 20\ \mathrm{m/s}$. O segundo dá $\Delta v = -1 \times 20 = -20\ \mathrm{m/s}$, então $v(30) = 0$: ele para em $t = 30\ \mathrm{s}$.
+
+O $v$–$t$ é um triângulo: sobe em reta até $20\ \mathrm{m/s}$ em $t = 10$ e desce em reta até zero em $t = 30$. A área é a distância:
+
+$$
+s = \tfrac{1}{2}(10)(20) + \tfrac{1}{2}(20)(20) = 100 + 200 = 300\ \mathrm{m}
+$$
+
+Nenhuma integral foi escrita, porque os trechos eram retângulos e triângulos. Quando o trecho é uma reta inclinada no $a$–$t$, como $a = 0{,}1\,t$, a área continua valendo, mas aí a integral é o caminho mais curto.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-dependente" num="04" titulo="Movimento dependente: blocos, cabos e polias">
