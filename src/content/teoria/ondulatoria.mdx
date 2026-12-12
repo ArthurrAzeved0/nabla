@@ -4388,6 +4388,57 @@ O fator é $\tfrac{3}{2}$ **mesmo para gás diatômico**: a pergunta é sobre tr
 
 </Caixa>
 
+### Quem escapa na evaporação
+
+**A ideia.** Um líquido evapora porque, de vez em quando, uma molécula da superfície tem energia suficiente para vencer a atração das vizinhas e escapar. O calor de vaporização $L_V$ é justamente a energia que se gasta para arrancar **todas** as moléculas de uma massa de líquido. Dividindo $L_V$ pelo número de moléculas dessa massa, sai a energia $\varepsilon$ que **cada** molécula precisa levar para escapar. Comparar $\varepsilon$ com $\tfrac32 kT$ mostra que quem escapa é uma minoria muito mais energética que a média.
+
+Se $L_V$ vem por grama, o número de moléculas em um grama é $n = N_A/M$, com $M$ em $\mathrm{g/mol}$. Então
+
+$$
+\boxed{\;\varepsilon = \frac{L_V}{n} = \frac{L_V\,M}{N_A}
+\qquad
+\frac{\varepsilon}{K_{med}} = \frac{\varepsilon}{\tfrac32 kT}\;}
+$$
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $\varepsilon$ — energia média de **uma** molécula que escapa, em $\mathrm{J}$;
+- $L_V$ — calor de vaporização por unidade de massa, em $\mathrm{J/g}$ (ou $\mathrm{J/kg}$, com $M$ em $\mathrm{kg/mol}$);
+- $n$ — número de moléculas por grama de líquido, em $\mathrm{g^{-1}}$;
+- $M$ — massa molar, em $\mathrm{g/mol}$ ($18{,}0$ para a água);
+- $N_A$ — número de Avogadro, $6{,}02\times10^{23}\ \mathrm{mol^{-1}}$;
+- $K_{med} = \tfrac32 kT$ — energia cinética média de translação a $T$, em $\mathrm{J}$.
+
+</Caixa>
+
+A razão $\varepsilon/K_{med}$ dá perto de $10$ para a água à temperatura ambiente. Pela distribuição de Maxwell, da seção seguinte, só as moléculas da cauda das velocidades altas têm tanta energia. Como são justamente as mais energéticas que saem, a energia média das que ficam cai, e **a evaporação resfria o líquido**: é o suor secando na pele.
+
+<Caixa tipo="macete">
+
+**Caloria para joule antes de dividir.** Tabelas antigas dão $L_V$ da água como $539\ \mathrm{cal/g}$; multiplique por $4{,}186\ \mathrm{J/cal}$. Para conferir sem passar por moléculas, faça a conta por mol: $L_V M$ contra $\tfrac32 RT$ dá a mesma razão, porque $N_A k = R$.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — álcool evaporando a 20 °C">
+
+O etanol ($M = 46{,}0\ \mathrm{g/mol}$) tem $L_V = 879\ \mathrm{J/g}$. Qual é a energia média de uma molécula que escapa, e quantas vezes ela vale a energia cinética média a $20\ \mathrm{°C}$?
+
+$$
+\varepsilon = \frac{879 \times 46{,}0}{6{,}02\times10^{23}} \approx 6{,}72\times10^{-20}\ \mathrm{J}
+$$
+
+Com $T = 293\ \mathrm{K}$:
+
+$$
+K_{med} = \tfrac32 \times 1{,}38\times10^{-23} \times 293 \approx 6{,}07\times10^{-21}\ \mathrm{J}
+\qquad
+\frac{\varepsilon}{K_{med}} \approx 11{,}1
+$$
+
+Por mol, a conferência: $879 \times 46{,}0 \approx 4{,}04\times10^{4}\ \mathrm{J/mol}$ contra $\tfrac32 \times 8{,}31 \times 293 \approx 3{,}65\times10^{3}\ \mathrm{J/mol}$, de novo $11{,}1$.
+
+</Caixa>
+
 ### Livre caminho médio
 
 Uma molécula a $500\ \mathrm{m/s}$ não atravessa uma sala em milissegundos, porque esbarra nas vizinhas o tempo todo e anda em zigue-zague. A distância média percorrida entre duas colisões é
