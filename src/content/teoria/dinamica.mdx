@@ -1474,6 +1474,48 @@ e o sinal se inverte, porque as engrenagens giram em sentidos opostos: $\boldsym
 
 </Caixa>
 
+### Trem de engrenagens: engrenadas, no mesmo eixo, e as cônicas
+
+**A ideia.** Um trem de engrenagens passa o giro de um eixo para outro, e só existem duas ligações possíveis entre duas rodas. **Engrenadas**, elas têm o ponto de contato em comum: mesma velocidade linear ali, então $\omega r$ é igual dos dois lados. **No mesmo eixo** (chavetadas juntas), elas são um corpo só: mesmo $\omega$ e mesmo $\alpha$. As **engrenagens cônicas** servem para virar o giro de $90^\circ$ — o eixo de saída fica perpendicular ao de entrada —, mas a regra do contato é a mesma: o dente de uma empurra o da outra com a mesma velocidade.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $r$ — raio da engrenagem **no ponto de contato** (raio primitivo); numa cônica, é o raio da circunferência em que os dentes se tocam, medido até o eixo dela;
+- $\omega$, $\alpha$ — velocidade e aceleração angulares de cada engrenagem;
+- "engrenadas" — dentes em contato; "mesmo eixo" — presas ao mesmo eixo.
+
+</Caixa>
+
+$$
+\text{engrenadas:}\quad \omega_1 r_1 = \omega_2 r_2,\quad \alpha_1 r_1 = \alpha_2 r_2
+\qquad\qquad
+\text{mesmo eixo:}\quad \omega_1 = \omega_2,\quad \alpha_1 = \alpha_2
+$$
+
+A regra para $\alpha$ sai de derivar a de $\omega$ no tempo: os raios são constantes. Então $\omega$ e $\alpha$ atravessam o trem multiplicadas pelo **mesmo fator**, o produto das razões de raios de cada par engrenado.
+
+<Caixa tipo="dica">
+
+Na cônica, o que muda é só a **direção** do vetor $\boldsymbol{\omega}$: ele passa a apontar ao longo do novo eixo. O módulo segue a mesma conta de contato. E o raio que entra é o do ponto de contato, não o maior raio da peça nem a distância entre eixos — nos desenhos do Hibbeler ele vem cotado justamente ali.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — um trem com par cônico">
+
+A engrenagem $A$ ($r_A = 30\ \mathrm{mm}$) gira a $60\ \mathrm{rad/s}$, acelerando a $3{,}0\ \mathrm{rad/s^2}$, e engrena em $B$ ($r_B = 90\ \mathrm{mm}$). No eixo de $B$ está a cônica $C$ ($r_C = 40\ \mathrm{mm}$), que engrena na cônica $D$ ($r_D = 80\ \mathrm{mm}$), de eixo vertical. Quanto valem $\omega_D$ e $\alpha_D$?
+
+O fator do trem é $\dfrac{r_A}{r_B}\cdot\dfrac{r_C}{r_D} = \dfrac{30}{90}\cdot\dfrac{40}{80} = \dfrac{1}{6}$, porque $B$ e $C$, no mesmo eixo, não mudam nada. Logo
+
+$$
+\omega_D = \frac{60}{6} = 10\ \mathrm{rad/s}
+\qquad
+\alpha_D = \frac{3{,}0}{6} = 0{,}50\ \mathrm{rad/s^2}
+$$
+
+com $\boldsymbol{\omega}_D$ vertical, ao longo do eixo de $D$.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-cr-velocidade-relativa" num="24" titulo="Análise de velocidade relativa: a equação que resolve todo mecanismo">
