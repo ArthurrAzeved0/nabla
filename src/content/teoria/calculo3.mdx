@@ -1256,6 +1256,53 @@ Os tangentes $\vec r_u$ e $\vec r_v$ geram o plano tangente; seu produto vetoria
   </figcaption>
 </Figura>
 
+### Plano tangente a uma superfície parametrizada
+
+**A ideia.** Na seção do gradiente o plano tangente saía de $\nabla F$ ou de $f_x$ e $f_y$, porque a superfície vinha como equação. Aqui ela vem como receita $\vec r(u,v)$, e quem dá o vetor normal é o produto vetorial $\vec r_u \times \vec r_v$ da figura acima. Com um ponto e um vetor normal, o plano sai pela equação de sempre da Geometria Analítica.
+
+<Formula rotulo="Plano tangente (superfície parametrizada)">
+
+$$
+\vec n = \vec r_u(u_0,v_0) \times \vec r_v(u_0,v_0) = (a,\,b,\,c) \quad\Rightarrow\quad a(x-x_0) + b(y-y_0) + c(z-z_0) = 0
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $(u_0, v_0)$ — os parâmetros do ponto de tangência, isto é, os valores com $\vec r(u_0,v_0) = (x_0,y_0,z_0)$;
+- $(x_0, y_0, z_0)$ — o ponto da superfície onde o plano encosta;
+- $\vec r_u,\ \vec r_v$ — as derivadas parciais de $\vec r$, calculadas em $(u_0,v_0)$;
+- $(a, b, c)$ — as coordenadas do vetor normal $\vec r_u \times \vec r_v$, que viram os coeficientes do plano.
+
+</Caixa>
+
+O roteiro tem três passos:
+
+- **Ache $(u_0, v_0)$.** A prova costuma dar o ponto em $x, y, z$, não os parâmetros. Iguale $\vec r(u,v)$ ao ponto, resolva para $u$ e $v$ e confira na equação que sobrou;
+- **Calcule a normal.** Derive $\vec r$ em $u$ e em $v$, substitua $(u_0,v_0)$ e faça o produto vetorial pelo determinante;
+- **Monte o plano** com o ponto e a normal. Se a normal tiver um fator comum, divida por ele: o plano é o mesmo.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — plano tangente a uma superfície parametrizada">
+
+Ache o plano tangente a $\vec r(u,v) = (u+v,\; u-v,\; uv)$ no ponto $(2, 0, 1)$.
+
+**Parâmetros:** $u + v = 2$ e $u - v = 0$ dão $u = v = 1$; confere na terceira coordenada, $uv = 1$.
+
+**Normal:** $\vec r_u = (1,\, 1,\, v) = (1, 1, 1)$ e $\vec r_v = (1,\, -1,\, u) = (1, -1, 1)$ em $(1,1)$. Então
+
+$$
+\vec r_u \times \vec r_v = \begin{vmatrix} \vec i & \vec j & \vec k \\ 1 & 1 & 1 \\ 1 & -1 & 1 \end{vmatrix} = \big(1\cdot 1 - 1\cdot(-1),\; -(1\cdot 1 - 1\cdot 1),\; 1\cdot(-1) - 1\cdot 1\big) = (2,\, 0,\, -2)
+$$
+
+**Plano:** $2(x - 2) + 0\,(y - 0) - 2(z - 1) = 0$, que dividido por $2$ dá $x - z = 1$. Conferindo com o ponto: $2 - 1 = 1$.
+
+</Caixa>
+
+<Caixa tipo="macete">
+Se a superfície for um gráfico $z = g(x,y)$, parametrize por $\vec r(x,y) = (x,\, y,\, g(x,y))$: o produto vetorial dá $(-g_x,\, -g_y,\, 1)$, e o plano volta a ser $z - z_0 = g_x(x-x_0) + g_y(y-y_0)$, a fórmula da seção do gradiente. É o mesmo plano visto por outro caminho.
+</Caixa>
+
 ### Integral de superfície escalar
 
 <Formula>
