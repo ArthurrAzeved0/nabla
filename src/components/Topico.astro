@@ -15,6 +15,8 @@
    é ele que faz o "Ver material" da questão cair no lugar certo, e o
    "Praticar este assunto" voltar. Se divergir, o link morre; por isso o id
    é prop obrigatória e não algo gerado do título. */
+import { questoesDa, porSecao } from "~/lib/questoes";
+
 interface Props {
   id: string;
   /** Número da seção na ementa, como "01". */
@@ -23,11 +25,40 @@ interface Props {
 }
 
 const { id, num, titulo } = Astro.props;
+
+/* Quantas questões de prova caem nesta seção (pelo assunto de cada uma).
+   Com pelo menos uma, o pé da seção ganha o botão que leva a TODAS elas,
+   das três avaliações — /cadeiras/<c>/praticar/<seção>/. */
+const cadeira = Astro.params.cadeira;
+let praticar: { href: string; n: number; assuntos: string[] } | null = null;
+if (cadeira) {
+  const daqui = porSecao(await questoesDa(cadeira)).get(id) ?? [];
+  if (daqui.length)
+    praticar = {
+      href: `${import.meta.env.BASE_URL}cadeiras/${cadeira}/praticar/${id}/`,
+      n: daqui.length,
+      assuntos: [...new Set(daqui.map((q) => q.assunto!.rotulo))],
+    };
+}
 ---
 
 <section class="topico" id={id}>
   <h2><span class="num">{num}</span> {titulo}</h2>
   <slot />
+  {
+    praticar && (
+      <a class="praticar" href={praticar.href}>
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+          <path d="M9 11l3 3 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>
+          Praticar {praticar.n === 1 ? "a questão" : `as ${praticar.n} questões`} de prova deste assunto
+          <small>{praticar.assuntos.join(" · ")}</small>
+        </span>
+      </a>
+    )
+  }
 </section>
 
 <style>
@@ -44,6 +75,34 @@ const { id, num, titulo } = Astro.props;
     align-items: baseline;
     gap: var(--e-3);
     margin-top: var(--e-6);
+  }
+  .praticar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: var(--e-5);
+    padding: var(--e-3) var(--e-4);
+    border: 1px solid var(--accent);
+    border-radius: var(--r-caixa);
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--t-sm);
+    max-width: 100%;
+  }
+  .praticar:hover {
+    filter: brightness(1.1);
+  }
+  .praticar svg {
+    flex: none;
+  }
+  .praticar small {
+    display: block;
+    font-weight: 400;
+    color: var(--ink-3);
+    font-size: var(--t-xs);
+    margin-top: 2px;
   }
   .num {
     font-family: var(--f-mono);

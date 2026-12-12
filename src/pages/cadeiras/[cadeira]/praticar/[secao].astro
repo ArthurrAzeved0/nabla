@@ -1,0 +1,113 @@
+---
+/* **************************************************************************
+   * Nabla — Guia do aluno POLI/UPE                           [secao].astro *
+   *------------------------------------------------------------------------*
+   * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+   * Todos os direitos reservados.                                          *
+   *                                                                        *
+   * Software proprietário — ver arquivo LICENSE.                           *
+   *                                                                        *
+   * Autor:   Arthur Epifanio De Azevedo                                    *
+   * Página:  https://github.com/ArthurrAzeved0                             *
+   * Contato: arthur_azevedo05@hotmail.com                                  *
+   ************************************************************************** */
+/* Todas as questões de UMA seção da teoria, das três avaliações juntas,
+   agrupadas por 1º EE / 2º EE / Final. É o destino do botão "Praticar" que
+   fica no pé de cada seção do conteúdo. Uma rota por seção que tem questão:
+   seção sem questão não ganha página (nem botão). */
+import { getCollection, type CollectionEntry } from "astro:content";
+import Base from "~/layouts/Base.astro";
+import ChipsProva from "~/components/ChipsProva.astro";
+import PainelEstudo from "~/components/PainelEstudo.astro";
+import ListaQuestoes from "~/components/ListaQuestoes.astro";
+import {
+  PROVAS,
+  questoesDa,
+  vocabulario,
+  facetasDe,
+  secoesDa,
+  porSecao,
+  type Secao,
+} from "~/lib/questoes";
+
+export async function getStaticPaths() {
+  const cadeiras = await getCollection("cadeiras");
+  const rotas = [];
+  for (const c of cadeiras) {
+    const grupos = porSecao(await questoesDa(c.data.id));
+    for (const s of await secoesDa(c.data.id))
+      if (grupos.has(s.id)) rotas.push({ params: { cadeira: c.data.id, secao: s.id }, props: { cadeira: c, secao: s } });
+  }
+  return rotas;
+}
+
+const { cadeira, secao } = Astro.props as { cadeira: CollectionEntry<"cadeiras">; secao: Secao };
+const base = import.meta.env.BASE_URL;
+const todas = await questoesDa(cadeira.data.id);
+const itens = porSecao(todas).get(secao.id) ?? [];
+const contagem = Object.fromEntries(PROVAS.map((p) => [p, todas.filter((q) => q.prova === p).length]));
+const facetas = facetasDe(itens, await vocabulario(cadeira.data.id));
+---
+
+<Base
+  titulo={`Praticar: ${secao.titulo} · ${cadeira.data.nome}`}
+  descricao={`Todas as questões de prova sobre ${secao.titulo} em ${cadeira.data.nome}, com gabarito e resolução passo a passo.`}
+>
+  <span class="rotulo">{cadeira.data.codigo}</span>
+  <h1>{cadeira.data.nome}</h1>
+
+  <ChipsProva cadeira={cadeira.data.id} atual="praticar" contagem={contagem} />
+
+  <p class="secao">
+    <span class="num">{secao.num}</span>
+    <span class="tit">{secao.titulo}</span>
+    <a class="voltar" href={`${base}cadeiras/${cadeira.data.id}/#${secao.id}`}>Ler a teoria</a>
+  </p>
+  <p class="prosa sub">
+    {itens.length} {itens.length === 1 ? "questão" : "questões"} deste assunto, do 1º EE, do 2º EE e
+    da final.
+  </p>
+
+  <PainelEstudo
+    cadeira={cadeira.data.id}
+    prova="praticar"
+    ids={itens.map((q) => q.id)}
+    totalCadeira={todas.length}
+    facetas={facetas}
+  />
+
+  <ListaQuestoes itens={itens} agrupar />
+</Base>
+
+<script>
+  import "~/ilhas/entrada";
+</script>
+
+<style>
+  .secao {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    margin: 0;
+  }
+  .num {
+    font-family: var(--f-mono);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: var(--r-botao);
+  }
+  .voltar {
+    font-size: var(--t-sm);
+    font-weight: 400;
+  }
+  .sub {
+    color: var(--ink-3);
+    margin-top: var(--e-2);
+  }
+</style>
