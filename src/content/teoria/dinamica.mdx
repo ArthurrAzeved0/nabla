@@ -248,6 +248,63 @@ Nenhuma integral foi escrita, porque os trechos eram retângulos e triângulos. 
 
 </Caixa>
 
+### Velocidade terminal: onde a aceleração zera
+
+**A ideia.** Um corpo que cai no ar (ou afunda na água) sofre um arrasto que cresce com a velocidade. No começo o peso ganha e ele acelera; quanto mais rápido, maior o arrasto, até que os dois empatam. A partir daí a resultante é nula, a aceleração é nula, e a velocidade não muda mais. Essa é a **velocidade terminal** — e para achá-la **não precisa integrar nada**: basta impor $a = 0$.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_t$ — **velocidade terminal**, a velocidade em que $a = 0$;
+- $c$ — constante do arrasto quadrático, em $\mathrm{1/m}$: a aceleração é $a = g - c\,v^2$ (força de arrasto $F_D = m\,c\,v^2$);
+- $b$ — constante do arrasto linear, em $\mathrm{1/s}$: a aceleração é $a = g - b\,v$;
+- o sentido positivo é o do movimento (para baixo, na queda).
+
+</Caixa>
+
+$$
+a = g - c\,v^2 = 0 \quad\Longrightarrow\quad v_t = \sqrt{\frac{g}{c}}
+\qquad\qquad
+a = g - b\,v = 0 \quad\Longrightarrow\quad v_t = \frac{g}{b}
+$$
+
+Para saber **quando** o corpo chega perto de $v_t$, aí sim é o caso $a = f(v)$ com tempo, separando $dv/a = dt$. Partindo do repouso, as duas integrais dão
+
+$$
+v = v_t \tanh\!\left(\frac{g\,t}{v_t}\right) \ \ (\text{quadrático})
+\qquad\qquad
+v = v_t\left(1 - e^{-bt}\right) \ \ (\text{linear})
+$$
+
+e nas duas a velocidade **tende** a $v_t$ sem nunca passar dela: a $\tanh$ e o $1 - e^{-bt}$ saturam em 1.
+
+<Caixa tipo="macete">
+
+**Faça o item da velocidade terminal primeiro**, mesmo que ele venha por último. É uma linha, e dá o número para o qual a resposta do item com tempo tem de convergir — se a sua $v(t)$ passou de $v_t$, a integral está errada.
+
+E se o corpo **entra** mais rápido que $v_t$ — a bola de boliche que bate na água a $8\ \mathrm{m/s}$ com $a = 10 - 0{,}9\,v^2$, cuja terminal é $\sqrt{10/0{,}9} = 3{,}33\ \mathrm{m/s}$ —, a aceleração começa **negativa** e o corpo freia, aproximando-se de $v_t$ por cima. O limite é o mesmo; só muda o lado de onde se chega.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — o paraquedista antes de abrir o paraquedas">
+
+Um paraquedista de $80\ \mathrm{kg}$ sofre arrasto $F_D = 0{,}25\,v^2$ (em newtons, com $v$ em m/s). Qual a velocidade terminal, e qual a velocidade $5\ \mathrm{s}$ depois de saltar do repouso?
+
+A 2ª lei dá $a = 9{,}81 - \dfrac{0{,}25}{80}v^2 = 9{,}81 - 0{,}003125\,v^2$. Com $a = 0$:
+
+$$
+v_t = \sqrt{\frac{9{,}81}{0{,}003125}} = 56{,}0\ \mathrm{m/s}
+$$
+
+Em $t = 5\ \mathrm{s}$:
+
+$$
+v = 56{,}0\,\tanh\!\left(\frac{9{,}81 \times 5}{56{,}0}\right) = 56{,}0\,\tanh(0{,}875) = 56{,}0 \times 0{,}704 = 39{,}5\ \mathrm{m/s}
+$$
+
+Sem ar, seriam $49{,}1\ \mathrm{m/s}$. E abaixo de $56\ \mathrm{m/s}$, como tinha de ser.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-dependente" num="04" titulo="Movimento dependente: blocos, cabos e polias">
