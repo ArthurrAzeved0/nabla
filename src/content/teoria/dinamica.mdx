@@ -705,6 +705,64 @@ Abaixo disso a corda precisaria **empurrar** para manter o raio — e corda não
 
 </Caixa>
 
+### Curva compensada: pista inclinada, com e sem atrito
+
+**A ideia.** Numa curva plana, só o atrito segura o carro na trajetória. Inclinando a pista para dentro, a **normal** passa a ter uma componente horizontal apontando para o centro, e ela ajuda a fazer a curva. Existe uma velocidade em que a normal faz isso **sozinha**, sem atrito nenhum; acima dela o carro tende a escapar para fora, abaixo tende a escorregar para dentro, e o atrito estático trabalha nos dois sentidos para impedir.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $\theta$ — ângulo de inclinação da pista com a horizontal;
+- $r$ — raio da curva, medido **na horizontal** (o centro da curva está no plano horizontal do carro);
+- $N$ — normal, perpendicular à pista;
+- $\mu$ — coeficiente de atrito **estático** entre pneu e pista: na iminência de derrapar, $F_{at} = \mu N$, ao longo da pista;
+- $v_0$, $v_{\max}$, $v_{\min}$ — velocidade sem atrito, a maior e a menor que a pista aguenta.
+
+</Caixa>
+
+O ponto que decide tudo: a aceleração $v^2/r$ é **horizontal**, apontando para o centro da curva — não é paralela à pista. Então decomponha as forças em **horizontal e vertical**, e não ao longo do plano como no bloco na rampa. Sem atrito,
+
+$$
+N\sin\theta = m\frac{v_0^2}{r}, \qquad N\cos\theta = mg
+\quad\Longrightarrow\quad
+\tan\theta = \frac{v_0^2}{g\,r}
+$$
+
+Com atrito, ele aponta **descendo** a pista quando o carro está na iminência de escapar para fora, e **subindo** quando está na iminência de escorregar para dentro. Refazendo as duas equações com o atrito em cada sentido:
+
+$$
+v_{\max}^2 = g\,r\,\frac{\tan\theta + \mu}{1 - \mu\tan\theta}
+\qquad\qquad
+v_{\min}^2 = g\,r\,\frac{\tan\theta - \mu}{1 + \mu\tan\theta}
+$$
+
+<Caixa tipo="macete">
+
+**Leia o sentido do atrito pela tendência, não pela velocidade.** "Iminência de derrapar para fora" quer dizer atrito para dentro (descendo a pista); "iminência de escorregar para dentro" quer dizer atrito para fora (subindo a pista). Errar esse sentido troca $v_{\max}$ por $v_{\min}$.
+
+E se $\mu \ge \tan\theta$, o numerador de $v_{\min}^2$ fica zero ou negativo: não existe velocidade mínima, o carro pode até **parar** na curva sem escorregar. É o mesmo $\mu = \tan\theta$ do ângulo de repouso do plano inclinado — e é por ele que as questões de prova costumam "esconder" o coeficiente de atrito: "um carro em repouso está na iminência de deslizar" significa $\mu = \tan\theta$.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a faixa de velocidades de uma curva">
+
+Uma curva de raio $100\ \mathrm{m}$ tem a pista inclinada de $15^\circ$, e o atrito estático com os pneus é $\mu = 0{,}30$. Qual a velocidade sem atrito e qual a máxima?
+
+Sem atrito, $\tan 15^\circ = 0{,}268$:
+
+$$
+v_0 = \sqrt{g\,r\tan\theta} = \sqrt{9{,}81 \times 100 \times 0{,}268} = 16{,}2\ \mathrm{m/s}
+$$
+
+Com atrito, na iminência de derrapar para fora:
+
+$$
+v_{\max} = \sqrt{9{,}81 \times 100 \times \frac{0{,}268 + 0{,}30}{1 - 0{,}30 \times 0{,}268}} = 24{,}6\ \mathrm{m/s}
+$$
+
+E como $\mu = 0{,}30 \gt \tan 15^\circ$, não há mínima: um carro parado nessa curva não escorrega para dentro.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="din-trabalho" num="13" titulo="Trabalho de uma força">
