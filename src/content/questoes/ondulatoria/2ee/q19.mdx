@@ -20,7 +20,7 @@ pontos: 2
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-Dois mols de um gás diatômico, inicialmente a $300\ \mathrm{K}$, percorrem o ciclo: (1) aquecimento a volume constante até $800\ \mathrm{K}$; (2) expansão isotérmica até voltar à pressão inicial; (3) contração a pressão constante até o estado inicial. As moléculas não giram nem oscilam, de modo que $C_V = \tfrac32 R$ e $C_p = \tfrac52 R$. Determine (a) o calor líquido recebido pelo gás, (b) o trabalho líquido realizado pelo gás, (c) a eficiência do ciclo e (d) a variação de entropia em cada processo e no ciclo completo.
+Dois mols de um gás diatômico, inicialmente a $300\ \mathrm{K}$, percorrem o ciclo: (1) aquecimento a volume constante até $800\ \mathrm{K}$; (2) expansão isotérmica até voltar à pressão inicial; (3) contração a pressão constante até o estado inicial. Suponha que as moléculas do gás não girem nem oscilem: só os três graus de liberdade de translação armazenam energia, e então $C_V = \tfrac32 R$ e $C_p = \tfrac52 R$. Determine (a) o calor líquido recebido pelo gás, (b) o trabalho líquido realizado pelo gás, (c) a eficiência do ciclo e (d) a variação de entropia em cada processo e no ciclo completo.
 
 <Figura>
   <svg viewBox="0 0 320 220" role="img" aria-label="Diagrama p–V do ciclo: do estado 1 sobe na vertical até o estado 2, desce pela isoterma de 800 K até o estado 3 e volta na horizontal ao estado 1">
@@ -72,22 +72,31 @@ O ciclo no plano $p$–$V$, desenhado em escala: a pressão sobe na razão $800/
 </Gabarito>
 
 <Passos>
-**Passo 1 — os estados.** Na isocórica, $p \propto T$: $p_2 = \tfrac83 p_1$. Na isotérmica a $800\ \mathrm{K}$, o gás volta a $p_1$, então $V_3 = \tfrac83 V_1$. A razão $800/300$ aparece em toda parte, e é ela que entra nos logaritmos.
+**Passo 1 — por que $C_V = \tfrac32 R$, se o gás é diatômico.** Uma molécula diatômica que gira guarda energia em $5$ graus de liberdade ($3$ de translação e $2$ de rotação), e daí viria $C_V = \tfrac52 R$. O enunciado tira a rotação e a oscilação de cena: sobram só os $3$ de translação, cada um com $\tfrac12 RT$ por mol, e a molécula se comporta, para a energia interna, como a de um gás monoatômico:
 
-**Passo 2 — processo 1→2, volume constante.** Não há trabalho, e todo o calor vai para a energia interna:
+$$
+E_{\text{int}} = n\,\tfrac32 RT
+\quad\Longrightarrow\quad
+C_V = \tfrac32 R,
+\qquad C_p = C_V + R = \tfrac52 R
+$$
+
+**Passo 2 — os estados.** Na isocórica, $p \propto T$: $p_2 = \tfrac83 p_1$. Na isotérmica a $800\ \mathrm{K}$, o gás volta a $p_1$, então $V_3 = \tfrac83 V_1$. A razão $800/300$ aparece em toda parte, e é ela que entra nos logaritmos.
+
+**Passo 3 — processo 1→2, volume constante.** Não há trabalho, e todo o calor vai para a energia interna:
 
 $$
 Q_{12} = n C_V \Delta T = 2 \cdot \tfrac32 \cdot 8{,}314 \cdot 500 \approx 12{,}47\ \mathrm{kJ}
 \qquad W_{12} = 0
 $$
 
-**Passo 3 — processo 2→3, isotérmico.** A energia interna não muda, e o calor recebido vira trabalho:
+**Passo 4 — processo 2→3, isotérmico.** A energia interna não muda, e o calor recebido vira trabalho:
 
 $$
 Q_{23} = W_{23} = nRT\ln\frac{V_3}{V_2} = 2 \cdot 8{,}314 \cdot 800 \cdot \ln\frac83 \approx 13{,}05\ \mathrm{kJ}
 $$
 
-**Passo 4 — processo 3→1, pressão constante.** O gás é comprimido e esfria de $800$ para $300\ \mathrm{K}$:
+**Passo 5 — processo 3→1, pressão constante.** O gás é comprimido e esfria de $800$ para $300\ \mathrm{K}$:
 
 $$
 Q_{31} = n C_p \Delta T = 2 \cdot \tfrac52 \cdot 8{,}314 \cdot (-500) \approx -20{,}79\ \mathrm{kJ}
@@ -97,7 +106,7 @@ $$
 W_{31} = p_1(V_1 - V_3) = nR\,\Delta T = 2 \cdot 8{,}314 \cdot (-500) \approx -8{,}31\ \mathrm{kJ}
 $$
 
-**Passo 5 — calor e trabalho líquidos (a) e (b).**
+**Passo 6 — calor e trabalho líquidos (a) e (b).**
 
 $$
 Q_{\text{liq}} = 12{,}47 + 13{,}05 - 20{,}79 \approx \boxed{4{,}73\ \mathrm{kJ}}
@@ -107,13 +116,13 @@ $$
 
 Num ciclo, $\Delta E_{\text{int}} = 0$, e a primeira lei obriga $Q_{\text{liq}} = W_{\text{liq}}$.
 
-**Passo 6 — a eficiência (c).** Entra calor nos processos 1→2 e 2→3; o 3→1 só rejeita:
+**Passo 7 — a eficiência (c).** Entra calor nos processos 1→2 e 2→3; o 3→1 só rejeita:
 
 $$
 \varepsilon = \frac{W_{\text{liq}}}{Q_{\text{abs}}} = \frac{4{,}73}{12{,}47 + 13{,}05} \approx \boxed{18{,}5\%}
 $$
 
-**Passo 7 — as entropias (d).** Para o gás ideal, cada trecho reversível dá
+**Passo 8 — as entropias (d).** Para o gás ideal, cada trecho reversível dá
 
 $$
 \Delta S_{12} = n C_V \ln\frac{T_2}{T_1} = 2 \cdot \tfrac32 \cdot 8{,}314 \cdot \ln\frac{800}{300} \approx \boxed{+24{,}5\ \mathrm{J/K}}
