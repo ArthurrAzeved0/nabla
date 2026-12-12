@@ -24,7 +24,7 @@ Calcule as integrais abaixo, usando a teoria de Cauchy.
 
 **2)** $\displaystyle\oint_{\gamma:\,|z|=2} \frac{e^{-z}\operatorname{sen}(z)}{z^{2}}\,dz$
 
-**3)** $\displaystyle\oint_{\gamma:\,|z|=a} \frac{e^{iz}}{z^{2}+a^{2}}\,dz$
+**3)** $\displaystyle\oint_{\gamma:\,|z|=a} \frac{e^{iz}}{z^{2}+a^{2}}\,dz$, com $a > 0$ e os polos $\pm ia$, que ficam sobre a circunferência $|z| = a$, contados como envolvidos pela curva
 
 **4)** $\displaystyle\frac{1}{2\pi i}\oint_{\gamma:\,|z|=2} \frac{z^{10}}{(z-1)^{11}}\,dz$
 
@@ -93,15 +93,13 @@ $$
 
 ---
 
-**Item 3 — dois polos, e uma observação sobre a curva.** Fatorando o denominador:
+**Item 3 — dois polos, os dois envolvidos.** Fatorando o denominador:
 
 $$
 z^{2} + a^{2} = (z - ia)(z + ia)
 $$
 
-Os polos são $z = \pm ia$, ambos com **módulo exatamente $a$** — isto é, eles caem **sobre** a circunferência $|z| = a$, e não dentro dela. Uma integral de contorno com singularidade em cima do caminho não está definida no sentido usual; o que a prova quer é a curva que **envolve os dois polos**, e é assim que a questão se resolve.
-
-Com os dois dentro, vale o teorema dos resíduos (ou a fórmula de Cauchy aplicada duas vezes):
+Os polos são $z = \pm ia$, ambos com módulo $a$. Como o enunciado manda contá-los como envolvidos — na prática, é a circunferência $|z| = a + \varepsilon$, com $\varepsilon > 0$ pequeno, que deixa os dois do lado de dentro —, vale o teorema dos resíduos (ou a fórmula de Cauchy aplicada duas vezes):
 
 $$
 \operatorname{Res}_{z=ia} = \frac{e^{i(ia)}}{2ia} = \frac{e^{-a}}{2ia}
@@ -121,7 +119,11 @@ $$
 \boxed{-\frac{2\pi\operatorname{senh}(a)}{a}}
 $$
 
-Se o enunciado for lido ao pé da letra, com os polos sobre a curva, o que existe é o **valor principal de Cauchy**, que para polos simples no caminho vale $\pi i$ vezes a soma dos resíduos — ou seja, metade: $-\pi\operatorname{senh}(a)/a$.
+<Caixa tipo="dica" rotulo="Polo em cima da curva">
+
+Com a singularidade exatamente sobre o caminho, a integral não existe no sentido usual: é preciso dizer de que lado o polo fica. Contá-lo como envolvido, como aqui, dá o teorema dos resíduos completo. A outra leitura possível é o **valor principal de Cauchy**, que para polos simples no caminho vale $\pi i$ vezes a soma dos resíduos — metade do resultado acima, $-\pi\operatorname{senh}(a)/a$. Na dúvida, escreva na prova qual leitura usou.
+
+</Caixa>
 
 ---
 
