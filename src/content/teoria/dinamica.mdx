@@ -1679,14 +1679,31 @@ $$
 
 A segunda é o **teorema dos eixos paralelos**, e é a fórmula que a prova usa de verdade: a tabela dá $I_G$, o problema pede em relação a outro ponto.
 
-<Caixa tipo="dica" rotulo="Os quatro da tabela que resolvem tudo">
+<Caixa tipo="dica" rotulo="A tabela que resolve as provas">
 
-- **anel / casca cilíndrica** (massa na borda): $I_G = m R^2$;
-- **disco / cilindro cheio**: $I_G = \tfrac{1}{2}m R^2$;
+Todos os corpos uniformes, com o eixo passando pelo centro de massa salvo onde se diz outro:
+
+- **anel / casca cilíndrica** (massa na borda), eixo de simetria: $I_G = m R^2$;
+- **disco / cilindro cheio**, eixo de simetria: $I_G = \tfrac{1}{2}m R^2$;
+- **cilindro cheio de altura $h$**, eixo **transversal** pelo centro: $I_G = \tfrac{1}{12}m\,(3R^2 + h^2)$;
 - **esfera cheia**: $I_G = \tfrac{2}{5}m R^2$;
-- **barra fina de comprimento $L$, eixo pelo centro**: $I_G = \tfrac{1}{12}m L^2$ — e pela extremidade, $\tfrac{1}{3}m L^2$, que é o teorema dos eixos paralelos com $d = L/2$.
+- **casca esférica** fina: $I_G = \tfrac{2}{3}m R^2$;
+- **semiesfera cheia**, eixo de simetria: $I = \tfrac{2}{5}m R^2$, o mesmo da esfera; o centro de massa fica sobre o eixo, a $\tfrac{3}{8}R$ da face plana;
+- **cone cheio**, eixo de simetria: $I = \tfrac{3}{10}m R^2$;
+- **barra fina de comprimento $L$, eixo pelo centro**: $I_G = \tfrac{1}{12}m L^2$ — e pela extremidade, $\tfrac{1}{3}m L^2$, que é o teorema dos eixos paralelos com $d = L/2$;
+- **placa retangular** $a \times b$, eixo perpendicular à placa pelo centro: $I_G = \tfrac{1}{12}m\,(a^2 + b^2)$.
 
-Todos têm a forma $I = \beta m R^2$ com $\beta \le 1$. Quanto **mais** massa perto do eixo, **menor** o $\beta$: é por isso que um cilindro cheio desce uma rampa mais rápido que um tubo de mesma massa e raio.
+Os corpos de revolução têm a forma $I = \beta m R^2$ com $\beta \le 1$. Quanto **mais** massa perto do eixo, **menor** o $\beta$: é por isso que um cilindro cheio desce uma rampa mais rápido que um tubo de mesma massa e raio.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Por que a semiesfera tem o I da esfera">
+
+$I = \int r^2\,dm$ só olha a distância de cada pedaço **ao eixo**. Corte a esfera pelo plano do equador: as duas metades são simétricas em relação a esse plano, então cada uma leva metade da massa **e** metade da integral. A razão $I/m$ não muda, e $I = \tfrac{2}{5}mR^2$ continua valendo para a metade, com $m$ a massa **dela**.
+
+Só vale para o eixo de simetria. Em relação a um eixo transversal por $G$, paralelo à face plana, o corte já não é simétrico: parte-se de $\tfrac{2}{5}mR^2$ em relação a um diâmetro da face e tira-se $m\left(\tfrac{3}{8}R\right)^2$ pelos eixos paralelos, o que dá $I_G = \tfrac{83}{320}mR^2 \approx 0{,}259\,mR^2$.
+
+Exemplo rápido: uma semiesfera maciça de $0{,}50\ \mathrm{kg}$ e raio $6{,}0\ \mathrm{cm}$, girando a $12\ \mathrm{rad/s}$ em torno do eixo de simetria, tem $I = \tfrac{2}{5}(0{,}50)(0{,}060)^2 = 7{,}2\times10^{-4}\ \mathrm{kg\cdot m^2}$ e momento angular $H = I\omega = 8{,}64\times10^{-3}\ \mathrm{kg\cdot m^2/s}$. O erro comum é usar a casca, $\tfrac{2}{3}mR^2$, para um corpo maciço.
 
 </Caixa>
 
