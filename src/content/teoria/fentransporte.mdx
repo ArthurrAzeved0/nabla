@@ -3849,6 +3849,101 @@ Os fluxos **convectivos**, ao contrário, apontam os dois para o **mesmo** lado 
 
 </Caixa>
 
+### Quando cada espécie tem a sua velocidade: a velocidade média da mistura
+
+**A ideia.** Até aqui a mistura inteira andava com uma velocidade só. Mas cada espécie pode ter a **sua**: num tubo, $A$ pode escoar a $2\ \mathrm{m/s}$ e $B$ a $3\ \mathrm{m/s}$. Para usar a fórmula do fluxo convectivo é preciso uma velocidade **da mistura**, e ela é uma **média ponderada** das velocidades das espécies, com a composição como peso. Há dois pesos possíveis, a quantidade de mols e a quantidade de massa, e por isso há duas velocidades médias.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_i$ — velocidade da espécie $i$, em $\mathrm{m/s}$;
+- $C_i$ — concentração molar da espécie $i$, em $\mathrm{mol/m^3}$, e $C = \sum_i C_i$ a total;
+- $x_i = C_i / C$ — fração **molar** da espécie $i$;
+- $\rho_i = C_i\,\mathcal{M}_i$ — concentração mássica da espécie $i$, em $\mathrm{kg/m^3}$, com $\mathcal{M}_i$ em $\mathrm{kg/mol}$, e $\rho = \sum_i \rho_i$ a total;
+- $w_i = \rho_i / \rho$ — fração **mássica** da espécie $i$;
+- $v^*$ — velocidade média **molar** da mistura, em $\mathrm{m/s}$;
+- $v$ — velocidade média **mássica** da mistura, em $\mathrm{m/s}$.
+
+</Caixa>
+
+**Velocidade média molar**, ponderada pelos mols:
+
+$$
+\boxed{\;v^* = \frac{\sum_i C_i\,v_i}{C} = \sum_i x_i\,v_i\;}
+$$
+
+**Velocidade média mássica**, ponderada pela massa:
+
+$$
+\boxed{\;v = \frac{\sum_i \rho_i\,v_i}{\rho} = \sum_i w_i\,v_i\;}
+$$
+
+Com três componentes, é só escrever três parcelas: $v^* = x_A v_A + x_B v_B + x_C v_C$, e o mesmo com $w_i$. A ponderação não é arbitrária: $v^*$ é a velocidade que, multiplicada pela concentração total, devolve o fluxo molar total, $C\,v^* = \sum_i C_i v_i$. E $v$ faz o mesmo com o fluxo de massa, $\rho\,v = \sum_i \rho_i v_i$.
+
+<Caixa tipo="dica" rotulo="As duas só coincidem se as massas molares forem iguais">
+
+Se todas as espécies têm a mesma $\mathcal{M}$, as frações molar e mássica são iguais e $v^* = v$. Com uma espécie leve e outra pesada, as duas médias se afastam: a molar puxa para a espécie mais **numerosa**, a mássica para a mais **pesada**.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Qual velocidade vai no fluxo convectivo">
+
+Nas questões de fluxo em base molar desta cadeira, o convectivo de cada espécie usa a velocidade média **molar**:
+
+$$
+N''_A = C_A\,v^*
+\qquad
+N''_B = C_B\,v^*
+\qquad\text{com}\qquad
+N''_A + N''_B = C\,v^*
+$$
+
+Calcule $v^*$ com as frações **da seção pedida**: as frações mudam ao longo do tubo, e a velocidade média muda junto. Algumas provas usam a velocidade **de cada espécie**, $N''_i = C_i\,v_i$, por exemplo quando uma espécie está parada e o seu convectivo é zero. Escreva na resposta qual das duas convenções adotou.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — uma espécie pesada e lenta, outra leve e rápida">
+
+Uma mistura de $CO_2$ ($A$, $\mathcal{M}_A = 44\ \mathrm{g/mol}$) e $H_2$ ($B$, $\mathcal{M}_B = 2\ \mathrm{g/mol}$) tem $C = 100\ \mathrm{mol/m^3}$, com $x_A = 0{,}25$. O $CO_2$ anda a $2{,}0\ \mathrm{m/s}$ e o $H_2$ a $4{,}0\ \mathrm{m/s}$, no mesmo sentido. Ache as duas velocidades médias e os fluxos convectivos molares.
+
+**Velocidade média molar.** Com $x_B = 0{,}75$:
+
+$$
+v^* = 0{,}25 \times 2{,}0 + 0{,}75 \times 4{,}0 = 0{,}50 + 3{,}00 = 3{,}5\ \mathrm{m/s}
+$$
+
+**Velocidade média mássica.** Primeiro as concentrações mássicas, com $C_A = 25$ e $C_B = 75\ \mathrm{mol/m^3}$:
+
+$$
+\rho_A = 25 \times 0{,}044 = 1{,}10\ \mathrm{kg/m^3}
+\qquad
+\rho_B = 75 \times 0{,}002 = 0{,}15\ \mathrm{kg/m^3}
+\qquad
+\rho = 1{,}25\ \mathrm{kg/m^3}
+$$
+
+$$
+w_A = \frac{1{,}10}{1{,}25} = 0{,}88
+\qquad
+w_B = 0{,}12
+$$
+
+$$
+v = 0{,}88 \times 2{,}0 + 0{,}12 \times 4{,}0 = 1{,}76 + 0{,}48 = 2{,}24\ \mathrm{m/s}
+$$
+
+**Fluxos convectivos molares**, com $v^*$:
+
+$$
+N''_A = 25 \times 3{,}5 = 87{,}5
+\qquad
+N''_B = 75 \times 3{,}5 = 262{,}5
+\qquad [\mathrm{mol/(m^2 \cdot s)}]
+$$
+
+**Conferência:** $N''_A + N''_B = 350 = C\,v^*$ ✔ e também $C_A v_A + C_B v_B = 50 + 300 = 350$ ✔ O hidrogênio é **75 %** dos mols, e por isso a média molar fica perto da velocidade dele; mas é só **12 %** da massa, e por isso a média mássica fica perto da do $CO_2$.
+
+</Caixa>
+
 ### Concentração a partir da pressão parcial
 
 Quando a mistura é de **gases ideais**, a concentração molar sai da equação de estado, e a fração molar vale também para as pressões:
