@@ -1,0 +1,77 @@
+---
+origem: "2026.2"
+tema: "Perda de carga · Tubo gotejador em regime laminar"
+temaId: perda-de-carga
+pontos: 1,60 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q79.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Por um tubo gotejador de aço, com diâmetro $0{,}8\ \mathrm{mm}$, passa uma vazão de $1\ \mathrm{L/h}$ (água a $20\ ^\circ\mathrm{C}$ e $\nu = 1{,}01\times10^{-6}\ \mathrm{m^2/s}$), com perda de carga de $15\ \mathrm{m}$. Pede-se:
+
+**a)** a velocidade de escoamento;
+
+**b)** o número de Reynolds;
+
+**c)** verificar o regime de escoamento;
+
+**d)** o comprimento do tubo.
+
+<Gabarito>
+**a)** $v \approx 0{,}553\ \mathrm{m/s}$
+
+**b)** $Re \approx 438$
+
+**c)** $Re \lt 2000$: escoamento **laminar**
+
+**d)** $L \approx 5{,}27\ \mathrm{m}$ (com $g = 9{,}81\ \mathrm{m/s^2}$)
+</Gabarito>
+
+<Passos>
+**Passo 1 — as unidades.** A vazão vem em litros por hora; passe para o SI:
+
+$$
+Q = \frac{1\ \mathrm{L}}{1\ \mathrm{h}} = \frac{10^{-3}\ \mathrm{m^3}}{3600\ \mathrm{s}} \approx 2{,}778\times10^{-7}\ \mathrm{m^3/s}
+\qquad
+A = \frac{\pi D^2}{4} = \frac{\pi\,(0{,}8\times10^{-3})^2}{4} \approx 5{,}027\times10^{-7}\ \mathrm{m^2}
+$$
+
+**Passo 2 — a) a velocidade.**
+
+$$
+v = \frac{Q}{A} = \frac{2{,}778\times10^{-7}}{5{,}027\times10^{-7}} \approx 0{,}553\ \mathrm{m/s}
+$$
+
+**Passo 3 — b) o número de Reynolds.** Com a viscosidade cinemática, a massa específica já está embutida:
+
+$$
+Re = \frac{v\,D}{\nu} = \frac{0{,}553 \times 0{,}8\times10^{-3}}{1{,}01\times10^{-6}} \approx 438
+$$
+
+**Passo 4 — c) o regime.** $Re \approx 438 \lt 2000$, então o escoamento é **laminar**. Isso decide o passo seguinte: em regime laminar o fator de atrito **não sai do diagrama de Moody** nem depende da rugosidade do aço; ele é
+
+$$
+f = \frac{64}{Re} = \frac{64}{438} \approx 0{,}146
+$$
+
+**Passo 5 — d) o comprimento, por Darcy-Weisbach.** O enunciado não dá $g$; use $9{,}81\ \mathrm{m/s^2}$:
+
+$$
+h_f = f\,\frac{L}{D}\,\frac{v^2}{2g}
+\quad\Rightarrow\quad
+L = \frac{h_f\,D\,2g}{f\,v^2} = \frac{15 \times 0{,}8\times10^{-3} \times 2 \times 9{,}81}{0{,}146 \times 0{,}553^2} \approx 5{,}27\ \mathrm{m}
+$$
+
+Com $g = 10\ \mathrm{m/s^2}$ dá $5{,}37\ \mathrm{m}$: a diferença é só o $g$.
+</Passos>
