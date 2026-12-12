@@ -718,6 +718,46 @@ Dois clássicos: 1º EE 2025.1 — $(x-1)y'' - xy' + y = 0$ com $y_1 = e^x$ (red
 
 </Caixa>
 
+### Equação de 2ª ordem sem $y$: a troca $y' = p$
+
+**A ideia.** Se a equação tem $y''$ e $y'$, mas **não tem o $y$ sozinho**, a incógnita de verdade é $y'$. Chamando $y' = p$, a derivada $y''$ vira $p'$, e a equação cai para **1ª ordem em $p$**, que se resolve com as técnicas do começo do curso: separável, linear com fator integrante, Bernoulli. No fim, integra-se $p$ uma vez para voltar a $y$.
+
+<Formula rotulo="Redução de ordem por substituição">
+
+$$
+F(x,\,y',\,y'') = 0 \quad\xrightarrow{\;y' = p,\;\; y'' = p'\;}\quad F(x,\,p,\,p') = 0, \qquad y = \int p\,dx + C_2
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $p(x)$ — a nova incógnita, que é a própria derivada $y'$;
+- $p' = \dfrac{dp}{dx}$ — é o $y''$ da equação original;
+- $C_1$ — a constante que sai ao resolver a equação em $p$; $C_2$ — a da última integração. Duas constantes, como em toda equação de 2ª ordem.
+
+</Caixa>
+
+Receita: (1) confira que $y$ não aparece, só $y'$ e $y''$; (2) troque $y' = p$ e $y'' = p'$; (3) resolva a equação de 1ª ordem em $p$, com a constante $C_1$; (4) integre $p$ para achar $y$, com a constante $C_2$.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+$xy'' + y' = 4x$, com $y(1) = 1$ e $y'(1) = 3$. Não há $y$, então $y' = p$: $\;xp' + p = 4x$. O lado esquerdo é $(xp)'$, logo $xp = 2x^2 + C_1$ e $p = 2x + \dfrac{C_1}{x}$. De $p(1) = y'(1) = 3$: $2 + C_1 = 3$, $C_1 = 1$. Integrando, $y = x^2 + \ln x + C_2$, e $y(1) = 1$ dá $C_2 = 0$. Resposta: $y = x^2 + \ln x$. Conferindo: $y' = 2x + \tfrac1x$, $y'' = 2 - \tfrac{1}{x^2}$, e $x\big(2 - \tfrac{1}{x^2}\big) + 2x + \tfrac1x = 4x$ ✓.
+
+</Caixa>
+
+<Caixa tipo="macete">
+
+Não confunda com a redução de ordem de cima. Aquela precisa de uma solução $y_1$ já conhecida e só serve para linear homogênea. Esta não precisa de nada: basta o $y$ não aparecer na equação.
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+1º EE 2026.1: $\cos x\;y'' + \operatorname{sen} x\;y' = \operatorname{sen}^2 x$. Com $y' = p$, vira a linear $p' + \operatorname{tg} x\;p = \dfrac{\operatorname{sen}^2 x}{\cos x}$, de fator integrante $\dfrac{1}{\cos x}$. A resposta é $y = C_2 + (C_1 - x)\operatorname{sen} x - 2\cos x$.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ed-coef-indeterminados" num="10" titulo="Não homogêneas — coeficientes indeterminados">
