@@ -703,6 +703,63 @@ Ligado a uma d.d.p. de 0,34 V, passa $i = V/R = 2$ A por ele.
 
 </Caixa>
 
+### Resistência por integração: quando a seção não é constante
+
+**A ideia.** $R = \rho L/A$ só vale quando a corrente atravessa uma seção **igual do começo ao fim**. Se a área por onde a corrente passa muda ao longo do caminho (um tronco de cone, ou a corrente que vaza **radialmente** num cabo coaxial), corte o resistor em fatias finas, perpendiculares à corrente. Cada fatia tem espessura $d\ell$ e área praticamente constante $A(\ell)$, então é um resistorzinho $dR$. As fatias estão **em série** (a mesma corrente passa por todas), e resistências em série se somam: a soma vira integral.
+
+<Formula rotulo="Resistência de uma peça com seção variável">
+
+$$
+dR = \rho\,\frac{d\ell}{A(\ell)} \qquad\Longrightarrow\qquad R = \int \rho\,\frac{d\ell}{A(\ell)}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $d\ell$ — espessura da fatia, medida **no sentido da corrente** (m);
+- $A(\ell)$ — área que a corrente atravessa naquela fatia (m²): é a área **perpendicular** à corrente;
+- $\rho$ — resistividade do material (Ω·m); se for uniforme, sai da integral;
+- $R$ — resistência total entre as duas faces por onde a corrente entra e sai (Ω).
+
+</Caixa>
+
+O trabalho todo está em escrever $A$ em função da variável de integração. Os três casos que caem:
+
+**Cilindro oco, corrente axial** (ao longo do eixo). A seção é o anel $A = \pi(b^2 - a^2)$, igual em todo o comprimento, então não precisa integrar:
+
+$$
+R = \frac{\rho L}{\pi(b^2 - a^2)}
+$$
+
+**Cabo coaxial, corrente radial** (vaza do condutor interno para o externo). A fatia é uma casca cilíndrica de raio $r$, espessura $dr$ e comprimento $L$, com área $A = 2\pi r L$. Então $dR = \rho\,dr/(2\pi r L)$ e
+
+$$
+R = \frac{\rho}{2\pi L}\int_{r_i}^{r_o}\frac{dr}{r} = \frac{\rho}{2\pi L}\ln\frac{r_o}{r_i}
+$$
+
+**Tronco de cone, corrente axial.** O raio cresce em linha reta, $r(x) = a + (b-a)\,x/L$, e a fatia é um disco de área $\pi r^2$. Trocando $dx = \dfrac{L}{b-a}\,dr$:
+
+$$
+R = \frac{\rho L}{\pi(b-a)}\int_a^b\frac{dr}{r^2} = \frac{\rho L}{\pi(b-a)}\left(\frac{1}{a} - \frac{1}{b}\right) = \frac{\rho L}{\pi a b}
+$$
+
+<Caixa tipo="exemplo">
+
+Um cabo coaxial de $L = 2{,}0$ m tem condutor interno de raio $r_i = 1{,}0$ mm e externo de raio $r_o = 3{,}0$ mm, separados por um isolante de $\rho = 1{,}0\times10^{8}\ \Omega$·m. A resistência à fuga radial é
+
+$$
+R = \frac{\rho}{2\pi L}\ln\frac{r_o}{r_i} = \frac{1{,}0\times10^{8}}{2\pi(2{,}0)}\ln 3 = \frac{1{,}0\times10^{8}}{12{,}57}\cdot1{,}099 \approx 8{,}7\times10^{6}\ \Omega
+$$
+
+Note que $R$ **diminui** com o comprimento: cabo mais longo oferece mais área lateral para a corrente vazar, o contrário do fio comum.
+
+</Caixa>
+
+<Caixa tipo="macete">
+Pergunte sempre "a corrente anda em que direção?". O $d\ell$ é nessa direção e a área é perpendicular a ela. O mesmo cilindro oco tem $R = \rho L/[\pi(b^2-a^2)]$ com corrente axial e $R = \rho\ln(b/a)/(2\pi L)$ com corrente radial.
+</Caixa>
+
 ### Potência elétrica
 
 <Formula>
