@@ -1,0 +1,79 @@
+---
+origem: "2026.1"
+tema: "Teorema de Green"
+temaId: teorema-de-green
+pontos: 2,5 pts
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q16.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Usando o teorema de Green, calcule a integral de linha
+
+$$
+\oint_C (xy)\,dx + (x^2y^3)\,dy
+$$
+
+onde $C$ é a curva fechada definida pelo triângulo de vértices $(0,0)$, $(1,0)$ e $(1,2)$.
+
+<Figura>
+  <svg viewBox="0 0 200 210" role="img" aria-label="Triângulo de vértices (0,0), (1,0) e (1,2), percorrido no sentido anti-horário">
+    <line x1="30" y1="180" x2="185" y2="180" stroke="var(--line-2)" stroke-width="1"/>
+    <line x1="50" y1="200" x2="50" y2="15" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="178" y="195" font-size="10" fill="var(--ink-3)">x</text>
+    <text x="36" y="22" font-size="10" fill="var(--ink-3)">y</text>
+    <path d="M 50 180 L 130 180 L 130 30 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+    <path d="M 86 180 L 94 180 M 89 176 L 94 180 L 89 184" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    <path d="M 130 109 L 130 101 M 126 106 L 130 101 L 134 106" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    <path d="M 92 101 L 88 109 M 94.3 105.6 L 88 109 L 87.3 101.8" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="60" y="95" font-size="10" fill="var(--warn)" transform="rotate(-62 60 95)">y = 2x</text>
+    <circle cx="50" cy="180" r="3" fill="var(--ink-2)"/><text x="22" y="196" font-size="10" fill="var(--ink-2)">(0,0)</text>
+    <circle cx="130" cy="180" r="3" fill="var(--ink-2)"/><text x="118" y="196" font-size="10" fill="var(--ink-2)">(1,0)</text>
+    <circle cx="130" cy="30" r="3" fill="var(--ink-2)"/><text x="138" y="34" font-size="10" fill="var(--ink-2)">(1,2)</text>
+  </svg>
+  <figcaption>
+
+A hipotenusa liga $(0,0)$ a $(1,2)$, então está sobre a reta $y = 2x$. A região é $0\le x\le 1$, $0\le y\le 2x$.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$\displaystyle\oint_C (xy)\,dx + (x^2y^3)\,dy = \frac{2}{3}$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** A curva é fechada e, na ordem dos vértices dados, percorrida no sentido anti-horário (o positivo). Aplique o Teorema de Green com $P = xy$ e $Q = x^2y^3$:
+
+$$
+\oint_C P\,dx + Q\,dy = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA = \iint_R \left(2xy^3 - x\right)dA
+$$
+
+**Passo 2 —** Descreva a região. A hipotenusa liga $(0,0)$ a $(1,2)$, a reta $y = 2x$; o cateto de baixo é $y = 0$ e o vertical é $x = 1$:
+
+$$
+0\le x\le 1, \qquad 0\le y\le 2x
+$$
+
+**Passo 3 —** Integral interna em $y$:
+
+$$
+\int_0^{2x}\left(2xy^3 - x\right)dy = \left[\frac{2x\,y^4}{4} - xy\right]_0^{2x} = \frac{x}{2}(2x)^4 - x(2x) = 8x^5 - 2x^2
+$$
+
+**Passo 4 —** Integral externa em $x$:
+
+$$
+\int_0^1\left(8x^5 - 2x^2\right)dx = \frac{8}{6} - \frac{2}{3} = \frac43 - \frac23 = \boxed{\frac{2}{3}}
+$$
+</Passos>
