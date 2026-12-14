@@ -1,11 +1,11 @@
 ---
 origem: "2025.2"
 assunto: lei-de-gauss
-resumo: "Esfera maciça uniforme: carga, fluxo e campo externo"
+resumo: "Esfera maciça uniforme: carga, fluxo e campo na superfície"
 metadados:
   simetria: esferica
   distribuicao: uniforme
-pontos: 2.5
+pontos: 2
 ---
 
 {/* **************************************************************************
@@ -21,50 +21,48 @@ pontos: 2.5
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-Uma esfera maciça de raio $R = 0{,}8\ \text{m}$ possui densidade volumétrica de carga uniforme $\rho = 8 \times 10^{-6}\ \text{C/m}^3$.
+Uma esfera dielétrica carregada, com $1{,}60\ \text{m}$ de diâmetro, possui uma densidade volumétrica de carga $\rho = 8 \times 10^{-6}\ \text{C/m}^3$. Determine:
 
-(a) Calcule a carga total da esfera.
+(a) a carga da esfera;
 
-(b) Determine o fluxo do campo elétrico através de uma superfície esférica de raio $r = 2\ \text{m}$ concêntrica com a esfera.
+(b) o fluxo elétrico na superfície da esfera;
 
-(c) Calcule o módulo do campo elétrico sobre essa superfície.
+(c) o campo elétrico na superfície da esfera.
 
 <Figura>
-  <svg viewBox="0 0 300 200" role="img" aria-label="Esfera carregada e superfície gaussiana externa">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Esfera carregada de raio R = 0,8 m; a gaussiana é a própria superfície da esfera, e o campo sai radial">
     {/* esfera carregada */}
-    <circle cx="150" cy="100" r="34" fill="var(--warn)" opacity="0.25" stroke="var(--warn)" stroke-width="2"/>
-    <text x="150" y="105" font-size="12" fill="var(--ink-2)" text-anchor="middle">ρ</text>
-    <line x1="150" y1="100" x2="178" y2="80" stroke="var(--ink-2)" stroke-width="1.5"/>
-    <text x="168" y="78" font-size="11" fill="var(--ink-2)">R</text>
-    {/* gaussiana */}
-    <circle cx="150" cy="100" r="80" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>
-    <line x1="150" y1="100" x2="95" y2="158" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
-    <text x="106" y="140" font-size="11" fill="var(--ink-3)">r = 2 m</text>
-    <text x="216" y="176" font-size="11" fill="var(--ok)">gaussiana</text>
+    <circle cx="150" cy="100" r="60" fill="var(--warn)" opacity="0.25"/>
+    {/* gaussiana = superfície da esfera */}
+    <circle cx="150" cy="100" r="60" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="150" y="122" font-size="12" fill="var(--ink-2)" text-anchor="middle">ρ</text>
+    <line x1="150" y1="100" x2="192" y2="57" stroke="var(--ink-2)" stroke-width="1.5"/>
+    <text x="176" y="84" font-size="12" font-style="italic" fill="var(--ink-2)">R</text>
+    <text x="196" y="168" font-size="11" fill="var(--ok)">gaussiana</text>
     {/* vetores E radiais */}
-    <line x1="230" y1="100" x2="262" y2="100" stroke="var(--accent)" stroke-width="2"/>
-    <polygon points="262,100 252,95 252,105" fill="var(--accent)"/>
-    <line x1="150" y1="20" x2="150" y2="4" stroke="var(--accent)" stroke-width="2"/>
-    <polygon points="150,4 145,14 155,14" fill="var(--accent)"/>
-    <line x1="70" y1="100" x2="38" y2="100" stroke="var(--accent)" stroke-width="2"/>
-    <polygon points="38,100 48,95 48,105" fill="var(--accent)"/>
-    <line x1="150" y1="180" x2="150" y2="196" stroke="var(--accent)" stroke-width="2"/>
-    <polygon points="150,196 145,186 155,186" fill="var(--accent)"/>
-    <text x="268" y="92" font-size="12" fill="var(--accent)">E</text>
+    <line x1="210" y1="100" x2="244" y2="100" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="252,100 242,95 242,105" fill="var(--accent)"/>
+    <line x1="150" y1="40" x2="150" y2="14" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="150,6 145,16 155,16" fill="var(--accent)"/>
+    <line x1="90" y1="100" x2="56" y2="100" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="48,100 58,95 58,105" fill="var(--accent)"/>
+    <line x1="150" y1="160" x2="150" y2="186" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="150,194 145,184 155,184" fill="var(--accent)"/>
+    <text x="256" y="92" font-size="12" fill="var(--accent)">E</text>
   </svg>
   <figcaption>
 
-A gaussiana (tracejada) envolve toda a carga da esfera; $\vec E$ é radial e tem o mesmo módulo em todos os pontos dela.
+A gaussiana (tracejada) é a própria superfície da esfera, de raio $R = 0{,}8\ \text{m}$: envolve toda a carga, e sobre ela $\vec E$ é radial e tem o mesmo módulo.
 
   </figcaption>
 </Figura>
 
 <Gabarito>
-(a) $Q \approx 1{,}72 \times 10^{-5}\ \text{C}$  ·  (b) $\Phi_E \approx 1{,}94 \times 10^{6}\ \text{N·m}^2/\text{C}$  ·  (c) $E \approx 3{,}86 \times 10^{4}\ \text{N/C}$
+(a) $Q \approx 1{,}72 \times 10^{-5}\ \text{C}$  ·  (b) $\Phi_E \approx 1{,}94 \times 10^{6}\ \text{N·m}^2/\text{C}$  ·  (c) $E \approx 2{,}41 \times 10^{5}\ \text{N/C}$
 </Gabarito>
 
 <Passos>
-**Passo 1 —** Carga total = densidade × volume da esfera:
+**Passo 1 —** O diâmetro é $1{,}60\ \text{m}$, então o raio é $R = 0{,}8\ \text{m}$. Carga total = densidade × volume da esfera:
 
 $$
 Q = \rho \cdot \frac{4}{3}\pi R^3 = 8\times10^{-6} \cdot \frac{4}{3}\pi (0{,}8)^3
@@ -74,17 +72,17 @@ $$
 Q = 8\times10^{-6} \cdot \frac{4}{3}\pi (0{,}512) \approx \boxed{1{,}72\times10^{-5}\ \text{C}}
 $$
 
-**Passo 2 —** A superfície de $r = 2\ \text{m} \gt  R$ envolve toda a carga. Pela Lei de Gauss, o fluxo depende só da carga interna:
+**Passo 2 —** A superfície da esfera envolve toda a carga. Pela Lei de Gauss, o fluxo depende só da carga interna:
 
 $$
 \Phi_E = \frac{Q_{\text{int}}}{\varepsilon_0} = \frac{1{,}72\times10^{-5}}{8{,}85\times10^{-12}} \approx \boxed{1{,}94\times10^{6}\ \text{N·m}^2/\text{C}}
 $$
 
-**Passo 3 —** Por simetria esférica, $\vec E$ é radial e uniforme sobre a gaussiana, então $\Phi_E = E \cdot 4\pi r^2$:
+**Passo 3 —** Por simetria esférica, $\vec E$ é radial e uniforme sobre a superfície, então $\Phi_E = E \cdot 4\pi R^2$:
 
 $$
-E = \frac{\Phi_E}{4\pi r^2} = \frac{1{,}94\times10^{6}}{4\pi (2)^2} \approx \boxed{3{,}86\times10^{4}\ \text{N/C}}
+E = \frac{\Phi_E}{4\pi R^2} = \frac{1{,}94\times10^{6}}{4\pi (0{,}8)^2} \approx \boxed{2{,}41\times10^{5}\ \text{N/C}}
 $$
 
-Equivalente a tratar a esfera como carga pontual: $E = kQ/r^2 = (9\times10^9)(1{,}72\times10^{-5})/4 \approx 3{,}86\times10^4\ \text{N/C}$ ✓
+Equivalente a tratar a esfera como carga pontual no centro: $E = kQ/R^2 = (9\times10^9)(1{,}72\times10^{-5})/0{,}64 \approx 2{,}41\times10^5\ \text{N/C}$ ✓
 </Passos>
