@@ -27,13 +27,22 @@ No ar em <https://nabla-poli.pages.dev>
 | | |
 |---|---|
 | **8 cadeiras** | Cálculo Vetorial, Equações Diferenciais, Fundamentos do Eletromagnetismo, Dinâmica, Circuitos Elétricos 1, Fenômenos de Transporte, Complementos de Matemática, Fundamentos da Ondulatória e Termodinâmica |
-| **666 questões** | provas reais e listas (1º EE, 2º EE, Final), com gabarito e passo a passo |
-| **196 seções de teoria** | na ordem da ementa oficial de cada cadeira |
+| **716 questões** | provas reais e listas (1º EE, 2º EE, Final), com gabarito e passo a passo, etiquetadas por assunto e período |
+| **197 seções de teoria** | na ordem da ementa oficial de cada cadeira |
 | **10 mapas de grade** | 5 cursos, o perfil atual e o anterior de cada: 645 disciplinas e 646 requisitos |
 
 Ferramentas de estudo: marcar acertei/errei/revisar, cronômetro por questão,
-filtro por status, progresso e modo simulado com nota. Tudo guardado no
-navegador — não há conta, servidor nem rastreador.
+filtro por status, **por assunto e por período** (com "Sem data" para o que
+não tem semestre), progresso e modo simulado com nota — o simulado sorteia
+dentro do filtro, então dá para fazer um simulado só de Green. Tudo guardado
+no navegador — não há conta, servidor nem rastreador.
+
+Cada seção da teoria que cai em prova termina num botão **Praticar**, que abre
+todas as questões daquele assunto, do 1º EE, do 2º EE e da final, separadas
+por avaliação. E o conteúdo inteiro existe também em texto puro, no padrão
+[llms.txt](https://llmstxt.org): `/llms.txt` é o índice, `/llms/<cadeira>.txt`
+traz a teoria e as questões de uma cadeira (o formato certo para usar como
+fonte no NotebookLM) e `/llms-full.txt` junta tudo.
 
 ## Rodar
 
@@ -47,7 +56,7 @@ npm run dev:rede     # também acessível na rede local (testar no celular)
 |---|---|
 | `npm run build` | compila para `dist/` — é o que o Cloudflare Pages roda |
 | `npm test` | testa progresso, regras da matriz, roteamento das setas e a ponte de endereços |
-| `npm run verificar` | confere o conteúdo do `dist/`: links de teoria, LaTeX cru, falhas do KaTeX |
+| `npm run verificar` | confere o conteúdo do `dist/` (links de teoria, LaTeX cru, falhas do KaTeX) e o vocabulário de assuntos de cada cadeira |
 | `npm run cabecalhos` | confere o cabeçalho de autoria em todo arquivo |
 | `npm run check` | tipos (`astro check`) |
 
@@ -56,21 +65,24 @@ npm run dev:rede     # também acessível na rede local (testar no celular)
 ```
 src/
   content/            o que se escreve — validado por schema no build
-    cadeiras/         registro das cadeiras + mapa tema -> seção da teoria
+    cadeiras/         registro das cadeiras
+    assuntos/<id>.json   vocabulário da cadeira: assuntos (cada um numa seção) e metadados
     teoria/<id>.mdx   uma cadeira por arquivo, seções em <Topico>
     questoes/<cadeira>/<prova>/qNN.mdx
     grade/<curso>.yaml   disciplinas, pré e co-requisitos
   components/         Questao, Topico, Formula, Caixa, Figura, MapaGrade...
   ilhas/              o que interage: progresso, ferramentas, painel, grade
+  lib/questoes.ts     tudo o que se DERIVA de uma questão: rótulo, período, pontos, filtros
   pages/              rotas — geradas do conteúdo, sem manifesto à mão
   styles/             tokens.css (o sistema visual) e base.css
 scripts/              conversores, gerador de cabeçalho, verificador
 testes/               rodam com node, sem navegador
 ```
 
-O **`content.config.ts`** é o contrato. Questão sem procedência, tema fora do
-mapa da teoria, prova fora de `{1ee,2ee,final}` ou pré-requisito apontando
-para disciplina inexistente **param o build** — não viram bug silencioso.
+O **`content.config.ts`** é o contrato. Questão sem procedência, assunto fora
+do vocabulário da cadeira, prova fora de `{1ee,2ee,final}` ou pré-requisito
+apontando para disciplina inexistente **param o build** — não viram bug
+silencioso.
 
 ## Acrescentar conteúdo
 
@@ -80,10 +92,12 @@ Crie `src/content/questoes/<cadeira>/<prova>/qNN.mdx`:
 
 ```mdx
 ---
-origem: "2025.1"          # ou: Banco · 2026.1 / Revisão · Prof. X / Baseada em 2024.1
-tema: Integral dupla · polares
-temaId: integrais-duplas-polares   # CHAVE do mapa `teoria` da cadeira
-pontos: 2,0 pts
+origem: "2025.1"          # ou: "2022.1 · 2023.2" / Banco · 2026.1 / Prova · sem data
+assunto: integral-dupla   # id do vocabulário em src/content/assuntos/<cadeira>.json
+resumo: "Volume sob um paraboloide, em polares"   # opcional: vira dica, não etiqueta
+metadados:                # opcional: facetas declaradas no vocabulário
+  coordenadas: polares
+pontos: 2                 # número; o "2 pts" é formatado na exibição
 # estiloDeProva: true     # questão prevista, sem prova de origem
 ---
 
@@ -106,11 +120,23 @@ $4\pi$
 de novo. Toda questão precisa de `origem` **ou** `estiloDeProva`: o leitor tem
 de saber se está resolvendo prova real ou previsão.
 
+A etiqueta de assunto **não se digita**: sai do vocabulário da cadeira, e é por
+isso que não existe "Green · integral no triângulo" numa questão e "Teorema de
+Green" noutra. O assunto é um tópico só; o detalhe do problema vai no `resumo`.
+O período do filtro sai da `origem` — uma questão que caiu igual em dois
+semestres da mesma avaliação é **um** arquivo com os dois na origem, e o
+filtro a encontra nos dois. `node scripts/conferir-assuntos.mjs <cadeira>`
+confere vocabulário e frontmatter (também roda no `npm run verificar`).
+
+O número exibido é a posição da questão na avaliação, não o do arquivo: o nome
+do arquivo é a chave do progresso salvo no navegador, então nunca se renumera.
+
 ### Uma seção de teoria
 
-Em `src/content/teoria/<cadeira>.mdx`, um `<Topico>` por seção. O `id` tem de
-bater com o valor no mapa `teoria` da cadeira — é isso que faz o "Ver material"
-da questão cair no lugar certo, e `npm run verificar` confere.
+Em `src/content/teoria/<cadeira>.mdx`, um `<Topico>` por seção. Cada assunto
+do vocabulário aponta para o `id` de uma seção — é isso que faz o "Ver
+material" da questão cair no lugar certo e o botão **Praticar** aparecer no pé
+da seção, e `npm run verificar` confere.
 
 Convenção didática: começar com **A ideia** em linguagem simples, usar
 `<Caixa tipo="simbolos">` por fórmula, `<Caixa tipo="exemplo">` resolvido com
@@ -204,7 +230,7 @@ fica versionada junto com o que ela constrói.
 
 Publicar à mão, se precisar: `npm run publicar`.
 
-`public/_headers` declara o `charset` do `humans.txt` e marca os assets de
+`public/_headers` declara o `charset` do `humans.txt` e dos `llms*.txt`, e marca os assets de
 `/_astro/` como `immutable` — eles têm hash no nome, então podem ser
 guardados para sempre. Isso substitui o `?v=N` manual do site 1.x.
 
