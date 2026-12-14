@@ -21,9 +21,74 @@ A série **1.x** é o site original, "Responde Aí" — HTML/CSS/JS sem build. A
 novos. As `2.0.0-alpha.*` são as fases da migração, uma tag por fase; a `2.0.0`
 é a virada, quando o Nabla passou a ser o site no ar.
 
-## [Não publicado]
+## [2.18.0] — 2026-12-14
 
 ### Adicionado
+
+- **Toda questão tem um assunto padronizado, e o banco filtra por assunto e
+  por período.** Cada cadeira ganhou um vocabulário fechado
+  (`src/content/assuntos/<cadeira>.json`): 189 assuntos nas oito cadeiras,
+  cada um ligado à seção da teoria que o ensina. A etiqueta da questão sai
+  desse vocabulário e diz um tópico só — "Teorema de Green", e não mais
+  "Green · integral no triângulo" —; o detalhe do problema virou um resumo,
+  que aparece como dica. O painel de cada prova filtra por assunto e por
+  período, que sai da origem (uma questão que caiu em 2022.1 e 2023.2 aparece
+  nos dois), com "Sem data" para o que não tem semestre. O filtro vai para o
+  endereço, então se compartilha, e o modo simulado sorteia dentro dele. As
+  questões também carregam metadados para filtros futuros (amortecimento,
+  sistema de coordenadas, tipo de colisão…), guardados no arquivo e fora do
+  painel por enquanto.
+- **Botão Praticar no pé de cada seção da teoria.** Abre
+  `/cadeiras/<cadeira>/praticar/<seção>/`: todas as questões daquele assunto,
+  do 1º EE, do 2º EE e da final, separadas por avaliação e com os mesmos
+  filtros. Antes, a teoria não levava a questão nenhuma.
+- **O Nabla em texto puro, para usar como fonte.** `/llms.txt` (o índice, no
+  padrão llmstxt.org), `/llms/<cadeira>.txt` com a teoria e as questões de uma
+  cadeira — o tamanho certo para o NotebookLM — e `/llms-full.txt` com tudo.
+  O desenho sai, ficam o texto, as fórmulas em LaTeX, as legendas, o gabarito
+  e os passos.
+- **36 tópicos de teoria que as provas cobravam e o conteúdo não ensinava**,
+  cada um com "A ideia.", símbolos e exemplo conferido: o tubo de Pitot, a
+  equação geral da difusão de calor, a velocidade média de uma mistura, a
+  massa específica de gás ideal (Fenômenos); a fonte controlada em transitório
+  e o amp. op. fora do inversor e do não inversor (Circuitos); resistência por
+  integração, força entre as placas, campo no eixo da espira, efeito Hall pela
+  velocidade de deriva (Eletromagnetismo); momento angular do corpo rígido,
+  curva compensada, velocidade terminal, engrenagens cônicas (Dinâmica);
+  ponto singular irregular, raízes complexas repetidas, queda com resistência
+  do meio (Equações Diferenciais); potencial complexo de escoamento e Fourier
+  pela série de Maclaurin (Complementos); o feixe molecular oblíquo e a
+  evaporação (Ondulatória); plano tangente a superfície parametrizada e
+  imagem de função (Cálculo 3).
+- **A final de 2026.1 de Cálculo 3** (q13 a q16 da final) e **o 2º EE de
+  2026.2 de Fenômenos**: duas questões novas (o tubo gotejador e o nível do
+  tanque que zera a força no suporte), e as outras três, que repetem o 2º EE
+  de 2026.1, ganharam as duas origens.
+- **As finais de Equações Diferenciais de 2023.2, 2024.2 e 2025.2** (q13 a q24
+  da final), com a seção 06 de teoria — substituições homogêneas e
+  $y' = f(ax + by + c)$.
+- **Os 1º e 2º EE de 2026.2 de Complementos** e **o 2º EE de 2026.2 de
+  Dinâmica** (q36 a q38), e **oito questões de final de Dinâmica** (q07 a q14,
+  de 2024.1, 2024.2 e 2025.2), com as engrenagens cônicas em perspectiva.
+
+### Alterado
+
+- **Questão repetida na mesma avaliação vira uma só**, com todos os semestres
+  na origem; repetida em avaliações diferentes continua nas duas abas, porque
+  mostra o que cai em cada prova. Foram fundidas quatro (duas de Circuitos,
+  uma de Complementos, uma de Fenômenos), e em Complementos os itens de uma
+  mesma questão de prova, que estavam em arquivos separados, voltaram a ser
+  uma questão. A 2ee/q14 de Ondulatória, que também caiu na final de 2024.1,
+  passou a aparecer na aba da final.
+- **O número exibido é a posição na avaliação**, não o do arquivo: a fusão não
+  deixa buraco na numeração, e o progresso salvo de quem estuda não muda.
+- **`pontos` virou número** e o rótulo ("2,5 pts", "1 pt") é formatado na
+  exibição — acabou o "1,50 pt" ao lado de "1,5 pts".
+- **O gabarito mostra só a resposta certa.** Saíram os avisos de "o gabarito
+  oficial erra aqui" de 32 questões; onde o aviso ensinava algo, virou uma dica
+  neutra ("Não esqueça o caso em que y é zero", "Turbina multiplica, bomba
+  divide").
+- A folga do cartão social passou a ser de 3 unidades fixas, não 5 %.
 
 - **O 2º EE de 2026.1 de Fenômenos, do Prof. Marcos Barbosa.** Sete questões
   novas, q72 a q78 do 2º EE: as hipóteses de Bernoulli, o termo convectivo de
@@ -61,6 +126,23 @@ novos. As `2.0.0-alpha.*` são as fases da migração, uma tag por fase; a `2.0.
 
 ### Corrigido
 
+- **O "Ver material" de mais de 40 questões caía na seção errada** — o mapa
+  antigo de tema para seção ligava, por exemplo, as questões de supernó de
+  Circuitos à seção de Kirchhoff, e a perda localizada de Fenômenos à de perda
+  distribuída. A revisão questão por questão, lendo enunciado e resolução,
+  corrigiu todas.
+- **Enunciados conferidos contra a prova original**: a q04 do 1º EE de
+  Eletromagnetismo tinha valores e topologia errados (refeita, com a figura);
+  a q02 do mesmo EE passou a pedir o campo na superfície da esfera, como a
+  prova ($2{,}41\times10^5$ N/C); a q09 do 2º EE de Cálculo 3 é
+  $e^{\cos x}$; e cinco de Equações Diferenciais, três de Dinâmica e duas de
+  Ondulatória ficaram coerentes com o que a prova pede.
+- **Duas respostas que eram a do gabarito do professor e estavam erradas**,
+  em Fenômenos: a parede composta da q18 do 2º EE soma os paralelos pesando a
+  fração de área de cada material ($258\ \mathrm{W/m^2}$, eram 418,8), e a
+  turbina da q02 da final multiplica pelo rendimento ($12{,}3$ kW, eram 19,3).
+  A q17 do 2º EE usava $\sigma = 5{,}77\times10^{-8}$; com o valor certo,
+  $5{,}67\times10^{-8}$, a emissividade vai a $0{,}451$.
 - **A q67 do 2º EE de Fenômenos (2ª lista) passa a contar as duas subidas da
   tubulação.** O comprimento da perda distribuída era só a soma dos trechos
   horizontais dados ($L_{1,2} + L_{2,5} + L_{5,7} = 3$ m); faltavam os dois
@@ -1503,6 +1585,7 @@ julho de 2026, antes da adoção de changelog.
   ao topo, tema claro/escuro.
 - Fórmulas em MathJax (tex-svg) e cache-busting manual por `?v=N` nos assets.
 
+[2.18.0]: https://github.com/ArthurrAzeved0/nabla/releases/tag/v2.18.0
 [2.17.0]: https://github.com/ArthurrAzeved0/nabla/releases/tag/v2.17.0
 [2.16.0]: https://github.com/ArthurrAzeved0/nabla/releases/tag/v2.16.0
 [2.15.0]: https://github.com/ArthurrAzeved0/nabla/releases/tag/v2.15.0
