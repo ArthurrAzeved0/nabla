@@ -1134,6 +1134,42 @@ Ganho $-12$ só com resistores de $10\ \mathrm{k\Omega}$ e $1\ \mathrm{k\Omega}$
 
 </Caixa>
 
+### O equivalente de Thévenin visto da saída
+
+**A ideia.** Quando a prova pede Thévenin e Norton "nos terminais de saída" de um circuito com amp. op., a resposta tem uma forma fixa. A saída ideal é uma **fonte de tensão ideal**: entrega $v_o$ seja qual for a carga. Então $V_{\mathrm{Th}}$ é o próprio $v_o$, calculado como sempre, e $R_{\mathrm{Th}} = 0$. Com resistência zero, a fonte de Norton precisaria de corrente infinita: **o equivalente de Norton não existe**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $V_{\mathrm{Th}} = v_o$ — a tensão de saída **em aberto**, achada pelas duas regras;
+- $R_{\mathrm{Th}} = 0$ — a saída ideal não tem resistência interna;
+- $I_N = V_{\mathrm{Th}}/R_{\mathrm{Th}}$ — aqui uma divisão por zero: a corrente de curto **não é finita**.
+
+</Caixa>
+
+Dá para ver pela fonte de teste da seção 09. Desative a fonte de entrada: o amp. op. passa a ter entrada nula, e com realimentação negativa a saída vai a $0\ \mathrm{V}$ **qualquer que seja** a corrente que a fonte de teste injete nela. Então $v_t = 0$ para todo $i_t$, e $R_{\mathrm{Th}} = v_t/i_t = 0$. E o curto na saída pediria uma corrente $I_N = v_o/0$ — a regra "$R_{\mathrm{Th}} = V_{\mathrm{Th}}/I_N$" não tem com o que trabalhar.
+
+<Caixa tipo="macete">
+
+**A resposta completa tem três partes:** o valor de $V_{\mathrm{Th}}$, o $R_{\mathrm{Th}} = 0$, e a frase "o Norton não existe, porque $R_{\mathrm{Th}} = 0$". E a carga ligada na saída **não muda** $v_o$: com qualquer $R_L$, a tensão nela é $V_{\mathrm{Th}}$, e a corrente $v_o/R_L$ vem do amp. op., não da realimentação.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — o inversor visto da saída">
+
+O inversor do exemplo acima dá $v_o = -1{,}6\ \mathrm{V}$. Visto dos terminais de saída:
+
+$$
+V_{\mathrm{Th}} = -1{,}6\ \mathrm{V}
+\qquad
+R_{\mathrm{Th}} = 0
+\qquad
+\text{Norton: não existe}
+$$
+
+Ligando uma carga de $2\ \mathrm{k\Omega}$, ela fica com os mesmos $-1{,}6\ \mathrm{V}$ e conduz $-1{,}6/2\mathrm{k} = -0{,}8\ \mathrm{mA}$. A realimentação continua levando os mesmos $80\ \mathrm{\mu A}$ de antes, e a diferença vem do amp. op. Num circuito resistivo comum, com $R_{\mathrm{Th}} \neq 0$, a carga teria **baixado** a tensão ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-capacitor" num="12" titulo="Capacitores: tensão, corrente, energia e associação">
