@@ -1740,6 +1740,143 @@ Conferindo: em $t=0$ dá $4\ \mathrm{A}$ ✔ e tende a zero ✔ A tensão no ind
 
 </Caixa>
 
+### A constante de tempo quando há fonte controlada
+
+**A ideia.** O passo 5 manda desativar as fontes e associar resistores. Com fonte controlada isso não funciona: ela **não** se desativa, porque o valor dela depende do próprio circuito, e uma rede com controlada não se reduz por série e paralelo. A saída é a mesma do $R_{\mathrm{Th}}$ da seção 09: no lugar do elemento armazenador, ligue uma **fonte de teste**, e meça quanto a rede responde.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_t$ — tensão da **fonte de teste**, ligada nos terminais onde estava o capacitor ou o indutor;
+- $i_t$ — corrente que a fonte de teste entrega à rede, saindo pelo seu terminal $+$;
+- $R_{\mathrm{eq}} = v_t/i_t$ — a resistência que o elemento enxerga, com as fontes **independentes** desativadas e a controlada **mantida**.
+
+</Caixa>
+
+$$
+\boxed{\ R_{\mathrm{eq}} = \frac{v_t}{i_t}\ }
+\qquad\Longrightarrow\qquad
+\tau = R_{\mathrm{eq}}\,C
+\quad\text{ou}\quad
+\tau = \frac{L}{R_{\mathrm{eq}}}
+$$
+
+O roteiro: **(1)** retire o elemento armazenador; **(2)** desative só as fontes independentes (tensão vira fio, corrente vira aberto); **(3)** ponha uma fonte de teste $v_t$ nos terminais; **(4)** escreva a variável de controle em função de $v_t$; **(5)** a LKC no terminal dá $i_t$, também proporcional a $v_t$, e a razão é $R_{\mathrm{eq}}$. Como tudo é proporcional a $v_t$, pode-se tomar $v_t = 1\ \mathrm{V}$ direto.
+
+<Caixa tipo="macete">
+
+**Confira pela equação diferencial.** Se você montou a EDO do circuito, o coeficiente dela já entrega $\tau$: em $\dfrac{dx}{dt} + a\,x = b$, a raiz é $s = -a$ e $\tau = 1/a$. A fonte de teste e a EDO têm de concordar. Quando discordam, o erro mais comum é ter desativado a controlada.
+
+E não estranhe $R_{\mathrm{eq}}$ **maior** que qualquer resistor do circuito, ou até negativo: a controlada pode reforçar ou contrariar a corrente de teste. Negativo quer dizer exponencial **crescente** — circuito instável, que em prova de cadeira não aparece.
+
+</Caixa>
+
+<Circuito
+  alt="Fonte de 12u(t) V em série com 4 Ω, percorrido por i_x, até o nó a; do nó a ao fio de baixo, uma fonte controlada de corrente i_x/2 puxando para baixo e um indutor de 0,5 H com a corrente i_L"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "12u(t) V" },
+    { t: "R", de: [0, 0], para: [2.6, 0], valor: "4 Ω" },
+    { t: "corrente", de: [0.3, 0], para: [1.0, 0], rotulo: "i_x", abaixo: true },
+    { t: "no", em: [2.6, 0] },
+    { t: "texto", em: [2.6, -0.45], texto: "a" },
+    { t: "Id", de: [2.6, 0], para: [2.6, 2.6], rotulo: "i_x/2 A", abaixo: true },
+    { t: "fio", pts: [[2.6, 0], [5, 0]] },
+    { t: "L", de: [5, 0], para: [5, 2.6], valor: "0,5 H", abaixo: true },
+    { t: "corrente", de: [5, 0.4], para: [5, 1.1], rotulo: "i_L", abaixo: false },
+    { t: "fio", pts: [[0, 2.6], [5, 2.6]] },
+    { t: "no", em: [2.6, 2.6] },
+  ]}
+>
+
+A controlada tira do nó $a$ metade da corrente que chega pelo $4\ \Omega$. Desligada a fonte de $12\ \mathrm{V}$, o indutor **não** enxerga só o $4\ \Omega$.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a fonte de teste no lugar do indutor">
+
+O indutor da figura parte descarregado. Ache $i_L(t)$.
+
+**$R_{\mathrm{eq}}$.** Fonte de $12\ \mathrm{V}$ em curto, indutor fora e fonte de teste $v_t$ no nó $a$. O $4\ \Omega$ fica entre o terra e $a$, então $i_x = \dfrac{0 - v_t}{4} = -\dfrac{v_t}{4}$. LKC em $a$ — entram $i_t$ e $i_x$, sai $i_x/2$:
+
+$$
+i_t + i_x = \frac{i_x}{2}
+\quad\Longrightarrow\quad
+i_t = -\frac{i_x}{2} = \frac{v_t}{8}
+\quad\Longrightarrow\quad
+R_{\mathrm{eq}} = 8\ \mathrm{\Omega}
+\qquad
+\tau = \frac{0{,}5}{8} = \frac{1}{16}\ \mathrm{s}
+$$
+
+O dobro do $4\ \Omega$ que quem desativasse a controlada usaria.
+
+**$i_L(\infty)$.** Indutor em fio: o nó $a$ vai a $0$, $i_x = 12/4 = 3\ \mathrm{A}$, a controlada leva $1{,}5\ \mathrm{A}$ e sobra para o indutor
+
+$$
+i_L(\infty) = 3 - 1{,}5 = 1{,}5\ \mathrm{A}
+\qquad\Longrightarrow\qquad
+\boxed{\,i_L(t) = 1{,}5\left(1 - e^{-16t}\right)\ \mathrm{A}\,}
+$$
+
+**Conferência pela EDO.** Com $v_a = 0{,}5\,\dfrac{di_L}{dt}$ e $i_L = \dfrac{i_x}{2} = \dfrac{12 - v_a}{8}$, sai $\dfrac{di_L}{dt} + 16\,i_L = 24$: raiz $s = -16$ e forçada $24/16 = 1{,}5\ \mathrm{A}$ ✔
+
+</Caixa>
+
+### Quando a controlada depende do próprio elemento
+
+Às vezes a variável de controle é a tensão **do próprio indutor** (ou a corrente do próprio capacitor). Ela é, então, uma derivada: $v_L = L\,di/dt$. A fonte de teste continua funcionando — a tensão de teste **é** a $v_L$ —, mas há uma leitura mais direta, pela equação.
+
+<Circuito
+  alt="Fonte V em série com indutor L, de tensão v_L e corrente i, até um nó; do nó ao fio de baixo, um resistor R, e uma fonte controlada de corrente g v_L injetando no nó"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "V" },
+    { t: "L", de: [0, 0], para: [2.8, 0], valor: "L" },
+    { t: "tensao", de: [2.8, 0], para: [0, 0], rotulo: "v_L", abaixo: true },
+    { t: "corrente", de: [0.3, 0], para: [0.9, 0], rotulo: "i" },
+    { t: "no", em: [2.8, 0] },
+    { t: "R", de: [2.8, 0], para: [2.8, 2.6], valor: "R", abaixo: true },
+    { t: "fio", pts: [[2.8, 0], [5, 0]] },
+    { t: "Id", de: [5, 2.6], para: [5, 0], rotulo: "g v_L", abaixo: true },
+    { t: "fio", pts: [[0, 2.6], [5, 2.6]] },
+    { t: "no", em: [2.8, 2.6] },
+  ]}
+>
+
+A controlada empurra para o resistor uma corrente proporcional à tensão do indutor. O resistor passa a conduzir $i + g\,v_L$.
+
+</Circuito>
+
+A LKT da malha e a LKC do nó dão
+
+$$
+V = v_L + R\,(i + g\,v_L) = R\,i + (1 + gR)\,L\,\frac{di}{dt}
+$$
+
+É a equação de um RL comum com uma **indutância equivalente** $L_{\mathrm{eq}} = (1 + gR)\,L$, vista pelo próprio $R$. Ou, pela fonte de teste, uma resistência $R_{\mathrm{eq}} = \dfrac{R}{1 + gR}$ vista pelo $L$ original. As duas leituras dão o mesmo $\tau$:
+
+$$
+\tau = \frac{L_{\mathrm{eq}}}{R} = \frac{L}{R_{\mathrm{eq}}} = \frac{(1 + gR)\,L}{R}
+$$
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a indutância que triplica">
+
+Com $L = 1\ \mathrm{H}$, $R = 4\ \Omega$, $g = 0{,}5\ \mathrm{A/V}$ e $V = 10\ \mathrm{V}$ ligada em $t = 0$, indutor descarregado:
+
+$$
+10 = 4\,i + (1 + 0{,}5 \cdot 4)\,\frac{di}{dt} = 4\,i + 3\,\frac{di}{dt}
+\qquad\Longrightarrow\qquad
+L_{\mathrm{eq}} = 3\ \mathrm{H},
+\quad
+\tau = \frac34\ \mathrm{s}
+$$
+
+$$
+i(t) = 2{,}5\left(1 - e^{-4t/3}\right)\ \mathrm{A}
+$$
+
+No fim, $v_L = 0$ e a controlada se cala: $i(\infty) = 10/4 = 2{,}5\ \mathrm{A}$, como num RL sem ela. A controlada só muda a **velocidade**, não o ponto de chegada. Pela fonte de teste: $R_{\mathrm{eq}} = 4/3\ \Omega$ e $\tau = 1/(4/3) = 3/4\ \mathrm{s}$ ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-multichave" num="18" titulo="Vários chaveamentos, o degrau e a fonte genérica">
