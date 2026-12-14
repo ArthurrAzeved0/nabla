@@ -108,7 +108,7 @@ $$
 O escoamento **desce** dos dois tanques e a máquina está no caminho: ela **retira** energia — é uma **turbina**.
 
 $$
-N_m = \frac{\gamma\,Q_4\,H_m}{\eta_m} = \frac{10^4 \times 0{,}308 \times 5}{0{,}8} \approx \mathbf{1{,}925\times10^{4}\ W} \approx 19{,}3\ \mathrm{kW}
+N_T = \gamma\,Q_4\,H_m\,\eta_T = 10^4 \times 0{,}308 \times 5 \times 0{,}8 \approx \mathbf{1{,}23\times10^{4}\ W} \approx 12{,}3\ \mathrm{kW}
 $$
 </Gabarito>
 
@@ -162,29 +162,21 @@ Repare na proporção: o tanque de cima traz **87 %** da vazão. Os $40\ \mathrm
 
 (O próprio enunciado confirma, ao chamar $\eta_m$ de "eficiência da turbina".)
 
-**Passo 5 — a potência.** Com a carga da máquina dada, $H_m = 5\ \mathrm{m}$, e a vazão que a atravessa:
-
-$$
-N_m = \frac{\gamma\,Q_4\,H_m}{\eta_m} = \frac{10^4 \times 0{,}3084 \times 5}{0{,}8} = \frac{15\,420}{0{,}8} = 19\,275\ \mathrm{W}
-$$
-
-isto é, $1{,}93\times10^4\ \mathrm{W} \approx 19{,}3\ \mathrm{kW}$.
-
-<Caixa tipo="macete" rotulo="O rendimento, nesta questão, está do lado que o gabarito escolheu">
-
-A potência hidráulica que o fluido entrega à máquina é
+**Passo 5 — a potência.** A potência hidráulica que o fluido entrega à máquina, com a carga $H_m = 5\ \mathrm{m}$ e a vazão que a atravessa, é
 
 $$
 \gamma\,Q_4\,H_m = 10^4 \times 0{,}3084 \times 5 = 15\,420\ \mathrm{W}
 $$
 
-Para uma **turbina**, o rendimento normalmente **multiplica** — dela sai menos no eixo do que o fluido entregou:
+Numa **turbina**, o rendimento **multiplica**: do eixo sai menos do que o fluido entregou.
 
 $$
-N_T = \gamma\,Q\,H\,\eta = 15\,420 \times 0{,}8 = 12\,336\ \mathrm{W} \approx 1{,}23\times10^4\ \mathrm{W}
+N_T = \gamma\,Q_4\,H_m\,\eta_T = 15\,420 \times 0{,}8 = 12\,336\ \mathrm{W} \approx 12{,}3\ \mathrm{kW}
 $$
 
-O gabarito, porém, **divide** por $\eta$, chegando a $1{,}925\times10^4\ \mathrm{W}$ — que é a fórmula da bomba. Na prova, é esse o valor cobrado. Sabendo dos dois, você reconhece o número esperado e entende por que ele é o que é.
+<Caixa tipo="macete" rotulo="Turbina multiplica, bomba divide">
+
+O rendimento sempre deixa a máquina **pior** do que a ideal. Na **turbina**, o eixo recebe menos do que o fluido entrega: $N_T = \gamma Q H_T\,\eta_T$. Na **bomba**, o motor tem de fornecer mais do que o fluido recebe: $N_B = \gamma Q H_B/\eta_B$. Se a sua potência de turbina saiu **maior** que $\gamma Q H$, o $\eta$ está do lado errado.
 
 </Caixa>
 
