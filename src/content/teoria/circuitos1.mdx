@@ -1039,6 +1039,101 @@ A corrente é a mesma nos dois resistores, porque o nó inversor não absorve na
 
 </Caixa>
 
+### Fora do inversor e do não inversor
+
+**A ideia.** A prova gosta de montagens que não são nenhum dos dois circuitos de livro: a realimentação que volta pela entrada **não inversora**, as **duas** entradas ligadas à mesma fonte, uma rede de três resistores em **T** no lugar do $R_2$. Nenhuma delas pede fórmula nova. As duas regras continuam valendo, e o que muda é só **por qual nó começar**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- **entrada fixa** — a entrada cujo potencial sai sem depender de $v_o$: ligada direto a uma fonte, ao terra, ou a um divisor que não toca a saída;
+- **entrada realimentada** — a outra, a que recebe um resistor vindo da saída;
+- **divisor em vazio** — divisor de tensão cujo nó do meio não entrega corrente a ninguém, como uma entrada do amp. op.;
+- $v_X$ — potencial de um nó intermediário, como o centro de uma rede em T.
+
+</Caixa>
+
+O roteiro, para qualquer montagem com um amp. op.:
+
+1. **Ache a entrada fixa.** Como a entrada não puxa corrente, um resistor em série com ela **não cai tensão**, e dois resistores que a ligam à fonte e ao terra formam um **divisor em vazio**.
+2. **Curto virtual:** a entrada realimentada fica com o mesmo potencial.
+3. **LKC na entrada realimentada**, com $i = 0$ para dentro do amp. op. Se houver nó intermediário entre ela e a saída, dê a ele uma incógnita $v_X$ e escreva a LKC dele também.
+4. **Nunca escreva LKC na saída.** Ela é uma fonte de tensão, e a corrente que entrega é a que o resto do circuito pedir.
+
+<Caixa tipo="dica" rotulo="Realimentação na entrada não inversora">
+
+Quando o único resistor que volta da saída chega na entrada **$+$**, a realimentação é **positiva**. Num amp. op. de verdade isso não para no ponto que a conta dá: a saída corre para a saturação. A prova, porém, trata o amp. op. como ideal e espera a mesma conta de sempre, com $v_+ = v_-$. Faça a conta. Só saiba que, na bancada, essa montagem é a base de um comparador com histerese, não de um amplificador.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a saída que realimenta a entrada +">
+
+Uma fonte de $6\ \mathrm{V}$ chega à entrada inversora por um resistor de $20\ \Omega$; nada mais toca essa entrada. Da saída, um $10\ \Omega$ vai à entrada não inversora, e dela um $30\ \Omega$ desce ao terra.
+
+**Entrada fixa:** sem corrente no $20\ \Omega$, $v_- = 6\ \mathrm{V}$. **Entrada realimentada:** o $10\ \Omega$ e o $30\ \Omega$ são um divisor em vazio entre a saída e o terra:
+
+$$
+v_+ = v_o\,\frac{30}{10 + 30} = 0{,}75\,v_o = 6
+\qquad\Longrightarrow\qquad
+v_o = 8\ \mathrm{V}
+$$
+
+A mesma ideia resolve as duas entradas alimentadas pela mesma fonte: se a inversora recebe $16\ \mathrm{V}$ por um $8\ \Omega$ e tem outro $8\ \Omega$ ao terra, ela é fixa em $16 \cdot \tfrac{8}{16} = 8\ \mathrm{V}$, e a LKC vai para a outra entrada ✔
+
+</Caixa>
+
+<Circuito
+  alt="Inversor com rede em T: fonte de 1 V e 10 kΩ até a entrada inversora; dela, 10 kΩ até o nó X, e de X outro 10 kΩ até a saída e 1 kΩ ao terra; a entrada não inversora está aterrada"
+  itens={[
+    { t: "V", de: [0, 6.6], para: [0, 3], valor: "1 V" },
+    { t: "R", de: [0, 3], para: [2.4, 3], valor: "10 kΩ" },
+    { t: "no", em: [2.4, 3] },
+    { t: "fio", pts: [[2.4, 3], [3, 3]] },
+    { t: "ampop", em: [4, 2], maisEmCima: true },
+    { t: "fio", pts: [[3, 1], [2.4, 1]] },
+    { t: "terra", em: [2.4, 1] },
+    { t: "fio", pts: [[5, 2], [6.6, 2]] },
+    { t: "no", em: [6.6, 2] },
+    { t: "texto", em: [6.9, 2.15], texto: "v_o", ancora: "start" },
+    { t: "fio", pts: [[2.4, 3], [2.4, 4.8]] },
+    { t: "R", de: [2.4, 4.8], para: [4.4, 4.8], valor: "10 kΩ" },
+    { t: "no", em: [4.4, 4.8] },
+    { t: "texto", em: [4.75, 4.45], texto: "X", ancora: "start" },
+    { t: "R", de: [4.4, 4.8], para: [6.6, 4.8], valor: "10 kΩ" },
+    { t: "fio", pts: [[6.6, 4.8], [6.6, 2]] },
+    { t: "R", de: [4.4, 4.8], para: [4.4, 6.6], valor: "1 kΩ", abaixo: true },
+    { t: "fio", pts: [[0, 6.6], [4.4, 6.6]] },
+    { t: "terra", em: [1.6, 6.6] },
+  ]}
+>
+
+**Rede em T.** No lugar de um $R_2$ só, três resistores: dois em série da entrada inversora até a saída, e um terceiro do meio deles para o terra. É um jeito de ter ganho alto sem resistor enorme.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a rede em T da figura">
+
+**Entrada fixa:** a não inversora está no terra, então a inversora é terra virtual, $v_- = 0$. **LKC no nó inversor** — só o $10\ \mathrm{k\Omega}$ da fonte e o $10\ \mathrm{k\Omega}$ da rede chegam nele:
+
+$$
+\frac{1 - 0}{10\mathrm{k}} + \frac{v_X - 0}{10\mathrm{k}} = 0
+\qquad\Longrightarrow\qquad
+v_X = -1\ \mathrm{V}
+$$
+
+**LKC no nó $X$** (em $\mathrm{mA}$ e $\mathrm{k\Omega}$): chega $0{,}1\ \mathrm{mA}$ do nó inversor, e saem as correntes do $1\ \mathrm{k\Omega}$ e do $10\ \mathrm{k\Omega}$ da saída:
+
+$$
+\frac{0 - (-1)}{10} = \frac{-1}{1} + \frac{-1 - v_o}{10}
+\qquad\Longrightarrow\qquad
+0{,}1 = -1 - 0{,}1 - 0{,}1\,v_o
+\qquad\Longrightarrow\qquad
+v_o = -12\ \mathrm{V}
+$$
+
+Ganho $-12$ só com resistores de $10\ \mathrm{k\Omega}$ e $1\ \mathrm{k\Omega}$. Um inversor simples, com $R_2 = 10\ \mathrm{k\Omega}$, daria $-1$. Conferindo pela fórmula da rede em T — $R_a$ e $R_b$ os dois resistores em série, $R_c$ o que vai ao terra —, $-\dfrac{R_a + R_b + R_aR_b/R_c}{R_1} = -\dfrac{10 + 10 + 100}{10} = -12$ ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-capacitor" num="12" titulo="Capacitores: tensão, corrente, energia e associação">
