@@ -903,6 +903,58 @@ A conjugada harmônica é única **a menos de uma constante real**. Se a questã
 
 </Caixa>
 
+### Potencial complexo de um escoamento
+
+**A ideia.** Num escoamento plano, incompressível e irrotacional, a velocidade sai de duas funções reais: o **potencial de velocidade** $\varphi$, cujo gradiente é a velocidade, e a **função de corrente** $\psi$, constante ao longo de cada linha de corrente. As duas condições físicas — sem rotação e sem compressão — dão exatamente as equações de Cauchy-Riemann entre $\varphi$ e $\psi$. Então $w = \varphi + i\psi$ é **analítica**, $\varphi$ e $\psi$ são harmônicas conjugadas, e todo o campo de velocidade cabe numa função de $z$.
+
+<Formula rotulo="Potencial complexo e velocidade complexa">
+
+$$
+w(z) = \varphi(x,y) + i\,\psi(x,y)
+$$
+
+$$
+u = \varphi_x = \psi_y,
+\qquad
+v = \varphi_y = -\psi_x
+\qquad\Longrightarrow\qquad
+w'(z) = \varphi_x + i\,\psi_x = u - i\,v
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $w(z)$ — **potencial complexo** do escoamento;
+- $\varphi$ — **potencial de velocidade**: $(u, v) = \nabla\varphi$, e as curvas $\varphi = $ constante são as equipotenciais;
+- $\psi$ — **função de corrente**: as curvas $\psi = $ constante são as **linhas de corrente**, que o fluido segue;
+- $u, v$ — componentes $x$ e $y$ da **velocidade** do fluido. Cuidado: aqui $u$ e $v$ **não** são a parte real e a imaginária de $w$ — essas são $\varphi$ e $\psi$;
+- $w'(z) = u - iv$ — a **velocidade complexa**: é o **conjugado** do vetor velocidade $u + iv$, e $|w'(z)| = \sqrt{u^2 + v^2}$ é a rapidez.
+
+</Caixa>
+
+O sinal de menos em $u - iv$ é o detalhe que a prova testa: para ler a velocidade, derive $w$ e **conjugue**. A conta vem de $w' = \varphi_x + i\psi_x$ (derivada de analítica na direção $x$), com $\varphi_x = u$ e $\psi_x = -v$.
+
+<Caixa tipo="exemplo">
+
+O escoamento num canto: $w = z^2$. Com $z = x + iy$,
+
+$$
+w = (x^2 - y^2) + i\,(2xy)
+\qquad\Longrightarrow\qquad
+\varphi = x^2 - y^2,
+\quad
+\psi = 2xy
+$$
+
+Cauchy-Riemann: $\varphi_x = 2x = \psi_y$ e $\varphi_y = -2y = -\psi_x$ ✔ As linhas de corrente $xy = $ constante são hipérboles, que contornam o canto formado pelos eixos.
+
+No ponto $z = 1 + i$: $w'(z) = 2z = 2 + 2i = u - iv$, então $u = 2$ e $v = -2$. Conferência pelo gradiente: $\nabla\varphi = (2x, -2y) = (2, -2)$ ✔ A rapidez é $|w'| = \sqrt{4 + 4} = 2\sqrt2 \approx 2{,}83$.
+
+O cilindro do 1º EE de 2026.2 é o mesmo roteiro: $w = U(z + R^2/z)$ dá $w' = U(1 - R^2/z^2)$, que tende a $U$ longe do cilindro e vale $2U$ no topo, $z = iR$.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="cm-integral" num="07" titulo="Integral de linha complexa e parametrização">
