@@ -2088,6 +2088,50 @@ Duas raízes reais e distintas — o circuito não oscila. Trocando $R$ para $2\
 
 </Caixa>
 
+### Fonte controlada num circuito de 2ª ordem
+
+**A ideia.** A controlada entra na LKC ou na LKT como qualquer fonte, e a variável de controle se escreve em função das incógnitas do circuito. Depois disso, ela vira um **termo a mais** na equação: muda o coeficiente de $dx/dt$, o de $x$, ou os dois. Ou seja, muda $\alpha$ e $\omega_0$ — e pode até trocar o tipo de amortecimento. Por isso, com controlada, as fórmulas prontas da tabela não valem nem para um RLC série ou paralelo: **monte a equação**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $r\,i$ — fonte de tensão controlada pela corrente $i$, com ganho $r$ em $\Omega$;
+- $2\alpha$, $\omega_0^2$ — lidos **na equação montada**, já com a controlada dentro;
+- $R_{\text{efetivo}}$ — a resistência que a malha "sente" depois que a controlada soma ou subtrai sua parte.
+
+</Caixa>
+
+O procedimento é o do RLL e do RCC: **(1)** escolha uma variável de estado; **(2)** escreva LKC e LKT com a controlada como fonte; **(3)** troque a variável de controle pela expressão dela nas incógnitas; **(4)** elimine até sobrar uma variável e leia $2\alpha$ e $\omega_0^2$. As condições iniciais seguem a seção 14: a controlada é recalculada em $0^+$, nunca herdada de $0^-$.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a controlada que faz o circuito oscilar">
+
+RLC série com $R = 6\ \Omega$, $L = 1\ \mathrm{H}$, $C = 1/8\ \mathrm{F}$ e, na mesma malha, uma fonte controlada de tensão $2i$ com o $+$ no sentido de $i$, isto é, **ajudando** a corrente. A LKT:
+
+$$
+v_s + 2\,i = 6\,i + \frac{di}{dt} + v_C
+\qquad\Longrightarrow\qquad
+v_s = 4\,i + \frac{di}{dt} + v_C
+$$
+
+A controlada "come" $2\ \Omega$ da malha. Derivando, com $dv_C/dt = 8\,i$:
+
+$$
+\frac{d^2 i}{dt^2} + 4\,\frac{di}{dt} + 8\,i = \frac{dv_s}{dt}
+\qquad\Longrightarrow\qquad
+\alpha = 2,
+\quad
+\omega_0 = \sqrt8 \approx 2{,}83
+$$
+
+$$
+s_{1,2} = -2 \pm \sqrt{4 - 8} = -2 \pm j\,2
+\qquad\Longrightarrow\qquad
+\textbf{subamortecido}
+$$
+
+Sem a controlada, a fórmula do série daria $\alpha = 6/2 = 3 > 2{,}83$, com raízes $-2$ e $-4$: **superamortecido**. Usar a tabela aqui trocaria o tipo da resposta ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-amortecimentos" num="20" titulo="Os três amortecimentos">
