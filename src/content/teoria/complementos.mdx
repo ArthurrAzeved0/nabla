@@ -266,6 +266,55 @@ O que **se compara** são números reais tirados dos complexos: $|2i| = 2 < 3 = 
 
 </Caixa>
 
+### Por que usar complexos para grandezas físicas
+
+**A ideia.** Nenhum instrumento mede $2i\ \mathrm{m/s}$, e nem precisa: o número complexo não é a grandeza, é uma **ferramenta de conta**. Ele guarda dois números reais de uma vez — tamanho e ângulo, ou amplitude e fase — e faz das duas operações mais comuns da física contas simples: **girar** vira multiplicar por $e^{i\theta}$, e **oscilar** vira andar na circunferência com $e^{i\omega t}$, usando a fórmula de Euler da seção 02, $e^{i\theta} = \cos\theta + i\operatorname{sen}\theta$. Faz-se a conta no plano complexo e, no fim, toma-se a parte real, que é o que se mede.
+
+<Formula rotulo="Oscilação como parte real de uma exponencial complexa">
+
+$$
+x(t) = A\cos(\omega t + \phi) = \operatorname{Re}\!\left[\hat X\,e^{i\omega t}\right],
+\qquad
+\hat X = A\,e^{i\phi}
+$$
+
+$$
+\frac{d}{dt}\Big(\hat X e^{i\omega t}\Big) = i\omega\,\hat X e^{i\omega t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $x(t)$ — a grandeza física, **real**: uma tensão, um deslocamento, uma corrente;
+- $A$ — amplitude; $\phi$ — fase; $\omega$ — frequência angular;
+- $\hat X = Ae^{i\phi}$ — o **fasor**: um só complexo com a amplitude no módulo e a fase no argumento;
+- $i\omega$ — o fator que a derivada vira. Equação diferencial com senos vira equação **algébrica** no fasor — é o que dá a impedância $i\omega L$ do indutor e $1/(i\omega C)$ do capacitor.
+
+</Caixa>
+
+Três motivos, então, e todos vêm da forma polar: a multiplicação **soma ângulos** (rotação), a exponencial $e^{i\omega t}$ **é** um movimento circular uniforme cuja projeção é a oscilação, e derivar uma exponencial é só multiplicar. A parte imaginária nunca é "medida": ela é carregada junto na conta e descartada no fim, e funciona porque as equações são lineares com coeficientes reais.
+
+<Caixa tipo="exemplo">
+
+Some $3\cos(\omega t) + 4\cos(\omega t + \pi/2)$ sem trigonometria. Os fasores são $3$ e $4e^{i\pi/2} = 4i$:
+
+$$
+\hat X = 3 + 4i,
+\qquad
+|\hat X| = \sqrt{9 + 16} = 5,
+\qquad
+\arg\hat X = \arctan\tfrac43 \approx 0{,}927\ \mathrm{rad} \approx 53{,}1°
+$$
+
+$$
+3\cos(\omega t) + 4\cos(\omega t + \tfrac\pi2) = 5\cos(\omega t + 0{,}927)
+$$
+
+Conferência: $5\cos(\omega t + \phi) = 5\cos\phi\cos\omega t - 5\operatorname{sen}\phi\operatorname{sen}\omega t = 3\cos\omega t - 4\operatorname{sen}\omega t$, e $4\cos(\omega t + \pi/2) = -4\operatorname{sen}\omega t$ ✔ Somar fasores é somar vetores — duas oscilações viraram um triângulo $3$-$4$-$5$.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="cm-polar" num="02" titulo="Forma polar, fórmula de Euler, De Moivre e raízes">
