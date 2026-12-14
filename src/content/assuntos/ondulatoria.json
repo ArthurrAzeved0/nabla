@@ -1,0 +1,169 @@
+{
+  "assuntos": [
+    {
+      "id": "lei-da-gravitacao",
+      "rotulo": "Lei da gravitação de Newton",
+      "secao": "ot-newton-grav"
+    },
+    {
+      "id": "gravidade-na-superficie",
+      "rotulo": "Gravidade na superfície de um planeta",
+      "secao": "ot-g-terra"
+    },
+    {
+      "id": "velocidade-de-escape",
+      "rotulo": "Velocidade de escape",
+      "secao": "ot-energia-grav"
+    },
+    {
+      "id": "terceira-lei-de-kepler",
+      "rotulo": "Terceira lei de Kepler",
+      "secao": "ot-kepler"
+    },
+    {
+      "id": "orbitas-de-satelites",
+      "rotulo": "Órbitas de satélites",
+      "secao": "ot-orbitas"
+    },
+    {
+      "id": "lei-de-stevin",
+      "rotulo": "Lei de Stevin e tubo em U",
+      "secao": "ot-stevin"
+    },
+    {
+      "id": "principio-de-arquimedes",
+      "rotulo": "Princípio de Arquimedes",
+      "secao": "ot-arquimedes"
+    },
+    {
+      "id": "equacao-da-continuidade",
+      "rotulo": "Equação da continuidade",
+      "secao": "ot-continuidade"
+    },
+    {
+      "id": "equacao-de-bernoulli",
+      "rotulo": "Equação de Bernoulli",
+      "secao": "ot-bernoulli"
+    },
+    {
+      "id": "movimento-harmonico-simples",
+      "rotulo": "Movimento harmônico simples",
+      "secao": "ot-mhs"
+    },
+    {
+      "id": "energia-no-mhs",
+      "rotulo": "Energia no MHS",
+      "secao": "ot-energia-mhs"
+    },
+    {
+      "id": "pendulos",
+      "rotulo": "Pêndulo simples e pêndulo físico",
+      "secao": "ot-pendulos"
+    },
+    {
+      "id": "onda-progressiva",
+      "rotulo": "Onda progressiva senoidal",
+      "secao": "ot-ondas"
+    },
+    {
+      "id": "interferencia-de-ondas",
+      "rotulo": "Interferência de ondas",
+      "secao": "ot-interferencia"
+    },
+    {
+      "id": "ondas-estacionarias",
+      "rotulo": "Ondas estacionárias",
+      "secao": "ot-estacionarias"
+    },
+    {
+      "id": "calorimetria",
+      "rotulo": "Calorimetria",
+      "secao": "ot-calor"
+    },
+    {
+      "id": "trabalho-no-diagrama-pv",
+      "rotulo": "Trabalho no diagrama p–V",
+      "secao": "ot-primeira-lei"
+    },
+    {
+      "id": "primeira-lei",
+      "rotulo": "Primeira lei da termodinâmica",
+      "secao": "ot-primeira-lei"
+    },
+    {
+      "id": "pressao-na-teoria-cinetica",
+      "rotulo": "Pressão na teoria cinética",
+      "secao": "ot-cinetica"
+    },
+    {
+      "id": "energia-cinetica-molecular",
+      "rotulo": "Energia cinética média das moléculas",
+      "secao": "ot-energia-cinetica"
+    },
+    {
+      "id": "calores-molares",
+      "rotulo": "Calores molares e graus de liberdade",
+      "secao": "ot-calores-molares"
+    },
+    {
+      "id": "transformacao-adiabatica",
+      "rotulo": "Transformação adiabática",
+      "secao": "ot-adiabatica"
+    },
+    {
+      "id": "variacao-de-entropia",
+      "rotulo": "Variação de entropia",
+      "secao": "ot-entropia"
+    },
+    {
+      "id": "rendimento-de-ciclos",
+      "rotulo": "Rendimento de ciclos térmicos",
+      "secao": "ot-maquinas"
+    },
+    {
+      "id": "maquina-de-carnot",
+      "rotulo": "Máquina de Carnot",
+      "secao": "ot-maquinas"
+    }
+  ],
+  "metadados": {
+    "transformacao": {
+      "rotulo": "Transformação do gás",
+      "valores": [
+        {
+          "id": "isocorica",
+          "rotulo": "Isocórica"
+        },
+        {
+          "id": "isobarica",
+          "rotulo": "Isobárica"
+        },
+        {
+          "id": "isotermica",
+          "rotulo": "Isotérmica"
+        },
+        {
+          "id": "adiabatica",
+          "rotulo": "Adiabática"
+        },
+        {
+          "id": "p-de-v",
+          "rotulo": "Pressão dada em função do volume"
+        }
+      ]
+    },
+    "gas": {
+      "rotulo": "Tipo de gás ideal",
+      "valores": [
+        {
+          "id": "monoatomico",
+          "rotulo": "Monoatômico"
+        },
+        {
+          "id": "diatomico",
+          "rotulo": "Diatômico"
+        }
+      ]
+    }
+  }
+}

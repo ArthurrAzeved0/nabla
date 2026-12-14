@@ -1,8 +1,8 @@
 ---
 origem: "2026.2"
-tema: "Harmônicas · u = xy é harmônica?"
-temaId: conjugada-harmonica
-pontos: 0,5 pt
+assunto: funcoes-harmonicas
+resumo: "u = xy é harmônica? E a conjugada, f(z) = −iz²/2"
+pontos: 2.5
 ---
 
 {/* **************************************************************************
@@ -18,10 +18,22 @@ pontos: 0,5 pt
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-Suponha que a parte real de uma função $f(z)$ seja $u(x,y) = xy$. Verifique se $u(x,y)$ é harmônica.
+Suponha que a parte real de uma função $f(z)$ seja $u(x,y) = xy$.
+
+**a)** Verifique se $u(x,y)$ é harmônica;
+
+**b)** caso $u(x,y)$ seja harmônica, calcule a função $v(x,y)$, sua harmônica conjugada.
 
 <Gabarito>
-$u_{xx} = 0$ e $u_{yy} = 0$, então $u_{xx} + u_{yy} = 0$ em todo o plano: $u$ é **harmônica**.
+**a)** $u_{xx} = 0$ e $u_{yy} = 0$, então $u_{xx} + u_{yy} = 0$ em todo o plano: $u$ é **harmônica**.
+
+**b)**
+
+$$
+v(x,y) = \frac{y^2 - x^2}{2} + C
+\qquad
+f(z) = u + iv = -\frac{i}{2}\,z^2 + iC
+$$
 </Gabarito>
 
 <Passos>
@@ -35,11 +47,43 @@ u_x = y,\quad u_{xx} = 0
 u_y = x,\quad u_{yy} = 0
 $$
 
-**Passo 3 — testar Laplace.**
+**Passo 3 — testar Laplace (item a).**
 
 $$
 \boxed{u_{xx} + u_{yy} = 0 + 0 = 0}
 $$
 
 em todo ponto do plano: $u = xy$ é harmônica. $u$ é polinômio, então as derivadas segundas são contínuas.
+
+**Passo 4 — a 1ª equação de Cauchy-Riemann (item b).** $v_y = u_x = y$. Integrando em $y$, com $x$ constante, a "constante" de integração é uma função de $x$:
+
+$$
+v = \int y\,dy = \frac{y^2}{2} + g(x)
+$$
+
+**Passo 5 — a 2ª equação.** $v_x = -u_y = -x$. Derivando o $v$ do passo 4:
+
+$$
+v_x = g'(x) = -x \;\Rightarrow\; g(x) = -\frac{x^2}{2} + C
+$$
+
+**Passo 6 — a conjugada.**
+
+$$
+\boxed{v(x,y) = \frac{y^2 - x^2}{2} + C}
+$$
+
+**Passo 7 — conferir reconhecendo $f$.** Com $C = 0$:
+
+$$
+f = xy + i\,\frac{y^2 - x^2}{2} = -\frac{i}{2}\left(x^2 - y^2 + 2ixy\right) = -\frac{i}{2}\,(x + iy)^2 = -\frac{i}{2}\,z^2
+$$
+
+Saiu só $z$, sem $\bar z$: $f$ é inteira, e a conta está certa.
+
+<Caixa tipo="dica">
+
+É o mesmo algoritmo da equação exata de C4: integra numa variável, põe $g(x)$ no lugar do $+C$, deriva na outra e casa com a segunda equação. O sinal de $v_x = -u_y$ é o que mais se esquece.
+
+</Caixa>
 </Passos>

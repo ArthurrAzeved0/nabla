@@ -1,8 +1,11 @@
 ---
 origem: "2024.2"
-tema: "Disco que rola e colide elasticamente · Altura de retorno"
-temaId: colisao
-pontos: 2,5 pts
+assunto: energia-do-corpo-rigido
+resumo: "Disco que rola e colide: altura de retorno"
+metadados:
+  colisao: elastica
+  resposta: numerica
+pontos: 2.5
 ---
 
 {/* **************************************************************************
@@ -18,7 +21,7 @@ pontos: 2,5 pts
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-O disco $A$, ao ser abandonado de uma altura $H = 20\ \mathrm{m}$, desce a rampa **rotacionando** (sem deslizar) até sofrer uma colisão **perfeitamente elástica** com o disco $B$, que possui o **dobro** da massa de $A$ e se encontra inicialmente em repouso. Após essa colisão, $B$ entra em movimento e $A$ retorna, subindo a rampa. Determine a altura que $A$ atinge.
+O disco $A$, ao ser abandonado de uma altura $H = 20\ \mathrm{m}$, desce a rampa **rotacionando** (sem deslizar) até sofrer uma colisão **perfeitamente elástica** com o disco $B$, que possui o **dobro** da massa de $A$ e se encontra inicialmente em repouso. Após essa colisão, $B$ entra em movimento e $A$ retorna, subindo a rampa. Considere que $A$ sobe a rampa também rolando sem deslizar, com $v = \omega r$ desde logo após o choque. Determine a altura que $A$ atinge.
 
 Adote $g = 9{,}81\ \mathrm{m/s^2}$.
 
@@ -74,6 +77,4 @@ h' = \frac{3\,v_A'^2}{4g} = \frac{3(5{,}39)^2}{4(9{,}81)} = 2{,}22\ \mathrm{m}
 $$
 
 **A leitura da resposta.** $A$ volta com um terço da velocidade, logo a um **nono** da altura: $20/9 = 2{,}22\ \mathrm{m}$. Bate exatamente, e é o jeito mais rápido de conferir o resultado inteiro sem refazer nada.
-
-**Uma ressalva honesta.** A resolução (e o gabarito da prova) supõe que $A$ continua **rolando** depois da colisão, com $v_A' = \omega_A' r$. Fisicamente, um impacto liso não inverte a rotação: $A$ sairia transladando para trás enquanto ainda gira para frente, e só depois de escorregar um trecho voltaria a rolar — dissipando energia nesse escorregamento. O modelo da prova ignora isso, e é o que se espera na resposta; mas vale saber que a altura real seria um pouco menor.
 </Passos>

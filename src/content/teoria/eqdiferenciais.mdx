@@ -404,7 +404,7 @@ Dividir pela expressão em $u$ (ou por $v^3$, $y^2$...) pode **perder soluções
 
 ### A ideia
 
-Aqui a prova testa se você sabe **traduzir o enunciado em EDO** e depois usar os dados numéricos para achar as constantes. São três modelos que se repetem há anos:
+Aqui a prova testa se você sabe **traduzir o enunciado em EDO** e depois usar os dados numéricos para achar as constantes. São quatro modelos que se repetem há anos:
 
 ### Crescimento/decaimento exponencial
 
@@ -507,6 +507,55 @@ $$
 
 </Caixa>
 
+### Queda com resistência do meio e velocidade limite
+
+**A ideia.** Um corpo que cai sente duas forças: o peso, que puxa para baixo, e o meio (ar, água), que freia. O freio cresce com a velocidade. Enquanto ele é menor que o peso, o corpo acelera; quando os dois empatam, a aceleração some e o corpo passa a cair com velocidade constante, a **velocidade limite**. Com o eixo positivo para baixo, a 2ª lei de Newton dá a EDO, e o enunciado diz qual é o freio:
+
+<Formula rotulo="Resistência proporcional a v">
+
+$$
+m\frac{dv}{dt} = mg - kv \quad\Longrightarrow\quad v(t) = \frac{mg}{k} + \left(v_0 - \frac{mg}{k}\right)e^{-kt/m}
+$$
+
+</Formula>
+
+<Formula rotulo="Resistência proporcional a v²">
+
+$$
+m\frac{dv}{dt} = mg - kv^2 \quad\Longrightarrow\quad \frac{v_L + v}{v_L - v} = \frac{v_L + v_0}{v_L - v_0}\;e^{2\sqrt{kg/m}\,t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $v(t)$ — velocidade do corpo, positiva para baixo; $v_0 = v(0)$ — velocidade inicial;
+- $m$ — massa; $g$ — gravidade; $mg$ — o peso;
+- $k$ — constante da resistência do meio ($kv$ ou $kv^2$ é a força que freia);
+- $v_L$ — velocidade limite: $\dfrac{mg}{k}$ no caso linear, $\sqrt{\dfrac{mg}{k}}$ no caso quadrático.
+
+</Caixa>
+
+A **velocidade limite sai sem resolver a EDO**: é só zerar a aceleração. $\dfrac{dv}{dt} = 0$ dá $mg = kv_L$ ou $mg = kv_L^2$. A EDO resolvida só é necessária quando pedem $v(t)$.
+
+O caso linear é uma linear de 1ª ordem (ou separável). O quadrático é separável: escreva $mg - kv^2 = k\,(v_L^2 - v^2)$, separe $\dfrac{dv}{v_L^2 - v^2} = \dfrac{k}{m}\,dt$ e use frações parciais, $\dfrac{1}{v_L^2 - v^2} = \dfrac{1}{2v_L}\left(\dfrac{1}{v_L - v} + \dfrac{1}{v_L + v}\right)$. Partindo do repouso, $v_0 = 0$, a razão da direita vale $1$, e isolando $v$:
+
+$$
+v(t) = v_L\,\frac{1 - e^{-2\sqrt{kg/m}\,t}}{1 + e^{-2\sqrt{kg/m}\,t}} = v_L\tanh\!\left(\sqrt{\frac{kg}{m}}\;t\right)
+$$
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+Corpo de $m = 1$ kg solto do repouso num meio com resistência $0{,}1\,v^2$, com $g = 10$ m/s². Velocidade limite: $v_L = \sqrt{\dfrac{1\cdot 10}{0{,}1}} = \sqrt{100} = 10$ m/s. A taxa da exponencial é $\sqrt{kg/m} = \sqrt{0{,}1\cdot 10/1} = 1$ s⁻¹, então $v(t) = 10\tanh t$. Depois de 1 s: $v(1) = 10\tanh 1 \approx 10\cdot 0{,}762 = 7{,}62$ m/s, já três quartos da velocidade limite.
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+1º EE 2022.2: corpo lançado para baixo com $v_0$, resistência $kv^2$; pedem a relação entre $v$ e $t$, a prova de que, partindo do repouso, $v = \sqrt{mg/k}\;\dfrac{1 - e^{-2\sqrt{kg/m}\,t}}{1 + e^{-2\sqrt{kg/m}\,t}}$, e a velocidade limite. Valeu 4 pontos.
+
+</Caixa>
+
 <Caixa tipo="exemplo">
 
 "Uma cultura de bactérias dobra a cada 5 horas. Começando com 1000, quantas após 15 horas?" Modelo: $Q = 1000\,e^{kt}$. Dado: $Q(5) = 2000 \Rightarrow e^{5k} = 2 \Rightarrow k = \tfrac{\ln 2}{5}$. Então $Q(15) = 1000\,e^{3\ln 2} = 1000\cdot 2^3 = 8000$ bactérias.
@@ -521,7 +570,7 @@ Nas questões de Newton, escolha $t=0$ no primeiro dado. O $k$ sai sempre de uma
 
 <Caixa tipo="dica">
 
-1º EE 2023.2: corpo a 100° num ambiente a 30°, cai para 80° em 20 min — quanto tempo até 50°? Resposta: $t = 20\,\dfrac{\ln(7/2)}{\ln(7/5)} \approx 52$ min. 1º EE 2024.1: população dobra em 5 anos e vale 150.000 em $t$ dado — pedem $P_0$ (dá $150000/9 \approx 16.667$). O padrão é sempre o mesmo!
+1º EE 2023.2: substância a 100° num ar a 30°, cai para 70° em 15 min — quanto tempo até 40°? Resposta: $t = 15\,\dfrac{\ln 7}{\ln(7/4)} \approx 52$ min. 1º EE 2024.1: população triplica em 10 anos e vale 150.000 aos 20 anos — pedem $P_0$ (dá $150000/9 \approx 16.667$). O padrão é sempre o mesmo!
 
 </Caixa>
 
@@ -597,6 +646,44 @@ No caso da raiz dupla, o $x$ multiplicando o segundo termo NÃO é opcional — 
 
 </Caixa>
 
+### Raízes complexas repetidas
+
+**A ideia.** Em ordem 4 ou mais, a equação característica pode ter o **mesmo par complexo duas vezes**, como em $(\lambda^2 + 1)^2 = 0$, que tem $\pm i$ duplas. A regra é a da raiz real dupla: o par já dá o bloco $e^{\alpha x}\cos\beta x$ e $e^{\alpha x}\operatorname{sen}\beta x$, e a repetição dá **o mesmo bloco multiplicado por $x$**. São quatro soluções independentes para quatro raízes.
+
+<Formula rotulo="Par α ± βi com multiplicidade 2">
+
+$$
+y = e^{\alpha x}\Big[(C_1 + C_2x)\cos\beta x + (C_3 + C_4x)\operatorname{sen}\beta x\Big]
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\alpha \pm \beta i$ — o par de raízes complexas que aparece duas vezes;
+- $C_1,\,\dots,\,C_4$ — quatro constantes livres, uma para cada raiz contada com repetição;
+- $x$ — o fator que separa a cópia repetida da original. Com multiplicidade 3, entraria também $x^2$, e assim por diante.
+
+</Caixa>
+
+Para achar as raízes, procure um **quadrado perfeito**: em ordem 4, a característica costuma ser $(\lambda^2 + b\lambda + c)^2$. Abra o quadrado de cabeça e compare com os coeficientes da EDO.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+$y'''' - 4y''' + 14y'' - 20y' + 25y = 0$. A característica $\lambda^4 - 4\lambda^3 + 14\lambda^2 - 20\lambda + 25 = 0$ é $(\lambda^2 - 2\lambda + 5)^2 = 0$: abrindo, $\lambda^4 - 4\lambda^3 + (4 + 10)\lambda^2 - 20\lambda + 25$ ✓. As raízes de $\lambda^2 - 2\lambda + 5 = 0$ são $\lambda = \dfrac{2 \pm \sqrt{4 - 20}}{2} = 1 \pm 2i$, cada uma dupla. Então $\alpha = 1$, $\beta = 2$:
+
+$$
+y = e^{x}\Big[(C_1 + C_2x)\cos 2x + (C_3 + C_4x)\operatorname{sen} 2x\Big]
+$$
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+Final 2023.2: $y'''' + 2y'' + y = 0$. A característica é $(\lambda^2 + 1)^2 = 0$, com $\pm i$ duplas ($\alpha = 0$, $\beta = 1$), e a resposta é $y = C_1\cos x + C_2\operatorname{sen} x + x\,(C_3\cos x + C_4\operatorname{sen} x)$.
+
+</Caixa>
+
 <Caixa tipo="dica">
 
 A Q2 do 1º EE 2024.1 pede a solução geral de QUATRO equações de uma vez — uma de cada caso, mais uma Cauchy-Euler. Treine reconhecer o caso em segundos: $y'' - 10y' + 25y = 0 \Rightarrow (\lambda-5)^2 \Rightarrow y = (C_1 + C_2x)e^{5x}$.
@@ -666,6 +753,46 @@ Antes de usar Abel ou redução de ordem, DIVIDA pelo coeficiente de $y''$. Em $
 <Caixa tipo="dica">
 
 Dois clássicos: 1º EE 2025.1 — $(x-1)y'' - xy' + y = 0$ com $y_1 = e^x$ (redução de ordem dá $y_2 = x$); e 1º EE com gabarito — $y'' + (\cos x)y' + \dots = 0$, Abel dá $W = Ce^{-\operatorname{sen} x}$. Também já pediram $\lim_{x\to\infty} W(x)$: é só analisar a exponencial.
+
+</Caixa>
+
+### Equação de 2ª ordem sem $y$: a troca $y' = p$
+
+**A ideia.** Se a equação tem $y''$ e $y'$, mas **não tem o $y$ sozinho**, a incógnita de verdade é $y'$. Chamando $y' = p$, a derivada $y''$ vira $p'$, e a equação cai para **1ª ordem em $p$**, que se resolve com as técnicas do começo do curso: separável, linear com fator integrante, Bernoulli. No fim, integra-se $p$ uma vez para voltar a $y$.
+
+<Formula rotulo="Redução de ordem por substituição">
+
+$$
+F(x,\,y',\,y'') = 0 \quad\xrightarrow{\;y' = p,\;\; y'' = p'\;}\quad F(x,\,p,\,p') = 0, \qquad y = \int p\,dx + C_2
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $p(x)$ — a nova incógnita, que é a própria derivada $y'$;
+- $p' = \dfrac{dp}{dx}$ — é o $y''$ da equação original;
+- $C_1$ — a constante que sai ao resolver a equação em $p$; $C_2$ — a da última integração. Duas constantes, como em toda equação de 2ª ordem.
+
+</Caixa>
+
+Receita: (1) confira que $y$ não aparece, só $y'$ e $y''$; (2) troque $y' = p$ e $y'' = p'$; (3) resolva a equação de 1ª ordem em $p$, com a constante $C_1$; (4) integre $p$ para achar $y$, com a constante $C_2$.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+$xy'' + y' = 4x$, com $y(1) = 1$ e $y'(1) = 3$. Não há $y$, então $y' = p$: $\;xp' + p = 4x$. O lado esquerdo é $(xp)'$, logo $xp = 2x^2 + C_1$ e $p = 2x + \dfrac{C_1}{x}$. De $p(1) = y'(1) = 3$: $2 + C_1 = 3$, $C_1 = 1$. Integrando, $y = x^2 + \ln x + C_2$, e $y(1) = 1$ dá $C_2 = 0$. Resposta: $y = x^2 + \ln x$. Conferindo: $y' = 2x + \tfrac1x$, $y'' = 2 - \tfrac{1}{x^2}$, e $x\big(2 - \tfrac{1}{x^2}\big) + 2x + \tfrac1x = 4x$ ✓.
+
+</Caixa>
+
+<Caixa tipo="macete">
+
+Não confunda com a redução de ordem de cima. Aquela precisa de uma solução $y_1$ já conhecida e só serve para linear homogênea. Esta não precisa de nada: basta o $y$ não aparecer na equação.
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+1º EE 2026.1: $\cos x\;y'' + \operatorname{sen} x\;y' = \operatorname{sen}^2 x$. Com $y' = p$, vira a linear $p' + \operatorname{tg} x\;p = \dfrac{\operatorname{sen}^2 x}{\cos x}$, de fator integrante $\dfrac{1}{\cos x}$. A resposta é $y = C_2 + (C_1 - x)\operatorname{sen} x - 2\cos x$.
 
 </Caixa>
 
@@ -1202,6 +1329,51 @@ $$
 
 - $P,\,Q$ — coeficientes da forma padrão $y'' + Py' + Qy = 0$;
 - $p,\,q$ — versões "consertadas": multiplicar por $(x-x_0)$ e $(x-x_0)^2$ deve remover a singularidade.
+
+</Caixa>
+
+### Ponto singular irregular: quando o conserto não basta
+
+**A ideia.** Nem toda singularidade é mansa. Se o fator $(x - x_0)$ aparece no denominador com potência alta demais, multiplicar por $(x - x_0)$ e $(x - x_0)^2$ não o elimina, e alguma das funções consertadas continua explodindo em $x_0$. Aí o ponto é **singular irregular**, e o método de Frobenius **não se aplica** nele: não há equação indicial para escrever.
+
+<Formula rotulo="Teste de singular irregular">
+
+$$
+\lim_{x\to x_0}(x-x_0)\,P(x) = \infty \quad\text{ou}\quad \lim_{x\to x_0}(x-x_0)^2\,Q(x) = \infty \;\Rightarrow\; \text{singular irregular}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $x_0$ — um ponto singular: zera algum denominador de $P$ ou de $Q$;
+- $(x-x_0)P$ e $(x-x_0)^2Q$ — as funções consertadas do teste de cima;
+- **os dois limites finitos** — singular regular (vale Frobenius, e os limites são o $p_0$ e o $q_0$ da indicial); **algum infinito** — singular irregular.
+
+</Caixa>
+
+Para coeficientes que são frações de polinômios, o teste vira contar potências. Depois de simplificar as frações da forma padrão, o ponto é regular se o fator $(x - x_0)$ aparece **no máximo na 1ª potência no denominador de $P$** e **no máximo na 2ª no de $Q$**. Passou disso em qualquer um dos dois, é irregular.
+
+Receita: (1) divida pelo coeficiente de $y''$ para ter a forma padrão; (2) **simplifique** as frações, porque um fator que cancela com o numerador não conta; (3) liste os pontos que zeram algum denominador; (4) para cada um, calcule os dois limites ou conte as potências.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido">
+
+$x^2(x-1)^2\,y'' + 3x\,y' + 3(x-1)\,y = 0$. Forma padrão: $P = \dfrac{3}{x(x-1)^2}$ e $Q = \dfrac{3}{x^2(x-1)}$, singulares em $x = 0$ e $x = 1$.
+
+- $x = 0$: $xP = \dfrac{3}{(x-1)^2} \to 3$ e $x^2Q = \dfrac{3}{x-1} \to -3$. Os dois finitos: **regular**, com indicial $r(r-1) + 3r - 3 = r^2 + 2r - 3 = 0$, ou seja, $r = 1$ ou $r = -3$.
+- $x = 1$: $(x-1)P = \dfrac{3}{x(x-1)} \to \infty$. Já explodiu: **irregular**, mesmo com $(x-1)^2Q = \dfrac{3(x-1)}{x^2} \to 0$ finito. Contando potências: $(x-1)^2$ no denominador de $P$ passa do limite de 1.
+
+</Caixa>
+
+<Caixa tipo="macete">
+
+Um limite infinito basta para condenar o ponto. E o fator que não está no denominador não atrapalha: se $(x - x_0)$ aparece só em $Q$, o $P$ consertado já é analítico, e só $Q$ decide.
+
+</Caixa>
+
+<Caixa tipo="dica">
+
+A banca gosta de misturar os dois tipos na mesma equação e pedir a indicial só "dos regulares". No 2º EE 2026.1, $y'' + \dfrac{1}{x(x-1)}\,y' + \left[\dfrac{1}{(x-2)^3} + \dfrac{1}{(x-3)^4}\right]y = 0$ tem $x = 0$ e $x = 1$ regulares e $x = 2$ e $x = 3$ irregulares. Na Final 2024.2, $(x-2)^2(x+2)\,y'' + 2xy' + 3(x-2)\,y = 0$ tem $x = -2$ regular e $x = 2$ irregular, porque $P = \dfrac{2x}{(x-2)^2(x+2)}$ tem $(x-2)^2$ no denominador.
 
 </Caixa>
 

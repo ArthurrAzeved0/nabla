@@ -1,0 +1,48 @@
+{
+  "assuntos": [
+    { "id": "movimento-retilineo", "rotulo": "Movimento retilíneo", "secao": "din-retilineo" },
+    { "id": "aceleracao-funcao-do-tempo", "rotulo": "Aceleração em função do tempo", "secao": "din-aceleracao-variavel" },
+    { "id": "aceleracao-funcao-da-velocidade", "rotulo": "Aceleração em função da velocidade", "secao": "din-aceleracao-variavel" },
+    { "id": "aceleracao-funcao-da-posicao", "rotulo": "Aceleração em função da posição", "secao": "din-aceleracao-variavel" },
+    { "id": "movimento-dependente", "rotulo": "Movimento dependente", "secao": "din-dependente" },
+    { "id": "movimento-curvilineo", "rotulo": "Movimento curvilíneo (retangulares)", "secao": "din-curvilineo" },
+    { "id": "movimento-de-projetil", "rotulo": "Movimento de projétil", "secao": "din-projetil" },
+    { "id": "componentes-normal-tangencial", "rotulo": "Componentes normal e tangencial", "secao": "din-normal-tangencial" },
+    { "id": "equacoes-do-movimento", "rotulo": "Equações do movimento", "secao": "din-equacoes-movimento" },
+    { "id": "atrito", "rotulo": "Atrito", "secao": "din-vinculos-atrito" },
+    { "id": "movimento-circular", "rotulo": "Movimento circular", "secao": "din-circular" },
+    { "id": "trabalho-de-forca-variavel", "rotulo": "Trabalho de força variável", "secao": "din-trabalho" },
+    { "id": "trabalho-e-energia", "rotulo": "Trabalho e energia cinética", "secao": "din-trabalho-energia" },
+    { "id": "energia-elastica", "rotulo": "Energia potencial elástica", "secao": "din-energia-potencial" },
+    { "id": "energia-potencial-corpo-extenso", "rotulo": "Energia potencial de corpo extenso", "secao": "din-energia-potencial" },
+    { "id": "conservacao-da-energia", "rotulo": "Conservação da energia", "secao": "din-conservacao-energia" },
+    { "id": "energia-em-trajetoria-circular", "rotulo": "Energia em trajetória circular", "secao": "din-conservacao-energia" },
+    { "id": "impulso-e-momento-linear", "rotulo": "Impulso e momento linear", "secao": "din-impulso-momento" },
+    { "id": "conservacao-do-momento-linear", "rotulo": "Conservação do momento linear", "secao": "din-conservacao-momento" },
+    { "id": "colisao-central-direta", "rotulo": "Colisão central direta", "secao": "din-colisoes" },
+    { "id": "colisao-obliqua", "rotulo": "Colisão oblíqua", "secao": "din-colisao-obliqua" },
+    { "id": "momento-angular", "rotulo": "Momento angular", "secao": "din-momento-angular" },
+    { "id": "engrenagens", "rotulo": "Engrenagens", "secao": "din-cr-tipos" },
+    { "id": "velocidade-relativa-corpo-rigido", "rotulo": "Velocidade relativa no corpo rígido", "secao": "din-cr-velocidade-relativa" },
+    { "id": "momento-de-inercia", "rotulo": "Momento de inércia", "secao": "din-cr-inercia" },
+    { "id": "equacoes-do-movimento-plano", "rotulo": "Equações do movimento plano", "secao": "din-cr-equacoes" },
+    { "id": "energia-do-corpo-rigido", "rotulo": "Energia no corpo rígido", "secao": "din-cr-energia" }
+  ],
+  "metadados": {
+    "colisao": {
+      "rotulo": "Tipo de colisão",
+      "valores": [
+        { "id": "elastica", "rotulo": "Elástica (e = 1)" },
+        { "id": "parcialmente-elastica", "rotulo": "Parcialmente elástica (0 < e < 1)" },
+        { "id": "perfeitamente-inelastica", "rotulo": "Perfeitamente inelástica (e = 0)" }
+      ]
+    },
+    "resposta": {
+      "rotulo": "Forma da resposta",
+      "valores": [
+        { "id": "numerica", "rotulo": "Numérica" },
+        { "id": "literal", "rotulo": "Literal (em símbolos)" }
+      ]
+    }
+  }
+}

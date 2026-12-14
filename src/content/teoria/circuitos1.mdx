@@ -1039,6 +1039,137 @@ A corrente é a mesma nos dois resistores, porque o nó inversor não absorve na
 
 </Caixa>
 
+### Fora do inversor e do não inversor
+
+**A ideia.** A prova gosta de montagens que não são nenhum dos dois circuitos de livro: a realimentação que volta pela entrada **não inversora**, as **duas** entradas ligadas à mesma fonte, uma rede de três resistores em **T** no lugar do $R_2$. Nenhuma delas pede fórmula nova. As duas regras continuam valendo, e o que muda é só **por qual nó começar**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- **entrada fixa** — a entrada cujo potencial sai sem depender de $v_o$: ligada direto a uma fonte, ao terra, ou a um divisor que não toca a saída;
+- **entrada realimentada** — a outra, a que recebe um resistor vindo da saída;
+- **divisor em vazio** — divisor de tensão cujo nó do meio não entrega corrente a ninguém, como uma entrada do amp. op.;
+- $v_X$ — potencial de um nó intermediário, como o centro de uma rede em T.
+
+</Caixa>
+
+O roteiro, para qualquer montagem com um amp. op.:
+
+1. **Ache a entrada fixa.** Como a entrada não puxa corrente, um resistor em série com ela **não cai tensão**, e dois resistores que a ligam à fonte e ao terra formam um **divisor em vazio**.
+2. **Curto virtual:** a entrada realimentada fica com o mesmo potencial.
+3. **LKC na entrada realimentada**, com $i = 0$ para dentro do amp. op. Se houver nó intermediário entre ela e a saída, dê a ele uma incógnita $v_X$ e escreva a LKC dele também.
+4. **Nunca escreva LKC na saída.** Ela é uma fonte de tensão, e a corrente que entrega é a que o resto do circuito pedir.
+
+<Caixa tipo="dica" rotulo="Realimentação na entrada não inversora">
+
+Quando o único resistor que volta da saída chega na entrada **$+$**, a realimentação é **positiva**. Num amp. op. de verdade isso não para no ponto que a conta dá: a saída corre para a saturação. A prova, porém, trata o amp. op. como ideal e espera a mesma conta de sempre, com $v_+ = v_-$. Faça a conta. Só saiba que, na bancada, essa montagem é a base de um comparador com histerese, não de um amplificador.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a saída que realimenta a entrada +">
+
+Uma fonte de $6\ \mathrm{V}$ chega à entrada inversora por um resistor de $20\ \Omega$; nada mais toca essa entrada. Da saída, um $10\ \Omega$ vai à entrada não inversora, e dela um $30\ \Omega$ desce ao terra.
+
+**Entrada fixa:** sem corrente no $20\ \Omega$, $v_- = 6\ \mathrm{V}$. **Entrada realimentada:** o $10\ \Omega$ e o $30\ \Omega$ são um divisor em vazio entre a saída e o terra:
+
+$$
+v_+ = v_o\,\frac{30}{10 + 30} = 0{,}75\,v_o = 6
+\qquad\Longrightarrow\qquad
+v_o = 8\ \mathrm{V}
+$$
+
+A mesma ideia resolve as duas entradas alimentadas pela mesma fonte: se a inversora recebe $16\ \mathrm{V}$ por um $8\ \Omega$ e tem outro $8\ \Omega$ ao terra, ela é fixa em $16 \cdot \tfrac{8}{16} = 8\ \mathrm{V}$, e a LKC vai para a outra entrada ✔
+
+</Caixa>
+
+<Circuito
+  alt="Inversor com rede em T: fonte de 1 V e 10 kΩ até a entrada inversora; dela, 10 kΩ até o nó X, e de X outro 10 kΩ até a saída e 1 kΩ ao terra; a entrada não inversora está aterrada"
+  itens={[
+    { t: "V", de: [0, 6.6], para: [0, 3], valor: "1 V" },
+    { t: "R", de: [0, 3], para: [2.4, 3], valor: "10 kΩ" },
+    { t: "no", em: [2.4, 3] },
+    { t: "fio", pts: [[2.4, 3], [3, 3]] },
+    { t: "ampop", em: [4, 2], maisEmCima: true },
+    { t: "fio", pts: [[3, 1], [2.4, 1]] },
+    { t: "terra", em: [2.4, 1] },
+    { t: "fio", pts: [[5, 2], [6.6, 2]] },
+    { t: "no", em: [6.6, 2] },
+    { t: "texto", em: [6.9, 2.15], texto: "v_o", ancora: "start" },
+    { t: "fio", pts: [[2.4, 3], [2.4, 4.8]] },
+    { t: "R", de: [2.4, 4.8], para: [4.4, 4.8], valor: "10 kΩ" },
+    { t: "no", em: [4.4, 4.8] },
+    { t: "texto", em: [4.75, 4.45], texto: "X", ancora: "start" },
+    { t: "R", de: [4.4, 4.8], para: [6.6, 4.8], valor: "10 kΩ" },
+    { t: "fio", pts: [[6.6, 4.8], [6.6, 2]] },
+    { t: "R", de: [4.4, 4.8], para: [4.4, 6.6], valor: "1 kΩ", abaixo: true },
+    { t: "fio", pts: [[0, 6.6], [4.4, 6.6]] },
+    { t: "terra", em: [1.6, 6.6] },
+  ]}
+>
+
+**Rede em T.** No lugar de um $R_2$ só, três resistores: dois em série da entrada inversora até a saída, e um terceiro do meio deles para o terra. É um jeito de ter ganho alto sem resistor enorme.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a rede em T da figura">
+
+**Entrada fixa:** a não inversora está no terra, então a inversora é terra virtual, $v_- = 0$. **LKC no nó inversor** — só o $10\ \mathrm{k\Omega}$ da fonte e o $10\ \mathrm{k\Omega}$ da rede chegam nele:
+
+$$
+\frac{1 - 0}{10\mathrm{k}} + \frac{v_X - 0}{10\mathrm{k}} = 0
+\qquad\Longrightarrow\qquad
+v_X = -1\ \mathrm{V}
+$$
+
+**LKC no nó $X$** (em $\mathrm{mA}$ e $\mathrm{k\Omega}$): chega $0{,}1\ \mathrm{mA}$ do nó inversor, e saem as correntes do $1\ \mathrm{k\Omega}$ e do $10\ \mathrm{k\Omega}$ da saída:
+
+$$
+\frac{0 - (-1)}{10} = \frac{-1}{1} + \frac{-1 - v_o}{10}
+\qquad\Longrightarrow\qquad
+0{,}1 = -1 - 0{,}1 - 0{,}1\,v_o
+\qquad\Longrightarrow\qquad
+v_o = -12\ \mathrm{V}
+$$
+
+Ganho $-12$ só com resistores de $10\ \mathrm{k\Omega}$ e $1\ \mathrm{k\Omega}$. Um inversor simples, com $R_2 = 10\ \mathrm{k\Omega}$, daria $-1$. Conferindo pela fórmula da rede em T — $R_a$ e $R_b$ os dois resistores em série, $R_c$ o que vai ao terra —, $-\dfrac{R_a + R_b + R_aR_b/R_c}{R_1} = -\dfrac{10 + 10 + 100}{10} = -12$ ✔
+
+</Caixa>
+
+### O equivalente de Thévenin visto da saída
+
+**A ideia.** Quando a prova pede Thévenin e Norton "nos terminais de saída" de um circuito com amp. op., a resposta tem uma forma fixa. A saída ideal é uma **fonte de tensão ideal**: entrega $v_o$ seja qual for a carga. Então $V_{\mathrm{Th}}$ é o próprio $v_o$, calculado como sempre, e $R_{\mathrm{Th}} = 0$. Com resistência zero, a fonte de Norton precisaria de corrente infinita: **o equivalente de Norton não existe**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $V_{\mathrm{Th}} = v_o$ — a tensão de saída **em aberto**, achada pelas duas regras;
+- $R_{\mathrm{Th}} = 0$ — a saída ideal não tem resistência interna;
+- $I_N = V_{\mathrm{Th}}/R_{\mathrm{Th}}$ — aqui uma divisão por zero: a corrente de curto **não é finita**.
+
+</Caixa>
+
+Dá para ver pela fonte de teste da seção 09. Desative a fonte de entrada: o amp. op. passa a ter entrada nula, e com realimentação negativa a saída vai a $0\ \mathrm{V}$ **qualquer que seja** a corrente que a fonte de teste injete nela. Então $v_t = 0$ para todo $i_t$, e $R_{\mathrm{Th}} = v_t/i_t = 0$. E o curto na saída pediria uma corrente $I_N = v_o/0$ — a regra "$R_{\mathrm{Th}} = V_{\mathrm{Th}}/I_N$" não tem com o que trabalhar.
+
+<Caixa tipo="macete">
+
+**A resposta completa tem três partes:** o valor de $V_{\mathrm{Th}}$, o $R_{\mathrm{Th}} = 0$, e a frase "o Norton não existe, porque $R_{\mathrm{Th}} = 0$". E a carga ligada na saída **não muda** $v_o$: com qualquer $R_L$, a tensão nela é $V_{\mathrm{Th}}$, e a corrente $v_o/R_L$ vem do amp. op., não da realimentação.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — o inversor visto da saída">
+
+O inversor do exemplo acima dá $v_o = -1{,}6\ \mathrm{V}$. Visto dos terminais de saída:
+
+$$
+V_{\mathrm{Th}} = -1{,}6\ \mathrm{V}
+\qquad
+R_{\mathrm{Th}} = 0
+\qquad
+\text{Norton: não existe}
+$$
+
+Ligando uma carga de $2\ \mathrm{k\Omega}$, ela fica com os mesmos $-1{,}6\ \mathrm{V}$ e conduz $-1{,}6/2\mathrm{k} = -0{,}8\ \mathrm{mA}$. A realimentação continua levando os mesmos $80\ \mathrm{\mu A}$ de antes, e a diferença vem do amp. op. Num circuito resistivo comum, com $R_{\mathrm{Th}} \neq 0$, a carga teria **baixado** a tensão ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-capacitor" num="12" titulo="Capacitores: tensão, corrente, energia e associação">
@@ -1347,6 +1478,100 @@ A corrente do indutor começa em zero **e com derivada zero** — ela vai demora
 
 </Caixa>
 
+### Quando o circuito tem fonte controlada
+
+**A ideia.** A fonte controlada **não** é elemento armazenador: ela não guarda nada de um instante para o outro. Seu valor é sempre "$k$ vezes alguma coisa do circuito", e essa coisa pode saltar no chaveamento. Então a controlada entra nos três circuitos do roteiro — $0^-$, $0^+$ e o da derivada — **como fonte, nunca desativada**, e é recalculada em cada um a partir do valor que a variável de controle tem **naquele** circuito.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_1$, $i_1$, $i_x$ — a **variável de controle**: a tensão ou a corrente de algum elemento, que a fonte copia;
+- $k$ — o ganho da fonte, que dá o valor dela: $k\,v_1$, $k\,i_x$ (em $\mathrm{A/V}$, $\mathrm{V/A}$ ou adimensional, conforme o tipo);
+- $v_C(0^+)$, $i_L(0^+)$ — continuam sendo as **únicas** grandezas que atravessam o chaveamento.
+
+</Caixa>
+
+O roteiro de três circuitos não muda. Muda o que se faz com a controlada em cada um:
+
+1. **Em $0^-$**, com capacitor aberto e indutor em fio, ache a variável de controle e, com ela, o valor da fonte. Se a controlada não tem nenhuma fonte independente que a alimente — o capacitor aberto bloqueia o caminho, por exemplo —, ela vale **zero**: uma fonte de corrente de $0\ \mathrm{A}$ é um **aberto**, e uma de tensão de $0\ \mathrm{V}$ é um **curto**.
+2. **Na continuidade**, só $v_C$ e $i_L$ passam. O valor da controlada **não** passa.
+3. **Em $0^+$**, com o capacitor como fonte de $v_C(0^+)$ e o indutor como fonte de $i_L(0^+)$, ache de novo a variável de controle — ela é uma grandeza qualquer do circuito novo — e daí o novo valor da fonte. É comum ela **saltar** de zero para um valor grande, e é ela que acorda o resto do circuito.
+
+<Caixa tipo="macete">
+
+**O laço que só fecha com zero.** Em regime, se a controlada fica num laço ou num nó **só com o próprio resistor que a controla**, escreva a LKT ou a LKC desse trecho. Sai algo como $v_1 = 2v_1$ ou $2v_1 = \tfrac{v_1}{5} + \tfrac{v_1}{6} + \tfrac{v_1}{6}$, e a única solução é $v_1 = 0$: a controlada não consegue se sustentar sozinha. Não é atalho, é a conta — mas, sabendo dela, você já espera o zero.
+
+</Caixa>
+
+<Caixa tipo="dica" rotulo="O erro de desativar a controlada">
+
+Ao montar o circuito de $0^+$, **não** zere a controlada como se fosse fonte independente, nem a "congele" no valor de $0^-$. As duas coisas dão a mesma resposta errada, porque nos quesitos de prova a controlada quase sempre vale zero em $0^-$ e é justamente o salto dela que faz $di/dt$ ou $dv/dt$ não serem zero.
+
+</Caixa>
+
+<Circuito
+  alt="Fonte de 10 + 20u(t) V em série com capacitor de 0,1 F e resistor de 5 Ω com tensão v1; à direita, fonte controlada de corrente v1/2 A alimentando um 6 Ω e um indutor de 2 H em paralelo, com a corrente i no indutor"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "10 + 20u(t) V" },
+    { t: "C", de: [0, 0], para: [2.6, 0], valor: "0,1 F" },
+    { t: "tensao", de: [2.6, 0], para: [0, 0], rotulo: "v_C", abaixo: true },
+    { t: "R", de: [2.6, 0], para: [2.6, 2.6], valor: "5 Ω", abaixo: true },
+    { t: "tensao", de: [2.6, 2.6], para: [2.6, 0], rotulo: "v_1", abaixo: false },
+    { t: "Id", de: [4.6, 2.6], para: [4.6, 0], rotulo: "v_1/2 A", abaixo: true },
+    { t: "fio", pts: [[4.6, 0], [8.6, 0]] },
+    { t: "no", em: [6.6, 0] },
+    { t: "R", de: [6.6, 0], para: [6.6, 2.6], valor: "6 Ω", abaixo: true },
+    { t: "L", de: [8.6, 0], para: [8.6, 2.6], valor: "2 H", abaixo: true },
+    { t: "corrente", de: [8.6, 0.4], para: [8.6, 1.1], rotulo: "i", abaixo: false },
+    { t: "fio", pts: [[0, 2.6], [8.6, 2.6]] },
+    { t: "no", em: [2.6, 2.6] },
+    { t: "no", em: [4.6, 2.6] },
+    { t: "no", em: [6.6, 2.6] },
+    { t: "terra", em: [3.6, 2.6] },
+  ]}
+>
+
+A fonte da esquerda vale $10\ \mathrm{V}$ antes de $t = 0$ e $30\ \mathrm{V}$ depois. A controlada da direita copia a tensão $v_1$ do $5\ \Omega$ — que só existe enquanto o capacitor deixar passar corrente.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a controlada que acorda em 0⁺">
+
+No circuito da figura, ache $dv_C/dt$ e $di/dt$ em $0^+$.
+
+**$0^-$** (fonte em $10\ \mathrm{V}$, capacitor aberto, indutor em fio): sem corrente no $5\ \Omega$, $v_1 = 0$ e a controlada vale $0\ \mathrm{A}$ — um aberto. Nada alimenta a direita:
+
+$$
+v_C(0^-) = 10\ \mathrm{V}
+\qquad\qquad
+i(0^-) = 0
+$$
+
+**$0^+$** (fonte em $30\ \mathrm{V}$, capacitor como fonte de $10\ \mathrm{V}$, indutor como fonte de $0\ \mathrm{A}$): a LKT da malha da esquerda dá a nova variável de controle, e com ela a nova controlada:
+
+$$
+v_1(0^+) = 30 - 10 = 20\ \mathrm{V}
+\qquad\Longrightarrow\qquad
+\frac{v_1}{2} = 10\ \mathrm{A}
+$$
+
+A controlada **saltou** de $0$ para $10\ \mathrm{A}$. Na esquerda, a corrente do $5\ \Omega$ é a do capacitor; na direita, com o indutor valendo $0\ \mathrm{A}$, os $10\ \mathrm{A}$ descem todos pelo $6\ \Omega$, cuja tensão é a do indutor:
+
+$$
+i_C(0^+) = \frac{20}{5} = 4\ \mathrm{A}
+\quad\Longrightarrow\quad
+\frac{dv_C(0^+)}{dt} = \frac{4}{0{,}1} = 40\ \mathrm{V/s}
+$$
+
+$$
+v_L(0^+) = 6 \cdot 10 = 60\ \mathrm{V}
+\quad\Longrightarrow\quad
+\frac{di(0^+)}{dt} = \frac{60}{2} = 30\ \mathrm{A/s}
+$$
+
+Quem tivesse "congelado" a controlada no zero de $0^-$ acharia $di/dt = 0$. O salto de $v_1$ é o quesito inteiro ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-natural" num="15" titulo="Resposta natural: RC e RL sem excitação">
@@ -1646,6 +1871,143 @@ Conferindo: em $t=0$ dá $4\ \mathrm{A}$ ✔ e tende a zero ✔ A tensão no ind
 
 </Caixa>
 
+### A constante de tempo quando há fonte controlada
+
+**A ideia.** O passo 5 manda desativar as fontes e associar resistores. Com fonte controlada isso não funciona: ela **não** se desativa, porque o valor dela depende do próprio circuito, e uma rede com controlada não se reduz por série e paralelo. A saída é a mesma do $R_{\mathrm{Th}}$ da seção 09: no lugar do elemento armazenador, ligue uma **fonte de teste**, e meça quanto a rede responde.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_t$ — tensão da **fonte de teste**, ligada nos terminais onde estava o capacitor ou o indutor;
+- $i_t$ — corrente que a fonte de teste entrega à rede, saindo pelo seu terminal $+$;
+- $R_{\mathrm{eq}} = v_t/i_t$ — a resistência que o elemento enxerga, com as fontes **independentes** desativadas e a controlada **mantida**.
+
+</Caixa>
+
+$$
+\boxed{\ R_{\mathrm{eq}} = \frac{v_t}{i_t}\ }
+\qquad\Longrightarrow\qquad
+\tau = R_{\mathrm{eq}}\,C
+\quad\text{ou}\quad
+\tau = \frac{L}{R_{\mathrm{eq}}}
+$$
+
+O roteiro: **(1)** retire o elemento armazenador; **(2)** desative só as fontes independentes (tensão vira fio, corrente vira aberto); **(3)** ponha uma fonte de teste $v_t$ nos terminais; **(4)** escreva a variável de controle em função de $v_t$; **(5)** a LKC no terminal dá $i_t$, também proporcional a $v_t$, e a razão é $R_{\mathrm{eq}}$. Como tudo é proporcional a $v_t$, pode-se tomar $v_t = 1\ \mathrm{V}$ direto.
+
+<Caixa tipo="macete">
+
+**Confira pela equação diferencial.** Se você montou a EDO do circuito, o coeficiente dela já entrega $\tau$: em $\dfrac{dx}{dt} + a\,x = b$, a raiz é $s = -a$ e $\tau = 1/a$. A fonte de teste e a EDO têm de concordar. Quando discordam, o erro mais comum é ter desativado a controlada.
+
+E não estranhe $R_{\mathrm{eq}}$ **maior** que qualquer resistor do circuito, ou até negativo: a controlada pode reforçar ou contrariar a corrente de teste. Negativo quer dizer exponencial **crescente** — circuito instável, que em prova de cadeira não aparece.
+
+</Caixa>
+
+<Circuito
+  alt="Fonte de 12u(t) V em série com 4 Ω, percorrido por i_x, até o nó a; do nó a ao fio de baixo, uma fonte controlada de corrente i_x/2 puxando para baixo e um indutor de 0,5 H com a corrente i_L"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "12u(t) V" },
+    { t: "R", de: [0, 0], para: [2.6, 0], valor: "4 Ω" },
+    { t: "corrente", de: [0.3, 0], para: [1.0, 0], rotulo: "i_x", abaixo: true },
+    { t: "no", em: [2.6, 0] },
+    { t: "texto", em: [2.6, -0.45], texto: "a" },
+    { t: "Id", de: [2.6, 0], para: [2.6, 2.6], rotulo: "i_x/2 A", abaixo: true },
+    { t: "fio", pts: [[2.6, 0], [5, 0]] },
+    { t: "L", de: [5, 0], para: [5, 2.6], valor: "0,5 H", abaixo: true },
+    { t: "corrente", de: [5, 0.4], para: [5, 1.1], rotulo: "i_L", abaixo: false },
+    { t: "fio", pts: [[0, 2.6], [5, 2.6]] },
+    { t: "no", em: [2.6, 2.6] },
+  ]}
+>
+
+A controlada tira do nó $a$ metade da corrente que chega pelo $4\ \Omega$. Desligada a fonte de $12\ \mathrm{V}$, o indutor **não** enxerga só o $4\ \Omega$.
+
+</Circuito>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a fonte de teste no lugar do indutor">
+
+O indutor da figura parte descarregado. Ache $i_L(t)$.
+
+**$R_{\mathrm{eq}}$.** Fonte de $12\ \mathrm{V}$ em curto, indutor fora e fonte de teste $v_t$ no nó $a$. O $4\ \Omega$ fica entre o terra e $a$, então $i_x = \dfrac{0 - v_t}{4} = -\dfrac{v_t}{4}$. LKC em $a$ — entram $i_t$ e $i_x$, sai $i_x/2$:
+
+$$
+i_t + i_x = \frac{i_x}{2}
+\quad\Longrightarrow\quad
+i_t = -\frac{i_x}{2} = \frac{v_t}{8}
+\quad\Longrightarrow\quad
+R_{\mathrm{eq}} = 8\ \mathrm{\Omega}
+\qquad
+\tau = \frac{0{,}5}{8} = \frac{1}{16}\ \mathrm{s}
+$$
+
+O dobro do $4\ \Omega$ que quem desativasse a controlada usaria.
+
+**$i_L(\infty)$.** Indutor em fio: o nó $a$ vai a $0$, $i_x = 12/4 = 3\ \mathrm{A}$, a controlada leva $1{,}5\ \mathrm{A}$ e sobra para o indutor
+
+$$
+i_L(\infty) = 3 - 1{,}5 = 1{,}5\ \mathrm{A}
+\qquad\Longrightarrow\qquad
+\boxed{\,i_L(t) = 1{,}5\left(1 - e^{-16t}\right)\ \mathrm{A}\,}
+$$
+
+**Conferência pela EDO.** Com $v_a = 0{,}5\,\dfrac{di_L}{dt}$ e $i_L = \dfrac{i_x}{2} = \dfrac{12 - v_a}{8}$, sai $\dfrac{di_L}{dt} + 16\,i_L = 24$: raiz $s = -16$ e forçada $24/16 = 1{,}5\ \mathrm{A}$ ✔
+
+</Caixa>
+
+### Quando a controlada depende do próprio elemento
+
+Às vezes a variável de controle é a tensão **do próprio indutor** (ou a corrente do próprio capacitor). Ela é, então, uma derivada: $v_L = L\,di/dt$. A fonte de teste continua funcionando — a tensão de teste **é** a $v_L$ —, mas há uma leitura mais direta, pela equação.
+
+<Circuito
+  alt="Fonte V em série com indutor L, de tensão v_L e corrente i, até um nó; do nó ao fio de baixo, um resistor R, e uma fonte controlada de corrente g v_L injetando no nó"
+  itens={[
+    { t: "V", de: [0, 2.6], para: [0, 0], valor: "V" },
+    { t: "L", de: [0, 0], para: [2.8, 0], valor: "L" },
+    { t: "tensao", de: [2.8, 0], para: [0, 0], rotulo: "v_L", abaixo: true },
+    { t: "corrente", de: [0.3, 0], para: [0.9, 0], rotulo: "i" },
+    { t: "no", em: [2.8, 0] },
+    { t: "R", de: [2.8, 0], para: [2.8, 2.6], valor: "R", abaixo: true },
+    { t: "fio", pts: [[2.8, 0], [5, 0]] },
+    { t: "Id", de: [5, 2.6], para: [5, 0], rotulo: "g v_L", abaixo: true },
+    { t: "fio", pts: [[0, 2.6], [5, 2.6]] },
+    { t: "no", em: [2.8, 2.6] },
+  ]}
+>
+
+A controlada empurra para o resistor uma corrente proporcional à tensão do indutor. O resistor passa a conduzir $i + g\,v_L$.
+
+</Circuito>
+
+A LKT da malha e a LKC do nó dão
+
+$$
+V = v_L + R\,(i + g\,v_L) = R\,i + (1 + gR)\,L\,\frac{di}{dt}
+$$
+
+É a equação de um RL comum com uma **indutância equivalente** $L_{\mathrm{eq}} = (1 + gR)\,L$, vista pelo próprio $R$. Ou, pela fonte de teste, uma resistência $R_{\mathrm{eq}} = \dfrac{R}{1 + gR}$ vista pelo $L$ original. As duas leituras dão o mesmo $\tau$:
+
+$$
+\tau = \frac{L_{\mathrm{eq}}}{R} = \frac{L}{R_{\mathrm{eq}}} = \frac{(1 + gR)\,L}{R}
+$$
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a indutância que triplica">
+
+Com $L = 1\ \mathrm{H}$, $R = 4\ \Omega$, $g = 0{,}5\ \mathrm{A/V}$ e $V = 10\ \mathrm{V}$ ligada em $t = 0$, indutor descarregado:
+
+$$
+10 = 4\,i + (1 + 0{,}5 \cdot 4)\,\frac{di}{dt} = 4\,i + 3\,\frac{di}{dt}
+\qquad\Longrightarrow\qquad
+L_{\mathrm{eq}} = 3\ \mathrm{H},
+\quad
+\tau = \frac34\ \mathrm{s}
+$$
+
+$$
+i(t) = 2{,}5\left(1 - e^{-4t/3}\right)\ \mathrm{A}
+$$
+
+No fim, $v_L = 0$ e a controlada se cala: $i(\infty) = 10/4 = 2{,}5\ \mathrm{A}$, como num RL sem ela. A controlada só muda a **velocidade**, não o ponto de chegada. Pela fonte de teste: $R_{\mathrm{eq}} = 4/3\ \Omega$ e $\tau = 1/(4/3) = 3/4\ \mathrm{s}$ ✔
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ckt-multichave" num="18" titulo="Vários chaveamentos, o degrau e a fonte genérica">
@@ -1854,6 +2216,50 @@ s_1 = -4, \quad s_2 = -6
 $$
 
 Duas raízes reais e distintas — o circuito não oscila. Trocando $R$ para $2\ \Omega$: $\alpha = 1$, $\alpha^2 - \omega_0^2 = 1 - 24 = -23$, e as raízes viram $-1 \pm j\,4{,}80$ — o mesmo circuito, agora oscilando ✔
+
+</Caixa>
+
+### Fonte controlada num circuito de 2ª ordem
+
+**A ideia.** A controlada entra na LKC ou na LKT como qualquer fonte, e a variável de controle se escreve em função das incógnitas do circuito. Depois disso, ela vira um **termo a mais** na equação: muda o coeficiente de $dx/dt$, o de $x$, ou os dois. Ou seja, muda $\alpha$ e $\omega_0$ — e pode até trocar o tipo de amortecimento. Por isso, com controlada, as fórmulas prontas da tabela não valem nem para um RLC série ou paralelo: **monte a equação**.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $r\,i$ — fonte de tensão controlada pela corrente $i$, com ganho $r$ em $\Omega$;
+- $2\alpha$, $\omega_0^2$ — lidos **na equação montada**, já com a controlada dentro;
+- $R_{\text{efetivo}}$ — a resistência que a malha "sente" depois que a controlada soma ou subtrai sua parte.
+
+</Caixa>
+
+O procedimento é o do RLL e do RCC: **(1)** escolha uma variável de estado; **(2)** escreva LKC e LKT com a controlada como fonte; **(3)** troque a variável de controle pela expressão dela nas incógnitas; **(4)** elimine até sobrar uma variável e leia $2\alpha$ e $\omega_0^2$. As condições iniciais seguem a seção 14: a controlada é recalculada em $0^+$, nunca herdada de $0^-$.
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a controlada que faz o circuito oscilar">
+
+RLC série com $R = 6\ \Omega$, $L = 1\ \mathrm{H}$, $C = 1/8\ \mathrm{F}$ e, na mesma malha, uma fonte controlada de tensão $2i$ com o $+$ no sentido de $i$, isto é, **ajudando** a corrente. A LKT:
+
+$$
+v_s + 2\,i = 6\,i + \frac{di}{dt} + v_C
+\qquad\Longrightarrow\qquad
+v_s = 4\,i + \frac{di}{dt} + v_C
+$$
+
+A controlada "come" $2\ \Omega$ da malha. Derivando, com $dv_C/dt = 8\,i$:
+
+$$
+\frac{d^2 i}{dt^2} + 4\,\frac{di}{dt} + 8\,i = \frac{dv_s}{dt}
+\qquad\Longrightarrow\qquad
+\alpha = 2,
+\quad
+\omega_0 = \sqrt8 \approx 2{,}83
+$$
+
+$$
+s_{1,2} = -2 \pm \sqrt{4 - 8} = -2 \pm j\,2
+\qquad\Longrightarrow\qquad
+\textbf{subamortecido}
+$$
+
+Sem a controlada, a fórmula do série daria $\alpha = 6/2 = 3 > 2{,}83$, com raízes $-2$ e $-4$: **superamortecido**. Usar a tabela aqui trocaria o tipo da resposta ✔
 
 </Caixa>
 

@@ -1,0 +1,63 @@
+{
+  "assuntos": [
+    { "id": "definicao-de-fluido", "rotulo": "Definição de fluido", "secao": "ft-fluido" },
+    { "id": "forcas-e-tensoes", "rotulo": "Forças e tensões num fluido", "secao": "ft-fluido" },
+    { "id": "lei-de-newton-da-viscosidade", "rotulo": "Lei de Newton da viscosidade", "secao": "ft-fluido" },
+    { "id": "propriedades-dos-fluidos", "rotulo": "Propriedades dos fluidos", "secao": "ft-propriedades" },
+    { "id": "mistura-de-gases", "rotulo": "Gás ideal e mistura de gases", "secao": "ft-propriedades" },
+    { "id": "viscosidade", "rotulo": "Viscosidade dinâmica e cinemática", "secao": "ft-viscosidade" },
+    { "id": "fluidos-nao-newtonianos", "rotulo": "Fluidos newtonianos e não newtonianos", "secao": "ft-classificacao" },
+    { "id": "capilaridade", "rotulo": "Tensão superficial e capilaridade", "secao": "ft-tensao-superficial" },
+    { "id": "lei-de-stevin", "rotulo": "Lei de Stevin", "secao": "ft-stevin" },
+    { "id": "lei-de-pascal", "rotulo": "Lei de Pascal", "secao": "ft-stevin" },
+    { "id": "manometria", "rotulo": "Manometria", "secao": "ft-manometros" },
+    { "id": "forca-em-superficie-plana", "rotulo": "Força em superfície plana", "secao": "ft-forca-plana" },
+    { "id": "forca-em-superficie-curva", "rotulo": "Força em superfície curva", "secao": "ft-forca-curva" },
+    { "id": "empuxo", "rotulo": "Empuxo e flutuação", "secao": "ft-empuxo" },
+    { "id": "tipos-de-escoamento", "rotulo": "Tipos de escoamento e Reynolds", "secao": "ft-escoamentos" },
+    { "id": "vazao", "rotulo": "Vazão", "secao": "ft-vazao" },
+    { "id": "equacao-da-continuidade", "rotulo": "Equação da continuidade", "secao": "ft-continuidade" },
+    { "id": "equacao-de-bernoulli", "rotulo": "Equação de Bernoulli", "secao": "ft-bernoulli" },
+    { "id": "torricelli", "rotulo": "Teorema de Torricelli", "secao": "ft-bernoulli" },
+    { "id": "venturi-e-pitot", "rotulo": "Venturi e tubo de Pitot", "secao": "ft-bernoulli" },
+    { "id": "bombas-e-turbinas", "rotulo": "Bombas e turbinas", "secao": "ft-maquina" },
+    { "id": "perda-de-carga-distribuida", "rotulo": "Perda de carga distribuída", "secao": "ft-perdas" },
+    { "id": "perda-de-carga-localizada", "rotulo": "Perda de carga localizada", "secao": "ft-localizadas" },
+    { "id": "quantidade-de-movimento", "rotulo": "Equação da quantidade de movimento", "secao": "ft-qmov" },
+    { "id": "analise-dimensional", "rotulo": "Análise dimensional e teorema dos π", "secao": "ft-dimensional" },
+    { "id": "semelhanca", "rotulo": "Semelhança e teoria dos modelos", "secao": "ft-semelhanca" },
+    { "id": "derivada-material", "rotulo": "Derivada material", "secao": "ft-navier" },
+    { "id": "mecanismos-de-calor", "rotulo": "Mecanismos de transferência de calor", "secao": "ft-modos" },
+    { "id": "radiacao", "rotulo": "Radiação térmica", "secao": "ft-modos" },
+    { "id": "lei-de-fourier", "rotulo": "Lei de Fourier e resistência térmica", "secao": "ft-fourier" },
+    { "id": "parede-composta", "rotulo": "Parede plana composta", "secao": "ft-paredes" },
+    { "id": "conducao-em-cilindros", "rotulo": "Condução em tubos", "secao": "ft-paredes" },
+    { "id": "conducao-em-esferas", "rotulo": "Condução em esferas", "secao": "ft-esferas" },
+    { "id": "raio-critico", "rotulo": "Raio crítico de isolamento", "secao": "ft-esferas" },
+    { "id": "equacao-da-difusao-de-calor", "rotulo": "Equação da difusão de calor", "secao": "ft-geracao" },
+    { "id": "geracao-de-calor", "rotulo": "Condução com geração de calor", "secao": "ft-geracao" },
+    { "id": "condicoes-de-contorno", "rotulo": "Condições de contorno", "secao": "ft-geracao" },
+    { "id": "conveccao", "rotulo": "Convecção e número de Nusselt", "secao": "ft-conveccao" },
+    { "id": "mecanismos-de-massa", "rotulo": "Difusão e convecção de massa", "secao": "ft-massa" },
+    { "id": "lei-de-fick", "rotulo": "Lei de Fick", "secao": "ft-massa" },
+    { "id": "fluxos-de-massa", "rotulo": "Fluxos difusivo, convectivo e absoluto", "secao": "ft-fluxos-massa" }
+  ],
+  "metadados": {
+    "tipo": {
+      "rotulo": "Tipo de pergunta",
+      "valores": [
+        { "id": "calculo", "rotulo": "Cálculo" },
+        { "id": "conceitual", "rotulo": "Conceitual" },
+        { "id": "deducao", "rotulo": "Dedução" }
+      ]
+    },
+    "perfil-de-concentracao": {
+      "rotulo": "Perfil de concentração",
+      "valores": [
+        { "id": "linear", "rotulo": "Linear" },
+        { "id": "exponencial", "rotulo": "Exponencial" },
+        { "id": "hiperbolico", "rotulo": "Hiperbólico" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "assuntos": [
+    { "id": "lei-de-coulomb", "rotulo": "Lei de Coulomb", "secao": "em-carga" },
+    { "id": "campo-de-cargas-pontuais", "rotulo": "Campo elétrico de cargas pontuais", "secao": "em-campo" },
+    { "id": "lei-de-gauss", "rotulo": "Lei de Gauss", "secao": "em-gauss" },
+    { "id": "potencial-eletrico", "rotulo": "Potencial elétrico", "secao": "em-potencial" },
+    { "id": "capacitor-de-placas-paralelas", "rotulo": "Capacitor de placas paralelas", "secao": "em-capacitancia" },
+    { "id": "resistencia-e-resistividade", "rotulo": "Resistência e resistividade", "secao": "em-corrente" },
+    { "id": "associacao-de-resistores", "rotulo": "Associação de resistores", "secao": "em-circuitos" },
+    { "id": "leis-de-kirchhoff", "rotulo": "Leis de Kirchhoff", "secao": "em-circuitos" },
+    { "id": "maxima-transferencia-de-potencia", "rotulo": "Máxima transferência de potência", "secao": "em-circuitos" },
+    { "id": "circuito-rc", "rotulo": "Circuito RC", "secao": "em-circuitos" },
+    { "id": "forca-magnetica-em-fio", "rotulo": "Força magnética sobre fio", "secao": "em-magnetico" },
+    { "id": "dipolo-magnetico-e-torque", "rotulo": "Momento de dipolo e torque", "secao": "em-magnetico" },
+    { "id": "efeito-hall", "rotulo": "Efeito Hall", "secao": "em-magnetico" },
+    { "id": "lei-de-biot-savart", "rotulo": "Lei de Biot-Savart", "secao": "em-fontes" },
+    { "id": "forca-entre-fios-paralelos", "rotulo": "Força entre fios paralelos", "secao": "em-fontes" },
+    { "id": "lei-de-ampere", "rotulo": "Lei de Ampère", "secao": "em-fontes" },
+    { "id": "lei-de-faraday", "rotulo": "Lei de Faraday", "secao": "em-inducao" },
+    { "id": "fem-de-movimento", "rotulo": "Fem de movimento", "secao": "em-inducao" },
+    { "id": "circuito-rl", "rotulo": "Circuito RL", "secao": "em-indutancia" },
+    { "id": "impedancia-e-fase", "rotulo": "Impedância e fase em CA", "secao": "em-oscilacoes" },
+    { "id": "ressonancia", "rotulo": "Ressonância no RLC série", "secao": "em-oscilacoes" }
+  ],
+  "metadados": {
+    "simetria": {
+      "rotulo": "Simetria da superfície (Gauss/Ampère)",
+      "valores": [
+        { "id": "esferica", "rotulo": "Esférica" },
+        { "id": "cilindrica", "rotulo": "Cilíndrica" },
+        { "id": "plana", "rotulo": "Plana" }
+      ]
+    },
+    "distribuicao": {
+      "rotulo": "Distribuição de carga",
+      "valores": [
+        { "id": "uniforme", "rotulo": "Uniforme" },
+        { "id": "nao-uniforme", "rotulo": "Não uniforme" }
+      ]
+    }
+  }
+}

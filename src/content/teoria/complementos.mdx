@@ -83,6 +83,59 @@ Um complexo é um **par ordenado** $(x, y)$, e é por isso que ele se desenha co
 
 Essa última leitura é a que resolve questão de região: $|z - z_0| = r$ é a **circunferência** de centro $z_0$ e raio $r$, $|z - z_0| < r$ é o disco aberto, e $|z - i| = 1/2$ — que aparece literalmente na integral 4 do 1º EE de 2025.2 — é a circunferência de centro $i$ e raio $\tfrac12$.
 
+### ℂ como espaço vetorial real: o isomorfismo com ℝ²
+
+**A ideia.** Desenhar $z = x + iy$ como o ponto $(x, y)$ não é só uma figura: é uma correspondência exata entre $\mathbb{C}$ e $\mathbb{R}^2$ que **respeita as contas lineares**. Somar dois complexos é somar os dois vetores, e multiplicar um complexo por um número **real** é esticar o vetor. Por isso, como espaço vetorial sobre $\mathbb{R}$, os dois conjuntos são "o mesmo" — isomorfos —, com a base $\{1, i\}$ fazendo o papel de $\{(1,0), (0,1)\}$.
+
+<Formula rotulo="O isomorfismo ℝ-linear">
+
+$$
+T : \mathbb{C} \to \mathbb{R}^2,
+\qquad
+T(x + iy) = (x, y)
+$$
+
+$$
+T(z_1 + z_2) = T(z_1) + T(z_2),
+\qquad
+T(\alpha z) = \alpha\,T(z)\quad (\alpha \in \mathbb{R})
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $T$ — a aplicação que lê a parte real e a imaginária e as põe num par ordenado;
+- **$\mathbb{R}$-linear** — preserva soma e produto por escalar **real**. É a palavra que a prova cobra: o escalar é real, não complexo;
+- **isomorfismo** — linear e **bijetora**: todo par $(x, y)$ vem de exatamente um $z$, e $T^{-1}(x, y) = x + iy$;
+- $\{1, i\}$ — base de $\mathbb{C}$ sobre $\mathbb{R}$; por isso $\dim_{\mathbb{R}}\mathbb{C} = 2$.
+
+</Caixa>
+
+O que o isomorfismo **não** carrega é o produto de dois complexos: $\mathbb{R}^2$ não tem produto de vetores que dê vetor. É essa operação a mais que faz de $\mathbb{C}$ um corpo. Vista em $\mathbb{R}^2$, multiplicar por $w = a + ib$ é uma transformação linear com matriz
+
+$$
+\begin{pmatrix} a & -b\\ b & a \end{pmatrix}
+$$
+
+— uma rotação pelo argumento de $w$ seguida de uma dilatação por $|w|$.
+
+<Caixa tipo="exemplo">
+
+Com $z_1 = 1 + 2i$, $z_2 = 3 - i$ e $\alpha = 2$:
+
+$$
+T(2z_1 + z_2) = T(2 + 4i + 3 - i) = T(5 + 3i) = (5, 3)
+$$
+
+$$
+2\,T(z_1) + T(z_2) = 2(1, 2) + (3, -1) = (2, 4) + (3, -1) = (5, 3)\;\checkmark
+$$
+
+E o produto por $i$ ($a = 0$, $b = 1$): a matriz $\begin{pmatrix} 0 & -1\\ 1 & 0\end{pmatrix}$ leva $(1, 2)$ em $(-2, 1)$, que é $T(i(1 + 2i)) = T(i - 2)$ ✔ — o giro de $90°$.
+
+</Caixa>
+
 ### As quatro operações
 
 Soma e produto saem de tratar $i$ como uma letra qualquer e trocar $i^2$ por $-1$:
@@ -162,6 +215,103 @@ Conferência pelo módulo, que é mais rápida que refazer a conta: $|z| = \sqrt
 <Caixa tipo="dica">
 
 $|z|$ é **sempre real e não negativo** — se aparecer $i$ no seu módulo, a conta está errada. E $\operatorname{Im}(z)$ também é real: em $z = 3 + \sqrt3\,i$, a parte imaginária é $\sqrt3$, não $\sqrt3\,i$. Trocar isso é o erro que mais custa ponto de graça nesta cadeira.
+
+</Caixa>
+
+### Por que não existe "2i < 3i"
+
+**A ideia.** Em $\mathbb{R}$, a desigualdade $a < b$ conversa com as contas: somar o mesmo número aos dois lados mantém a desigualdade, e multiplicar por um positivo também. Em $\mathbb{C}$ **não existe nenhuma** ordem com essas duas regras — não é que ninguém a escolheu, é que qualquer tentativa leva a $0 < 1$ e $1 < 0$ ao mesmo tempo. Por isso $2i < 3i$ não é falso nem verdadeiro: é uma frase sem sentido.
+
+<Formula rotulo="O que uma ordem compatível com as operações exige">
+
+$$
+a < b \;\Longrightarrow\; a + c < b + c,
+\qquad\qquad
+a < b \text{ e } c > 0 \;\Longrightarrow\; ac < bc
+$$
+
+$$
+\text{e, para todo } z \ne 0, \text{ exatamente uma das duas: } z > 0 \text{ ou } z < 0
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $<$ — uma relação de ordem **total**: dois números diferentes sempre se comparam;
+- **compatível com as operações** — as duas regras de cima. São elas que permitem "passar para o outro lado" e "multiplicar a desigualdade";
+- **corpo ordenado** — corpo com uma ordem assim. $\mathbb{R}$ e $\mathbb{Q}$ são; $\mathbb{C}$ não é.
+
+</Caixa>
+
+O argumento cabe em duas linhas. Numa ordem dessas, **todo quadrado não nulo é positivo**: se $z > 0$, $z\cdot z > 0$; se $z < 0$, então $-z > 0$ e $z^2 = (-z)(-z) > 0$. Aplicado a $1$ e a $i$:
+
+$$
+1 = 1^2 > 0
+\qquad\text{e}\qquad
+-1 = i^2 > 0
+\qquad\Longrightarrow\qquad
+0 = 1 + (-1) > 0
+$$
+
+um absurdo. O $i$ não cabe em lugar nenhum da reta.
+
+<Caixa tipo="exemplo">
+
+Tente forçar $i > 0$. Multiplicando $i > 0$ por $i$ (que seria positivo): $i\cdot i > 0\cdot i$, isto é, $-1 > 0$. Somando $1$ aos dois lados: $0 > 1$. Mas, com $-1 > 0$, também $(-1)(-1) = 1 > 0$. Então $1 > 0$ e $0 > 1$ — contradição.
+
+Tente $i < 0$. Então $-i > 0$, e $(-i)(-i) = i^2 = -1 > 0$: a mesma contradição de antes.
+
+O que **se compara** são números reais tirados dos complexos: $|2i| = 2 < 3 = |3i|$, ou $\operatorname{Im}(2i) = 2 < 3 = \operatorname{Im}(3i)$. Escrever $|2i| < |3i|$ está certo; $2i < 3i$, não.
+
+</Caixa>
+
+### Por que usar complexos para grandezas físicas
+
+**A ideia.** Nenhum instrumento mede $2i\ \mathrm{m/s}$, e nem precisa: o número complexo não é a grandeza, é uma **ferramenta de conta**. Ele guarda dois números reais de uma vez — tamanho e ângulo, ou amplitude e fase — e faz das duas operações mais comuns da física contas simples: **girar** vira multiplicar por $e^{i\theta}$, e **oscilar** vira andar na circunferência com $e^{i\omega t}$, usando a fórmula de Euler da seção 02, $e^{i\theta} = \cos\theta + i\operatorname{sen}\theta$. Faz-se a conta no plano complexo e, no fim, toma-se a parte real, que é o que se mede.
+
+<Formula rotulo="Oscilação como parte real de uma exponencial complexa">
+
+$$
+x(t) = A\cos(\omega t + \phi) = \operatorname{Re}\!\left[\hat X\,e^{i\omega t}\right],
+\qquad
+\hat X = A\,e^{i\phi}
+$$
+
+$$
+\frac{d}{dt}\Big(\hat X e^{i\omega t}\Big) = i\omega\,\hat X e^{i\omega t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $x(t)$ — a grandeza física, **real**: uma tensão, um deslocamento, uma corrente;
+- $A$ — amplitude; $\phi$ — fase; $\omega$ — frequência angular;
+- $\hat X = Ae^{i\phi}$ — o **fasor**: um só complexo com a amplitude no módulo e a fase no argumento;
+- $i\omega$ — o fator que a derivada vira. Equação diferencial com senos vira equação **algébrica** no fasor — é o que dá a impedância $i\omega L$ do indutor e $1/(i\omega C)$ do capacitor.
+
+</Caixa>
+
+Três motivos, então, e todos vêm da forma polar: a multiplicação **soma ângulos** (rotação), a exponencial $e^{i\omega t}$ **é** um movimento circular uniforme cuja projeção é a oscilação, e derivar uma exponencial é só multiplicar. A parte imaginária nunca é "medida": ela é carregada junto na conta e descartada no fim, e funciona porque as equações são lineares com coeficientes reais.
+
+<Caixa tipo="exemplo">
+
+Some $3\cos(\omega t) + 4\cos(\omega t + \pi/2)$ sem trigonometria. Os fasores são $3$ e $4e^{i\pi/2} = 4i$:
+
+$$
+\hat X = 3 + 4i,
+\qquad
+|\hat X| = \sqrt{9 + 16} = 5,
+\qquad
+\arg\hat X = \arctan\tfrac43 \approx 0{,}927\ \mathrm{rad} \approx 53{,}1°
+$$
+
+$$
+3\cos(\omega t) + 4\cos(\omega t + \tfrac\pi2) = 5\cos(\omega t + 0{,}927)
+$$
+
+Conferência: $5\cos(\omega t + \phi) = 5\cos\phi\cos\omega t - 5\operatorname{sen}\phi\operatorname{sen}\omega t = 3\cos\omega t - 4\operatorname{sen}\omega t$, e $4\cos(\omega t + \pi/2) = -4\operatorname{sen}\omega t$ ✔ Somar fasores é somar vetores — duas oscilações viraram um triângulo $3$-$4$-$5$.
 
 </Caixa>
 
@@ -749,7 +899,59 @@ Outro atalho: se a questão também pede $f(z)$ em função de $z$, tente reconh
 
 <Caixa tipo="dica">
 
-A conjugada harmônica é única **a menos de uma constante real**. Se a questão dá um valor de $f$ num ponto — como o $f(i) = -i$ do 1º EE de 2023.2 — é para fixar essa constante: só no fim, substituindo o ponto na $f$ já montada.
+A conjugada harmônica é única **a menos de uma constante real**. Se a questão dá um valor de $f$ num ponto — como o $f(i) = 5 - i$ do 1º EE de 2023.2 — é para fixar essa constante: só no fim, substituindo o ponto na $f$ já montada.
+
+</Caixa>
+
+### Potencial complexo de um escoamento
+
+**A ideia.** Num escoamento plano, incompressível e irrotacional, a velocidade sai de duas funções reais: o **potencial de velocidade** $\varphi$, cujo gradiente é a velocidade, e a **função de corrente** $\psi$, constante ao longo de cada linha de corrente. As duas condições físicas — sem rotação e sem compressão — dão exatamente as equações de Cauchy-Riemann entre $\varphi$ e $\psi$. Então $w = \varphi + i\psi$ é **analítica**, $\varphi$ e $\psi$ são harmônicas conjugadas, e todo o campo de velocidade cabe numa função de $z$.
+
+<Formula rotulo="Potencial complexo e velocidade complexa">
+
+$$
+w(z) = \varphi(x,y) + i\,\psi(x,y)
+$$
+
+$$
+u = \varphi_x = \psi_y,
+\qquad
+v = \varphi_y = -\psi_x
+\qquad\Longrightarrow\qquad
+w'(z) = \varphi_x + i\,\psi_x = u - i\,v
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $w(z)$ — **potencial complexo** do escoamento;
+- $\varphi$ — **potencial de velocidade**: $(u, v) = \nabla\varphi$, e as curvas $\varphi = $ constante são as equipotenciais;
+- $\psi$ — **função de corrente**: as curvas $\psi = $ constante são as **linhas de corrente**, que o fluido segue;
+- $u, v$ — componentes $x$ e $y$ da **velocidade** do fluido. Cuidado: aqui $u$ e $v$ **não** são a parte real e a imaginária de $w$ — essas são $\varphi$ e $\psi$;
+- $w'(z) = u - iv$ — a **velocidade complexa**: é o **conjugado** do vetor velocidade $u + iv$, e $|w'(z)| = \sqrt{u^2 + v^2}$ é a rapidez.
+
+</Caixa>
+
+O sinal de menos em $u - iv$ é o detalhe que a prova testa: para ler a velocidade, derive $w$ e **conjugue**. A conta vem de $w' = \varphi_x + i\psi_x$ (derivada de analítica na direção $x$), com $\varphi_x = u$ e $\psi_x = -v$.
+
+<Caixa tipo="exemplo">
+
+O escoamento num canto: $w = z^2$. Com $z = x + iy$,
+
+$$
+w = (x^2 - y^2) + i\,(2xy)
+\qquad\Longrightarrow\qquad
+\varphi = x^2 - y^2,
+\quad
+\psi = 2xy
+$$
+
+Cauchy-Riemann: $\varphi_x = 2x = \psi_y$ e $\varphi_y = -2y = -\psi_x$ ✔ As linhas de corrente $xy = $ constante são hipérboles, que contornam o canto formado pelos eixos.
+
+No ponto $z = 1 + i$: $w'(z) = 2z = 2 + 2i = u - iv$, então $u = 2$ e $v = -2$. Conferência pelo gradiente: $\nabla\varphi = (2x, -2y) = (2, -2)$ ✔ A rapidez é $|w'| = \sqrt{4 + 4} = 2\sqrt2 \approx 2{,}83$.
+
+O cilindro do 1º EE de 2026.2 é o mesmo roteiro: $w = U(z + R^2/z)$ dá $w' = U(1 - R^2/z^2)$, que tende a $U$ longe do cilindro e vale $2U$ no topo, $z = iR$.
 
 </Caixa>
 
@@ -2149,6 +2351,53 @@ O passo 4 é o mais subestimado: substituir $x=0$, $x=\pi/2$ ou $x=\pi$ costuma 
 <Caixa tipo="dica">
 
 Nos pontos de **salto**, a série não converge para $f$: converge para a **média dos limites laterais**. Na onda quadrada, em $x=0$ a série vale $0$, que é a média entre $-1$ e $1$ — e não $1$, apesar de $f(0)=1$ pela definição do enunciado. É o teorema de Dirichlet, da seção 22, e é a pergunta de gráfico que a prova costuma anexar ("faça os gráficos de $f$ e de sua série").
+
+</Caixa>
+
+### Fourier sem integrar: a série tirada da de Maclaurin
+
+**A ideia.** Algumas funções periódicas são a parte real (ou a imaginária) de uma função conhecida calculada em $z = re^{i\theta}$. Aí não se calcula integral nenhuma: escreve-se a série de Maclaurin da função conhecida, troca-se $z^n$ por $r^ne^{in\theta} = r^n(\cos n\theta + i\operatorname{sen} n\theta)$ e separa-se a parte real da imaginária. O que sai **já é** a série de Fourier, com os coeficientes prontos.
+
+<Formula rotulo="De Maclaurin para Fourier">
+
+$$
+g(z) = \sum_{n=0}^{\infty} c_n z^n,
+\quad c_n \in \mathbb{R}
+\qquad\Longrightarrow\qquad
+\begin{cases}
+\operatorname{Re} g(re^{i\theta}) = \displaystyle\sum_{n=0}^{\infty} c_n r^n\cos(n\theta)\\[10pt]
+\operatorname{Im} g(re^{i\theta}) = \displaystyle\sum_{n=1}^{\infty} c_n r^n\operatorname{sen}(n\theta)
+\end{cases}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $g$ — a função conhecida (exponencial, $1/(1-z)$, $\cos$…), com série de Maclaurin de coeficientes **reais** $c_n$;
+- $r$ — o raio, fixo, dentro do raio de convergência da série; $\theta$ — a variável da série de Fourier;
+- **parte real** → só cossenos, com $\tfrac{a_0}{2} = c_0$ e $a_n = c_n r^n$; **parte imaginária** → só senos, com $b_n = c_n r^n$;
+- a justificativa: a série converge **uniformemente** em $\theta$ (domine cada termo por $|c_n| r^n$), e série trigonométrica uniformemente convergente é a série de Fourier da sua soma.
+
+</Caixa>
+
+O passo que destrava é **reconhecer** a função. Pela fórmula de Euler, $e^{re^{i\theta}} = e^{r\cos\theta}\big[\cos(r\operatorname{sen}\theta) + i\operatorname{sen}(r\operatorname{sen}\theta)\big]$: aparecendo $e^{r\cos\theta}$ junto com $\cos(r\operatorname{sen}\theta)$ ou $\operatorname{sen}(r\operatorname{sen}\theta)$, é a exponencial complexa disfarçada. Foi o que caiu no 2º EE de 2026.2, com $f(\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = 1 + \sum_{n\ge1}\tfrac{r^n}{n!}\cos(n\theta)$.
+
+<Caixa tipo="exemplo">
+
+A parte **imaginária** da mesma exponencial, $f(\theta) = e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta)$. Com $c_n = 1/n!$:
+
+$$
+e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta) = \sum_{n=1}^{\infty}\frac{r^n}{n!}\operatorname{sen}(n\theta)
+$$
+
+Só senos, como tinha de ser: a função é ímpar em $\theta$. Conferência com números, $r = 1$ e $\theta = \pi/2$. À esquerda, $e^{0}\operatorname{sen}(1) = \operatorname{sen} 1 \approx 0{,}8415$. À direita, $\operatorname{sen}(n\pi/2)$ vale $1, 0, -1, 0, 1, \dots$:
+
+$$
+1 - \frac{1}{3!} + \frac{1}{5!} - \frac{1}{7!} + \cdots = 1 - 0{,}1667 + 0{,}0083 - 0{,}0002 \approx 0{,}8415\;\checkmark
+$$
+
+que é a própria série de Maclaurin de $\operatorname{sen} 1$.
 
 </Caixa>
 

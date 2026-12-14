@@ -1,8 +1,10 @@
 ---
 origem: "2024.2"
-tema: "Laurent · Singularidade essencial de e^(1/z²)"
-temaId: singularidade-essencial
-pontos: 2,0 pts
+assunto: classificacao-de-singularidades
+resumo: "e^(1/z²) em z = 0 e sua série de Laurent"
+metadados:
+  singularidade: essencial
+pontos: 2
 ---
 
 {/* **************************************************************************
@@ -78,17 +80,15 @@ $$
 
 Em consequência, $\displaystyle\oint_{|z|=r} e^{1/z^2}\,dz = 0$ para qualquer $r > 0$.
 
-<Caixa tipo="dica" rotulo="Sobre o gabarito">
+<Caixa tipo="dica" rotulo="Aqui os sinais não alternam">
 
-O gabarito da prova escreve a série com sinais **alternados**:
+Com o expoente positivo, todos os coeficientes da série são **positivos**, porque $e^w = \sum w^n/n!$ não alterna. A série com sinais alternados,
 
 $$
 1 - z^{-2} + \frac{1}{2!}z^{-4} - \frac{1}{3!}z^{-6} + \cdots
 $$
 
-Essa é a série de $e^{-1/z^2}$, não de $e^{+1/z^2}$. Com o expoente positivo, todos os coeficientes são **positivos**, porque $e^w = \sum w^n/n!$ não alterna.
-
-O que **não** muda é a resposta dos dois itens: a singularidade é essencial nos dois casos, e o resíduo é zero nos dois, porque a paridade dos expoentes é a mesma. Trata-se de lapso de sinal, sem efeito na classificação.
+é a de $e^{-1/z^2}$. Para ela a resposta dos dois itens seria a mesma — singularidade essencial e resíduo zero —, porque a paridade dos expoentes não muda.
 
 </Caixa>
 

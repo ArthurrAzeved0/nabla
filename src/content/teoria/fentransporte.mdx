@@ -107,6 +107,68 @@ Isso não é detalhe: é a condição de contorno que permite calcular tudo. Sem
 
 </Caixa>
 
+### Forças de corpo e de superfície
+
+**A ideia.** Toda força que age numa porção de fluido chega até ela de um de dois jeitos: **à distância**, atravessando o volume inteiro sem precisar encostar, ou **por contato**, empurrando ou arrastando a fronteira. A primeira família é a das forças de **corpo**; a segunda, a das forças de **superfície**. A classificação parece só vocabulário, mas é ela que organiza a cadeira: a estática é o equilíbrio entre o peso e a pressão, e a dinâmica acrescenta o cisalhamento.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $dV$ — volume de um elemento de fluido, em $\mathrm{m^3}$;
+- $dA$ — área de uma face desse elemento, em $\mathrm{m^2}$;
+- $\rho\,\vec g\,dV$ — **força de corpo** gravitacional (o peso do elemento), em $\mathrm{N}$;
+- $p\,dA$ — parcela **normal** da força de superfície, devida à pressão $p$, em $\mathrm{N}$;
+- $\tau\,dA$ — parcela **tangencial** da força de superfície, devida ao cisalhamento $\tau$, em $\mathrm{N}$.
+
+</Caixa>
+
+**Forças de corpo (ou de campo).** Agem sobre **cada partícula** do volume, através de um campo, e por isso são proporcionais ao **volume** (ou à massa):
+
+$$
+d\vec F_{corpo} = \rho\,\vec g\,dV
+$$
+
+O exemplo desta cadeira é o **peso**. Forças elétricas e magnéticas sobre um fluido carregado ou condutor também são de corpo.
+
+**Forças de superfície (ou de contato).** Agem sobre a **fronteira** do elemento, exercidas pelo fluido vizinho ou por uma parede, e por isso são proporcionais à **área**. Cada uma se decompõe em duas parcelas:
+
+$$
+dF_n = p\,dA \quad\text{(normal: a pressão)}
+\qquad\qquad
+dF_t = \tau\,dA \quad\text{(tangencial: o cisalhamento)}
+$$
+
+<Caixa tipo="dica" rotulo="Em repouso, sobram duas">
+
+Com o fluido **parado**, não há gradiente de velocidade, e pela lei de Newton da viscosidade, logo adiante, $\tau = 0$. Ficam só o **peso** (de corpo) e a **pressão** (de superfície). O equilíbrio entre essas duas é a estática dos fluidos inteira: é dele que sai a lei de Stevin. Em movimento, o cisalhamento volta, e é ele que gera a perda de carga.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — o cubo de água em equilíbrio">
+
+Imagine, dentro de um tanque de água parada, um cubo de água de $20\ \mathrm{cm}$ de aresta, com a face de cima a $1{,}0\ \mathrm{m}$ de profundidade. Com $\gamma = 10\,000\ \mathrm{N/m^3}$, verifique que as forças sobre ele se equilibram.
+
+**Força de corpo (peso):**
+
+$$
+G = \gamma\,V = 10\,000 \times (0{,}20)^3 = 10\,000 \times 0{,}008 = 80\ \mathrm{N}\ \text{(para baixo)}
+$$
+
+**Forças de superfície (pressão) nas faces horizontais**, cada uma com $A = 0{,}04\ \mathrm{m^2}$, usando a pressão efetiva $p = \gamma h$:
+
+$$
+F_{cima} = (10\,000 \times 1{,}0) \times 0{,}04 = 400\ \mathrm{N}\ \text{(para baixo)}
+$$
+
+$$
+F_{baixo} = (10\,000 \times 1{,}2) \times 0{,}04 = 480\ \mathrm{N}\ \text{(para cima)}
+$$
+
+A resultante das forças de superfície é $480 - 400 = 80\ \mathrm{N}$ para cima, exatamente o peso. Nas faces laterais, as pressões são iguais e opostas e se cancelam, e não há cisalhamento, porque a água está parada.
+
+**Repare no que a conta mostra:** a força de corpo cresce com o **volume** ($a^3$) e a de superfície com a **área** ($a^2$). Ainda assim elas se equilibram, porque a **diferença** de pressão entre as faces cresce com a aresta. Esse mesmo raciocínio, levado ao limite de um cubo infinitesimal, é a dedução da lei de Stevin.
+
+</Caixa>
+
 ### Tensão de cisalhamento
 
 A força que a placa faz no fluido se distribui pela área de contato. O que interessa é a força **por unidade de área**:
@@ -266,6 +328,103 @@ v_s = \frac{1}{\rho} = \frac{1}{830} = 1{,}20 \times 10^{-3}\ \mathrm{m^3/kg}
 $$
 
 Repare que $\gamma$ também sairia de $d \cdot \gamma_{\text{água}} = 0{,}83 \times 10\,000$ — dá o mesmo, e é um caminho mais curto.
+
+</Caixa>
+
+### A massa específica de um gás: $\rho = p\mathcal{M}/RT$
+
+**A ideia.** Num líquido, $\rho$ é um número de tabela. Num gás, não: aperte o gás e ele fica mais denso, aqueça e ele fica mais leve. Quem diz quanto vale $\rho$ é a **equação de estado** do gás ideal, e é ela que entra em toda questão com gás escoando, porque a vazão volumétrica de um gás sozinha não diz quanta **massa** está passando.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $p$ — pressão **absoluta** do gás, em $\mathrm{Pa}$ ($1\ \mathrm{atm} = 1{,}013 \times 10^5\ \mathrm{Pa}$);
+- $T$ — temperatura **absoluta**, em $\mathrm{K}$;
+- $\mathcal{M}$ — massa molar do gás, em $\mathrm{kg/mol}$ (a tabela dá em $\mathrm{g/mol}$: divida por $1000$);
+- $R = 8{,}314\ \mathrm{J/(mol \cdot K)}$ — constante **universal** dos gases, a mesma para todos;
+- $n = m/\mathcal{M}$ — número de mols;
+- $\dot m = \rho\,Q$ — vazão mássica, em $\mathrm{kg/s}$, com $Q$ a vazão volumétrica em $\mathrm{m^3/s}$.
+
+</Caixa>
+
+Partindo de $pV = nRT$ e trocando o número de mols por $n = m/\mathcal{M}$:
+
+$$
+p\,V = \frac{m}{\mathcal{M}}\,R\,T
+\qquad\Longrightarrow\qquad
+\boxed{\;\rho = \frac{m}{V} = \frac{p\,\mathcal{M}}{R\,T}\;}
+$$
+
+A fórmula conta a história inteira: $\rho$ **sobe** com a pressão e com a massa molar, e **cai** com a temperatura. Ar ($\mathcal{M} = 29\ \mathrm{g/mol}$) a $2\ \mathrm{atm}$ e $300\ \mathrm{K}$, por exemplo:
+
+$$
+\rho = \frac{2{,}026 \times 10^5 \times 0{,}029}{8{,}314 \times 300} = 2{,}36\ \mathrm{kg/m^3}
+$$
+
+o dobro do ar ambiente, como deveria ser a $2\ \mathrm{atm}$.
+
+<Caixa tipo="dica" rotulo="As três conversões que derrubam a conta">
+
+- **pressão absoluta**, nunca efetiva. Se o enunciado der pressão manométrica, some a atmosférica;
+- **kelvin**, nunca Celsius: $T = \theta + 273$;
+- **massa molar em kg/mol**: $28\ \mathrm{g/mol} = 0{,}028\ \mathrm{kg/mol}$. Esquecer essa divisão multiplica $\rho$ por mil.
+
+</Caixa>
+
+### Mistura de gases: a temperatura de saída
+
+**A ideia.** Duas correntes de gás entram num misturador e sai uma só. O que se conserva é a **massa**, não o volume: cada corrente está numa pressão e numa temperatura, logo com o seu $\rho$, e $Q_3 \ne Q_1 + Q_2$. Por isso a temperatura da mistura **não** é a média das temperaturas de entrada. Ela é o que a equação de estado devolve na saída, depois que a massa fecha.
+
+O roteiro tem sempre os mesmos quatro passos:
+
+$$
+\rho_1,\ \rho_2 = \frac{p\,\mathcal{M}}{R\,T}
+\;\to\;
+\dot m_3 = \rho_1 Q_1 + \rho_2 Q_2
+\;\to\;
+\rho_3 = \frac{\dot m_3}{Q_3}
+\;\to\;
+T_3 = \frac{p_3\,\mathcal{M}_3}{R\,\rho_3}
+$$
+
+O segundo passo é a continuidade em regime permanente com duas entradas e uma saída; os outros três são a equação de estado, usada na ida e na volta.
+
+<Caixa tipo="macete" rotulo="Vazões volumétricas de gases não se somam">
+
+Somar $Q_1 + Q_2$ só funciona quando as massas específicas são iguais, isto é, com **líquido** incompressível. Com gás, cada metro cúbico carrega uma massa diferente. Se o enunciado dá $Q_3$ diferente de $Q_1 + Q_2$, não é erro: é o aviso de que a mistura mudou de estado.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — nitrogênio de duas linhas num só duto">
+
+Duas linhas de nitrogênio ($\mathcal{M} = 28\ \mathrm{g/mol}$) entram num misturador em regime permanente: a ① a $5\ \mathrm{atm}$, $350\ \mathrm{K}$ e $Q_1 = 0{,}020\ \mathrm{m^3/s}$; a ② a $2\ \mathrm{atm}$, $500\ \mathrm{K}$ e $Q_2 = 0{,}030\ \mathrm{m^3/s}$. Na saída ③, a $3\ \mathrm{atm}$, mede-se $Q_3 = 0{,}054\ \mathrm{m^3/s}$. Qual a temperatura de saída?
+
+**As massas específicas de entrada:**
+
+$$
+\rho_1 = \frac{5{,}065 \times 10^5 \times 0{,}028}{8{,}314 \times 350} = \frac{14\,182}{2909{,}9} = 4{,}874\ \mathrm{kg/m^3}
+$$
+
+$$
+\rho_2 = \frac{2{,}026 \times 10^5 \times 0{,}028}{8{,}314 \times 500} = \frac{5672{,}8}{4157} = 1{,}365\ \mathrm{kg/m^3}
+$$
+
+**A massa que sai é a soma da que entra:**
+
+$$
+\dot m_3 = 4{,}874 \times 0{,}020 + 1{,}365 \times 0{,}030 = 0{,}0975 + 0{,}0409 = 0{,}1384\ \mathrm{kg/s}
+$$
+
+**A massa específica e a temperatura na saída:**
+
+$$
+\rho_3 = \frac{0{,}1384}{0{,}054} = 2{,}563\ \mathrm{kg/m^3}
+$$
+
+$$
+T_3 = \frac{3{,}039 \times 10^5 \times 0{,}028}{8{,}314 \times 2{,}563} = \frac{8509}{21{,}31} = 399\ \mathrm{K}
+$$
+
+**Conferência:** $T_3$ caiu entre as duas temperaturas de entrada, $350$ e $500\ \mathrm{K}$ ✔ E ficou mais perto de $350$, porque a linha ① traz **70 %** da massa ✔ Note que a média simples das temperaturas daria $425\ \mathrm{K}$, e a soma das vazões, $0{,}050\ \mathrm{m^3/s}$: nenhum dos dois atalhos vale.
 
 </Caixa>
 
@@ -1567,6 +1726,137 @@ h = \frac{12\,615}{126\,000} = 0{,}100\ \mathrm{m} = 10{,}0\ \mathrm{cm}
 $$
 
 **Note a estrutura:** continuidade → Bernoulli → manometria. É a espinha da questão de 2 pontos desta unidade, e as três seções anteriores entram todas.
+
+</Caixa>
+
+### O tubo de Pitot: a pressão de estagnação
+
+**A ideia.** Ponha um tubinho dentro do escoamento com a boca virada **contra** a corrente. O fluido que entra nele não tem para onde ir e **para**. Toda a carga cinética que ele trazia vira pressão, e a coluna no tubo sobe **acima** da coluna de um piezômetro comum, ligado rente à parede. A diferença entre as duas colunas é exatamente $v^2/2g$. É o velocímetro mais simples que existe, e é ele que mede a velocidade de um avião.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $p$ — pressão **estática**, a que um piezômetro rente à parede mede, em $\mathrm{Pa}$;
+- $p_0$ — pressão de **estagnação**, a da boca do Pitot, onde a velocidade é zero, em $\mathrm{Pa}$;
+- $\dfrac{\rho\,v^2}{2}$ — pressão **dinâmica**, em $\mathrm{Pa}$;
+- $\Delta p = p_0 - p$ — a diferença entre o Pitot e a tomada estática, em $\mathrm{Pa}$;
+- $\Delta h$ — desnível entre a coluna do Pitot e a do piezômetro, em $\mathrm{m}$;
+- $\rho$ — massa específica do fluido **que escoa**, em $\mathrm{kg/m^3}$;
+- $v$ — velocidade do escoamento no ponto onde está a boca do tubo, em $\mathrm{m/s}$.
+
+</Caixa>
+
+O ponto $0$, bem na boca do tubo, é um **ponto de estagnação**: ali $v_0 = 0$. Aplicando Bernoulli entre um ponto $1$ do escoamento livre, logo a montante, e o ponto $0$, na mesma cota:
+
+$$
+\frac{p}{\gamma} + \frac{v^2}{2g} = \frac{p_0}{\gamma}
+\qquad\Longrightarrow\qquad
+p_0 = p + \frac{\rho\,v^2}{2}
+$$
+
+A pressão de estagnação é a estática **mais** a dinâmica. Isolando a velocidade:
+
+$$
+\boxed{\;v = \sqrt{\frac{2\,(p_0 - p)}{\rho}} = \sqrt{\frac{2\,\Delta p}{\rho}}\;}
+$$
+
+E, quando as duas pressões são lidas como colunas do próprio fluido, $\Delta p = \gamma\,\Delta h$, e a fórmula vira a de Torricelli:
+
+$$
+v = \sqrt{2\,g\,\Delta h}
+$$
+
+<Figura>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Conduto horizontal com água escoando da esquerda para a direita. À esquerda, um piezômetro rente à parede superior mostra uma coluna de água. À direita, um tubo de Pitot com a boca voltada contra o escoamento, no eixo do conduto, mostra uma coluna mais alta. O desnível entre as duas colunas é delta h, igual a v ao quadrado sobre 2g">
+    {/* conduto */}
+    <rect x="20" y="120" width="400" height="60" fill="var(--accent)" opacity="0.22"/>
+    <path d="M20 120 L126 120 M134 120 L286 120 M294 120 L420 120 M20 180 L420 180" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>
+    <line x1="10" y1="150" x2="430" y2="150" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="8 3 2 3"/>
+    <line x1="28" y1="150" x2="70" y2="150" stroke="var(--ink-2)" stroke-width="2"/>
+    <polygon points="78,150 68,146 68,154" fill="var(--ink-2)"/>
+    <text x="30" y="143" font-size="11" font-style="italic" fill="var(--ink-2)">v</text>
+    <circle cx="200" cy="150" r="3" fill="var(--ink-2)"/>
+    <text x="196" y="170" font-size="11" fill="var(--ink-2)">1</text>
+    {/* piezômetro: água até 90, ar acima */}
+    <path d="M130 120 L130 30" fill="none" stroke="var(--ink-2)" stroke-width="7"/>
+    <path d="M130 121 L130 90" fill="none" stroke="var(--accent-soft)" stroke-width="4"/>
+    <path d="M130 121 L130 90" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="4"/>
+    <path d="M130 90 L130 30" fill="none" stroke="var(--surface-2)" stroke-width="4"/>
+    <line x1="124" y1="90" x2="136" y2="90" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="96" y="22" font-size="11" fill="var(--ink-2)">piezômetro</text>
+    {/* Pitot: boca no eixo, voltada para a esquerda; água até 60 */}
+    <path d="M250 150 L290 150 L290 30" fill="none" stroke="var(--ink-2)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M249 150 L290 150 L290 60" fill="none" stroke="var(--accent-soft)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M249 150 L290 150 L290 60" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M290 60 L290 30" fill="none" stroke="var(--surface-2)" stroke-width="4"/>
+    <line x1="284" y1="60" x2="296" y2="60" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="276" y="22" font-size="11" fill="var(--ink-2)">Pitot</text>
+    <circle cx="246" cy="150" r="3" fill="var(--warn)"/>
+    <text x="226" y="170" font-size="11" fill="var(--warn)">0</text>
+    {/* desnível */}
+    <line x1="136" y1="90" x2="352" y2="90" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="3 2"/>
+    <line x1="296" y1="60" x2="352" y2="60" stroke="var(--ink-3)" stroke-width="0.7" stroke-dasharray="3 2"/>
+    <line x1="340" y1="66" x2="340" y2="84" stroke="var(--ink-3)" stroke-width="1"/>
+    <polygon points="340,60 337,68 343,68" fill="var(--ink-3)"/>
+    <polygon points="340,90 337,82 343,82" fill="var(--ink-3)"/>
+    <text x="348" y="79" font-size="11" fill="var(--ink-3)">Δh = v²/2g</text>
+    <text x="150" y="108" font-size="10" fill="var(--ink-3)">p/γ</text>
+  </svg>
+  <figcaption>
+
+O piezômetro, rente à parede, sente só a pressão **estática**. O Pitot, com a boca no ponto de estagnação $0$, sente a estática **mais** a dinâmica. O desnível entre as duas colunas é a carga cinética do escoamento.
+
+  </figcaption>
+</Figura>
+
+<Caixa tipo="dica" rotulo="Com manômetro diferencial, o ρ da fórmula é o do fluido que escoa">
+
+Quando o Pitot e a tomada estática vão para os dois ramos de um manômetro em U, a equação manométrica dá $\Delta p = (\gamma_m - \gamma)\,h$, e a velocidade sai de $v = \sqrt{2\,\Delta p/\rho}$ com o $\rho$ do fluido **que escoa**, nunca o do manométrico.
+
+Por exemplo, ar ($\rho = 1{,}2\ \mathrm{kg/m^3}$, $\gamma = 12\ \mathrm{N/m^3}$) medido com um manômetro de água que acusa $h = 2{,}0\ \mathrm{cm}$, com $g = 10\ \mathrm{m/s^2}$:
+
+$$
+\Delta p = (10\,000 - 12) \times 0{,}020 \approx 200\ \mathrm{Pa}
+\qquad
+v = \sqrt{\frac{2 \times 200}{1{,}2}} \approx 18{,}3\ \mathrm{m/s}
+$$
+
+Com o $\rho$ da água no denominador, sairia $0{,}63\ \mathrm{m/s}$: quase trinta vezes menos.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Quem mede o quê">
+
+- tubo **rente à parede** (piezômetro, tomada estática): carga de **pressão**, $p/\gamma$;
+- tubo **virado contra** o escoamento (Pitot): carga de pressão **mais** carga cinética, $p/\gamma + v^2/2g$;
+- a **diferença** entre os dois: só a carga cinética, $v^2/2g$.
+
+Se a questão dá só a coluna do Pitot, falta a pressão estática, e ela tem de vir de outro instrumento, em geral de um manômetro ligado a outra seção do conduto.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a vazão medida com Pitot e piezômetro">
+
+Água escoa num conduto de $D = 10\ \mathrm{cm}$. No eixo, a coluna do Pitot fica $20\ \mathrm{cm}$ acima da coluna de um piezômetro na mesma seção. Com $g = 10\ \mathrm{m/s^2}$ e o diagrama de velocidades uniforme, qual a vazão?
+
+A diferença entre as colunas é a carga cinética:
+
+$$
+\frac{v^2}{2g} = \Delta h = 0{,}20\ \mathrm{m}
+\qquad\Longrightarrow\qquad
+v = \sqrt{2 \times 10 \times 0{,}20} = 2{,}0\ \mathrm{m/s}
+$$
+
+Com o diagrama uniforme, a velocidade do eixo é a média da seção:
+
+$$
+A = \frac{\pi D^2}{4} = \frac{\pi\,(0{,}10)^2}{4} = 7{,}854 \times 10^{-3}\ \mathrm{m^2}
+$$
+
+$$
+Q = v\,A = 2{,}0 \times 7{,}854 \times 10^{-3} = 1{,}57 \times 10^{-2}\ \mathrm{m^3/s} = 15{,}7\ \mathrm{L/s}
+$$
+
+**Repare na hipótese:** o Pitot mede a velocidade **num ponto**. Ela só vale como média da seção porque o enunciado diz que o diagrama é uniforme. Num perfil real, o eixo é onde a velocidade é **máxima**.
 
 </Caixa>
 
@@ -3064,6 +3354,126 @@ Repare que a **convecção** carrega $75\ \%$ da resistência total: é o ar ext
 
 </Caixa>
 
+### A equação geral da difusão de calor
+
+**A ideia.** Todas as fórmulas de condução da cadeira são casos particulares de **uma** equação, e ela é só uma contabilidade de energia num cubinho de material: o que **entra** por condução, menos o que **sai**, mais o que é **gerado** lá dentro, é o que fica **acumulado** e faz a temperatura do cubinho subir. Escrita para um cubinho infinitesimal, essa contabilidade vira uma equação diferencial em $x$, $y$, $z$ e $t$. A prova cobra a dedução e cobra o significado de cada termo.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $dV = dx\,dy\,dz$ — volume do elemento, em $\mathrm{m^3}$;
+- $q_x,\ q_y,\ q_z$ — taxas de calor que **entram** pelas três faces de trás do elemento, em $\mathrm{W}$;
+- $\dot q$ — geração de calor por unidade de volume, em $\mathrm{W/m^3}$;
+- $\rho$ — massa específica, em $\mathrm{kg/m^3}$;
+- $c_p$ — calor específico, em $\mathrm{J/(kg \cdot K)}$;
+- $\rho\,c_p\,\dfrac{\partial T}{\partial t}$ — taxa de **acúmulo** de energia por unidade de volume, em $\mathrm{W/m^3}$;
+- $k$ — condutividade térmica, em $\mathrm{W/(m \cdot K)}$;
+- $\alpha = \dfrac{k}{\rho\,c_p}$ — **difusividade térmica**, em $\mathrm{m^2/s}$.
+
+</Caixa>
+
+**Passo 1 — o balanço no elemento.**
+
+$$
+\dot E_{acumulada} = \dot E_{entra} - \dot E_{sai} + \dot E_{gerada}
+$$
+
+**Passo 2 — o que sai, por série de Taylor.** Pela face oposta a cada uma das de entrada sai a mesma taxa, corrigida pela variação ao longo daquela direção:
+
+$$
+q_{x+dx} = q_x + \frac{\partial q_x}{\partial x}\,dx
+\qquad
+q_{y+dy} = q_y + \frac{\partial q_y}{\partial y}\,dy
+\qquad
+q_{z+dz} = q_z + \frac{\partial q_z}{\partial z}\,dz
+$$
+
+Na subtração $\dot E_{entra} - \dot E_{sai}$, os $q_x$, $q_y$ e $q_z$ se cancelam e sobram só as variações, com sinal negativo.
+
+**Passo 3 — a geração e o acúmulo**, os dois proporcionais ao volume:
+
+$$
+\dot E_{gerada} = \dot q\,dV
+\qquad\qquad
+\dot E_{acumulada} = \rho\,c_p\,\frac{\partial T}{\partial t}\,dV
+$$
+
+**Passo 4 — a lei de Fourier em cada face.** Cada taxa usa a **área da face** que atravessa:
+
+$$
+q_x = -k\,(dy\,dz)\,\frac{\partial T}{\partial x}
+\qquad
+q_y = -k\,(dx\,dz)\,\frac{\partial T}{\partial y}
+\qquad
+q_z = -k\,(dx\,dy)\,\frac{\partial T}{\partial z}
+$$
+
+Com isso, todos os termos ficam multiplicados por $dV$. Dividindo por $dV$:
+
+$$
+\boxed{\;
+\frac{\partial}{\partial x}\!\left(k\,\frac{\partial T}{\partial x}\right)
++ \frac{\partial}{\partial y}\!\left(k\,\frac{\partial T}{\partial y}\right)
++ \frac{\partial}{\partial z}\!\left(k\,\frac{\partial T}{\partial z}\right)
++ \dot q
+= \rho\,c_p\,\frac{\partial T}{\partial t}
+\;}
+$$
+
+À esquerda, a condução **líquida** que entra e a geração; à direita, o acúmulo. Com $k$ **constante**, dividindo por $k$:
+
+$$
+\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} + \frac{\partial^2 T}{\partial z^2} + \frac{\dot q}{k}
+= \frac{1}{\alpha}\,\frac{\partial T}{\partial t}
+$$
+
+<Caixa tipo="dica" rotulo="O que a difusividade térmica mede">
+
+$\alpha = k/(\rho c_p)$ compara a capacidade de **conduzir** calor com a de **armazenar** calor. Metal tem $\alpha$ grande e responde rápido a uma mudança de temperatura; tijolo e madeira têm $\alpha$ pequeno e demoram. É o mesmo papel de $\nu$ na quantidade de movimento e de $D_{AB}$ na massa, e as três têm a unidade $\mathrm{m^2/s}$.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Os casos particulares, cortando termos">
+
+| condição | o que cai | o que sobra |
+|---|---|---|
+| regime permanente | o acúmulo | $\nabla^2 T + \dot q/k = 0$ |
+| sem geração | $\dot q$ | $\nabla^2 T = \dfrac{1}{\alpha}\,\dfrac{\partial T}{\partial t}$ |
+| permanente e sem geração | os dois | $\nabla^2 T = 0$ |
+| 1D, permanente, sem geração | tudo, menos $x$ | $d^2T/dx^2 = 0$ → perfil **linear** |
+| 1D, permanente, com geração | só o tempo | $d^2T/dx^2 = -\dot q/k$ → **parábola** |
+
+As duas últimas linhas são a parede plana das seções anteriores e a parede com geração, logo abaixo.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — a parede está esquentando ou esfriando?">
+
+Numa parede plana com $k = 2{,}0\ \mathrm{W/(m \cdot K)}$ e $\rho\,c_p = 2{,}0 \times 10^6\ \mathrm{J/(m^3 \cdot K)}$, num certo instante o perfil é $T(x) = 300 + 50x - 400x^2$, com $x$ em metros e $T$ em kelvin. Como varia a temperatura com o tempo **(a)** sem geração e **(b)** com $\dot q = 1600\ \mathrm{W/m^3}$?
+
+A condução é só em $x$, e a segunda derivada do perfil é constante:
+
+$$
+\frac{\partial^2 T}{\partial x^2} = -800\ \mathrm{K/m^2}
+$$
+
+**(a)** Sem geração, a equação geral fica $\rho c_p\,\partial T/\partial t = k\,\partial^2 T/\partial x^2$:
+
+$$
+\frac{\partial T}{\partial t} = \frac{2{,}0 \times (-800)}{2{,}0 \times 10^6} = -8{,}0 \times 10^{-4}\ \mathrm{K/s}
+$$
+
+A parede está **esfriando**, igualmente em todos os pontos: sai mais calor por condução do que entra.
+
+**(b)** Com geração:
+
+$$
+\frac{\partial T}{\partial t} = \frac{k\,\partial^2 T/\partial x^2 + \dot q}{\rho\,c_p} = \frac{-1600 + 1600}{2{,}0 \times 10^6} = 0
+$$
+
+A geração repõe exatamente o que a condução leva: a parede está em **regime permanente**, e o perfil parabólico é o de equilíbrio. É o caso que a próxima subseção resolve.
+
+</Caixa>
+
 ### A equação, e por que a parábola
 
 O balanço de energia num elemento de parede plana, em regime permanente (**sem acúmulo**) e com geração, é
@@ -3436,6 +3846,101 @@ $$
 Os dois fluxos difusivos são **iguais em módulo e opostos em sinal**: o que $A$ difunde para a direita, $B$ difunde para a esquerda. Se a conta não sair assim (e a concentração total for constante), há erro.
 
 Os fluxos **convectivos**, ao contrário, apontam os dois para o **mesmo** lado — o lado em que o fluido escoa.
+
+</Caixa>
+
+### Quando cada espécie tem a sua velocidade: a velocidade média da mistura
+
+**A ideia.** Até aqui a mistura inteira andava com uma velocidade só. Mas cada espécie pode ter a **sua**: num tubo, $A$ pode escoar a $2\ \mathrm{m/s}$ e $B$ a $3\ \mathrm{m/s}$. Para usar a fórmula do fluxo convectivo é preciso uma velocidade **da mistura**, e ela é uma **média ponderada** das velocidades das espécies, com a composição como peso. Há dois pesos possíveis, a quantidade de mols e a quantidade de massa, e por isso há duas velocidades médias.
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $v_i$ — velocidade da espécie $i$, em $\mathrm{m/s}$;
+- $C_i$ — concentração molar da espécie $i$, em $\mathrm{mol/m^3}$, e $C = \sum_i C_i$ a total;
+- $x_i = C_i / C$ — fração **molar** da espécie $i$;
+- $\rho_i = C_i\,\mathcal{M}_i$ — concentração mássica da espécie $i$, em $\mathrm{kg/m^3}$, com $\mathcal{M}_i$ em $\mathrm{kg/mol}$, e $\rho = \sum_i \rho_i$ a total;
+- $w_i = \rho_i / \rho$ — fração **mássica** da espécie $i$;
+- $v^*$ — velocidade média **molar** da mistura, em $\mathrm{m/s}$;
+- $v$ — velocidade média **mássica** da mistura, em $\mathrm{m/s}$.
+
+</Caixa>
+
+**Velocidade média molar**, ponderada pelos mols:
+
+$$
+\boxed{\;v^* = \frac{\sum_i C_i\,v_i}{C} = \sum_i x_i\,v_i\;}
+$$
+
+**Velocidade média mássica**, ponderada pela massa:
+
+$$
+\boxed{\;v = \frac{\sum_i \rho_i\,v_i}{\rho} = \sum_i w_i\,v_i\;}
+$$
+
+Com três componentes, é só escrever três parcelas: $v^* = x_A v_A + x_B v_B + x_C v_C$, e o mesmo com $w_i$. A ponderação não é arbitrária: $v^*$ é a velocidade que, multiplicada pela concentração total, devolve o fluxo molar total, $C\,v^* = \sum_i C_i v_i$. E $v$ faz o mesmo com o fluxo de massa, $\rho\,v = \sum_i \rho_i v_i$.
+
+<Caixa tipo="dica" rotulo="As duas só coincidem se as massas molares forem iguais">
+
+Se todas as espécies têm a mesma $\mathcal{M}$, as frações molar e mássica são iguais e $v^* = v$. Com uma espécie leve e outra pesada, as duas médias se afastam: a molar puxa para a espécie mais **numerosa**, a mássica para a mais **pesada**.
+
+</Caixa>
+
+<Caixa tipo="macete" rotulo="Qual velocidade vai no fluxo convectivo">
+
+Nas questões de fluxo em base molar desta cadeira, o convectivo de cada espécie usa a velocidade média **molar**:
+
+$$
+N''_A = C_A\,v^*
+\qquad
+N''_B = C_B\,v^*
+\qquad\text{com}\qquad
+N''_A + N''_B = C\,v^*
+$$
+
+Calcule $v^*$ com as frações **da seção pedida**: as frações mudam ao longo do tubo, e a velocidade média muda junto. Algumas provas usam a velocidade **de cada espécie**, $N''_i = C_i\,v_i$, por exemplo quando uma espécie está parada e o seu convectivo é zero. Escreva na resposta qual das duas convenções adotou.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — uma espécie pesada e lenta, outra leve e rápida">
+
+Uma mistura de $CO_2$ ($A$, $\mathcal{M}_A = 44\ \mathrm{g/mol}$) e $H_2$ ($B$, $\mathcal{M}_B = 2\ \mathrm{g/mol}$) tem $C = 100\ \mathrm{mol/m^3}$, com $x_A = 0{,}25$. O $CO_2$ anda a $2{,}0\ \mathrm{m/s}$ e o $H_2$ a $4{,}0\ \mathrm{m/s}$, no mesmo sentido. Ache as duas velocidades médias e os fluxos convectivos molares.
+
+**Velocidade média molar.** Com $x_B = 0{,}75$:
+
+$$
+v^* = 0{,}25 \times 2{,}0 + 0{,}75 \times 4{,}0 = 0{,}50 + 3{,}00 = 3{,}5\ \mathrm{m/s}
+$$
+
+**Velocidade média mássica.** Primeiro as concentrações mássicas, com $C_A = 25$ e $C_B = 75\ \mathrm{mol/m^3}$:
+
+$$
+\rho_A = 25 \times 0{,}044 = 1{,}10\ \mathrm{kg/m^3}
+\qquad
+\rho_B = 75 \times 0{,}002 = 0{,}15\ \mathrm{kg/m^3}
+\qquad
+\rho = 1{,}25\ \mathrm{kg/m^3}
+$$
+
+$$
+w_A = \frac{1{,}10}{1{,}25} = 0{,}88
+\qquad
+w_B = 0{,}12
+$$
+
+$$
+v = 0{,}88 \times 2{,}0 + 0{,}12 \times 4{,}0 = 1{,}76 + 0{,}48 = 2{,}24\ \mathrm{m/s}
+$$
+
+**Fluxos convectivos molares**, com $v^*$:
+
+$$
+N''_A = 25 \times 3{,}5 = 87{,}5
+\qquad
+N''_B = 75 \times 3{,}5 = 262{,}5
+\qquad [\mathrm{mol/(m^2 \cdot s)}]
+$$
+
+**Conferência:** $N''_A + N''_B = 350 = C\,v^*$ ✔ e também $C_A v_A + C_B v_B = 50 + 300 = 350$ ✔ O hidrogênio é **75 %** dos mols, e por isso a média molar fica perto da velocidade dele; mas é só **12 %** da massa, e por isso a média mássica fica perto da do $CO_2$.
 
 </Caixa>
 

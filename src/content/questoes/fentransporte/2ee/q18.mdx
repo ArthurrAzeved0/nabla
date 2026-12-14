@@ -1,8 +1,10 @@
 ---
 origem: "2023.1"
-tema: "Forno · Sete materiais em série e em paralelo"
-temaId: paredes-compostas
-pontos: 2,0 pts
+assunto: parede-composta
+resumo: "Forno com sete materiais em série e em paralelo"
+metadados:
+  tipo: calculo
+pontos: 2
 ---
 
 {/* **************************************************************************
@@ -106,20 +108,20 @@ R_F = 1
 R_G = 2
 $$
 
-Os dois paralelos:
+Os dois paralelos, cada ramo pesado pela fração $f_i$ da altura que ocupa ($f_B = f_D = 2/12$, $f_C = 8/12$, $f_F = f_G = 1/2$):
 
 $$
-R_{BCD} = \left(\frac{1}{0{,}5} + \frac{1}{2} + \frac{1}{0{,}333}\right)^{-1} = 0{,}182
+R_{BCD} = \left(\frac{2/12}{0{,}5} + \frac{8/12}{2} + \frac{2/12}{0{,}333}\right)^{-1} = 0{,}857
 \qquad
-R_{FG} = \left(\frac{1}{1} + \frac{1}{2}\right)^{-1} = 0{,}667
+R_{FG} = \left(\frac{1/2}{1} + \frac{1/2}{2}\right)^{-1} = 1{,}333
 $$
 
 $$
-R_t = R_A + R_{BCD} + R_E + R_{FG} = 0{,}3 + 0{,}182 + 1 + 0{,}667 = 2{,}149
+R_t = R_A + R_{BCD} + R_E + R_{FG} = 0{,}3 + 0{,}857 + 1 + 1{,}333 = 3{,}490
 $$
 
 $$
-q'' = \frac{\Delta T}{R_t} = \frac{1000 - 100}{2{,}149} \approx \mathbf{418{,}8\ W/m^2}
+q'' = \frac{\Delta T}{R_t} = \frac{1000 - 100}{3{,}490} \approx \mathbf{258\ W/m^2}
 $$
 </Gabarito>
 
@@ -172,53 +174,7 @@ As alturas ($2$, $8$, $2$ e $6$, $6\ \mathrm{cm}$) dizem **como a área se divid
 
 </Caixa>
 
-**Passo 3 — o primeiro paralelo, $B\,\|\,C\,\|\,D$.**
-
-$$
-\frac{1}{R_{BCD}} = \frac{1}{R_B} + \frac{1}{R_C} + \frac{1}{R_D} = \frac{1}{0{,}5} + \frac{1}{2} + \frac{1}{0{,}333} = 2 + 0{,}5 + 3 = 5{,}5
-$$
-
-$$
-R_{BCD} = \frac{1}{5{,}5} = 0{,}182\ \mathrm{(^\circ C\cdot m^2)/W}
-$$
-
-**Passo 4 — o segundo paralelo, $F\,\|\,G$.**
-
-$$
-\frac{1}{R_{FG}} = \frac{1}{1} + \frac{1}{2} = 1{,}5
-\qquad\Longrightarrow\qquad
-R_{FG} = 0{,}667\ \mathrm{(^\circ C\cdot m^2)/W}
-$$
-
-Confira os dois: $0{,}182 < 0{,}333$ (a menor do trio) ✔ e $0{,}667 < 1$ ✔ — em paralelo, o equivalente é sempre menor que a menor parcela.
-
-**Passo 5 — a série e o resultado.**
-
-$$
-R_t = R_A + R_{BCD} + R_E + R_{FG} = 0{,}3 + 0{,}182 + 1 + 0{,}667 = 2{,}149\ \mathrm{(^\circ C\cdot m^2)/W}
-$$
-
-$$
-q'' = \frac{\Delta T}{R_t} = \frac{1000 - 100}{2{,}149} = 418{,}8\ \mathrm{W/m^2}
-$$
-
-**Passo 6 — onde a temperatura cai.**
-
-| bloco | $R''$ | fração | $\Delta T\ [^\circ\mathrm{C}]$ |
-|---|---|---|---|
-| $A$ | $0{,}300$ | $14{,}0\ \%$ | $126$ |
-| $B\,\|\,C\,\|\,D$ | $0{,}182$ | $8{,}5\ \%$ | $76$ |
-| $E$ | $1{,}000$ | $46{,}5\ \%$ | $419$ |
-| $F\,\|\,G$ | $0{,}667$ | $31{,}0\ \%$ | $279$ |
-| **total** | $2{,}149$ | $100\ \%$ | $\mathbf{900}$ |
-
-O material $E$, sozinho, come quase metade dos $900\ ^\circ\mathrm{C}$ — é a maior resistência do conjunto, e é onde um projeto de forno investiria.
-
-<Caixa tipo="macete" rotulo="O paralelo do gabarito ignora as frações de área">
-
-Vale saber: combinar resistências **por unidade de área** em paralelo com $1/R_{eq} = \sum 1/R_i$, como acima, supõe implicitamente que **cada material ocupa a área toda** — o que não é o caso, já que eles dividem a altura.
-
-O tratamento rigoroso pondera cada ramo pela sua **fração de área**:
+**Passo 3 — por que o paralelo leva a fração de área.** $R'' = L/k$ é a resistência de **um metro quadrado** de material. Num paralelo, cada material ocupa só uma parte da área da parede — $B$, $C$ e $D$ dividem os $12\ \mathrm{cm}$ de altura em $2$, $8$ e $2\ \mathrm{cm}$. Por metro quadrado de parede, cada ramo conduz na proporção da área que ocupa:
 
 $$
 \frac{1}{R''_{eq}} = \sum \frac{f_i}{R''_i}
@@ -226,21 +182,49 @@ $$
 f_i = \frac{A_i}{A_{total}}
 $$
 
-Com $f_B = f_D = 2/12$, $f_C = 8/12$ e $f_F = f_G = 1/2$:
+**Passo 4 — o primeiro paralelo, $B\,\|\,C\,\|\,D$.**
 
 $$
-R''_{BCD} = 0{,}857
-\qquad
-R''_{FG} = 1{,}333
-\qquad
-R''_t = 3{,}491
-\qquad
-q'' = 258\ \mathrm{W/m^2}
+\frac{1}{R_{BCD}} = \frac{2/12}{0{,}5} + \frac{8/12}{2} + \frac{2/12}{0{,}333} = 0{,}333 + 0{,}333 + 0{,}5 = 1{,}167
+\qquad\Longrightarrow\qquad
+R_{BCD} = 0{,}857\ \mathrm{(^\circ C\cdot m^2)/W}
 $$
 
-**Na prova, siga o gabarito** — $418{,}8\ \mathrm{W/m^2}$ é a resposta cobrada. Mas saber que o número rigoroso é $258\ \mathrm{W/m^2}$ evita o susto de encontrar outro valor num livro e achar que errou.
+**Passo 5 — o segundo paralelo, $F\,\|\,G$.** Cada um ocupa metade da altura ($6\ \mathrm{cm}$ de $12$):
+
+$$
+\frac{1}{R_{FG}} = \frac{1/2}{1} + \frac{1/2}{2} = 0{,}75
+\qquad\Longrightarrow\qquad
+R_{FG} = 1{,}333\ \mathrm{(^\circ C\cdot m^2)/W}
+$$
+
+**Passo 6 — a série e o resultado.**
+
+$$
+R_t = R_A + R_{BCD} + R_E + R_{FG} = 0{,}3 + 0{,}857 + 1 + 1{,}333 = 3{,}490\ \mathrm{(^\circ C\cdot m^2)/W}
+$$
+
+$$
+q'' = \frac{\Delta T}{R_t} = \frac{1000 - 100}{3{,}490} = 258\ \mathrm{W/m^2}
+$$
+
+**Passo 7 — onde a temperatura cai.**
+
+| bloco | $R''$ | fração | $\Delta T\ [^\circ\mathrm{C}]$ |
+|---|---|---|---|
+| $A$ | $0{,}300$ | $8{,}6\ \%$ | $77$ |
+| $B\,\|\,C\,\|\,D$ | $0{,}857$ | $24{,}6\ \%$ | $221$ |
+| $E$ | $1{,}000$ | $28{,}6\ \%$ | $258$ |
+| $F\,\|\,G$ | $1{,}333$ | $38{,}2\ \%$ | $344$ |
+| **total** | $3{,}490$ | $100\ \%$ | $\mathbf{900}$ |
+
+O bloco $F\,\|\,G$ é o que mais segura o calor: mesmo em paralelo, os dois materiais são maus condutores e cada um só tem metade da área.
+
+<Caixa tipo="macete" rotulo="Paralelo por metro quadrado: não esqueça a fração">
+
+Somar $1/R''_i$ direto, sem a fração, é tratar cada material como se ocupasse a parede **inteira** — e o paralelo sai condutor demais. Aqui isso daria $R_t = 2{,}149$ e $q'' = 419\ \mathrm{W/m^2}$, $60\ \%$ acima do real. A conferência rápida: com as frações, o paralelo fica **entre** a menor e a maior resistência do grupo, e não abaixo da menor.
 
 </Caixa>
 
-**Conferência —** cada material com a espessura da **sua coluna** ✔ os dois paralelos menores que as suas menores parcelas ✔ a série soma direto ✔ as quedas de temperatura somam $900\ ^\circ\mathrm{C}$ ✔
+**Conferência —** cada material com a espessura da **sua coluna** ✔ cada ramo do paralelo pesado pela fração de altura que ocupa ✔ a série soma direto ✔ as quedas de temperatura somam $900\ ^\circ\mathrm{C}$ ✔
 </Passos>

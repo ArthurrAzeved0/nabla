@@ -4264,6 +4264,85 @@ ou seja, cerca de $927\ \mathrm{°C}$, e não $54\ \mathrm{°C}$.
 
 </Caixa>
 
+### Um feixe que bate de viés na parede
+
+**A ideia.** A mesma conta de momento vale para um **feixe** de moléculas, todas com a mesma velocidade, apontado contra uma parede. Duas coisas mudam em relação à caixa. Primeiro, não é preciso saber quanto tempo a molécula leva para voltar: o enunciado já dá **quantas moléculas chegam por segundo**. Segundo, o feixe pode chegar **inclinado**. No choque elástico, só a componente da velocidade **perpendicular** à parede inverte o sentido; a componente paralela passa intacta e não empurra a parede. Por isso só entra $v\cos\theta$, com $\theta$ medido a partir da **normal**.
+
+<Figura>
+  <svg viewBox="0 0 420 260" role="img" aria-label="Feixe de moléculas chegando a uma parede vertical com ângulo theta em relação à normal e saindo do outro lado da normal com o mesmo ângulo; a componente normal da velocidade inverte o sentido e a paralela não muda">
+    {/* parede */}
+    <line x1="300" y1="20" x2="300" y2="240" stroke="var(--ink-2)" stroke-width="2"/>
+    {/* normal */}
+    <line x1="150" y1="130" x2="300" y2="130" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="150" y="124" font-size="11" fill="var(--ink-3)">normal</text>
+    {/* feixe que chega */}
+    <line x1="177" y1="27" x2="300" y2="130" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="245,84 234.1,81.4 240.5,73.8" fill="var(--accent)"/>
+    <text x="174" y="52" font-size="13" font-style="italic" fill="var(--accent)">v</text>
+    {/* feixe que sai */}
+    <line x1="300" y1="130" x2="177" y2="233" stroke="var(--warn)" stroke-width="2"/>
+    <polygon points="245,176 255.9,173.4 249.5,165.8" fill="var(--warn)"/>
+    <text x="180" y="212" font-size="13" font-style="italic" fill="var(--warn)">v</text>
+    {/* ângulo */}
+    <path d="M 260 130 A 40 40 0 0 1 269.4 104.3" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="244" y="120" font-size="12" font-style="italic" fill="var(--ink-2)">θ</text>
+    <path d="M 260 130 A 40 40 0 0 0 269.4 155.7" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="244" y="150" font-size="12" font-style="italic" fill="var(--ink-2)">θ</text>
+    {/* legendas */}
+    <text x="310" y="104" font-size="11" fill="var(--ink-2)">normal à parede:</text>
+    <text x="310" y="120" font-size="11" font-style="italic" fill="var(--ink-2)">v cos θ → −v cos θ</text>
+    <text x="310" y="146" font-size="11" fill="var(--ink-2)">paralela à parede:</text>
+    <text x="310" y="162" font-size="11" font-style="italic" fill="var(--ink-2)">v sen θ não muda</text>
+  </svg>
+  <figcaption>
+
+O feixe chega a $\theta$ da normal e sai a $\theta$ do outro lado. Só a componente normal troca de sinal, e é ela que dá a força sobre a parede.
+
+  </figcaption>
+</Figura>
+
+Cada molécula muda seu momento normal de $+mv\cos\theta$ para $-mv\cos\theta$ e, pela terceira lei, entrega à parede $2mv\cos\theta$. Se chegam $\Delta N/\Delta t$ moléculas por segundo, a força média é o momento entregue por segundo, e a pressão é essa força dividida pela área atingida:
+
+$$
+\boxed{\;F = \frac{\Delta N}{\Delta t}\,2mv\cos\theta
+\qquad
+p = \frac{F}{A}\;}
+$$
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $F$ — força média do feixe sobre a parede, na direção da normal, em $\mathrm{N}$;
+- $\Delta N/\Delta t$ — **taxa** de moléculas que atingem a parede, em moléculas por segundo ($\mathrm{s^{-1}}$);
+- $m$ — massa de uma molécula, em $\mathrm{kg}$;
+- $v$ — velocidade de cada molécula, em $\mathrm{m/s}$;
+- $\theta$ — ângulo entre o feixe e a **normal** à parede ($\theta = 0$ é o choque de frente);
+- $A$ — área da parede atingida pelo feixe, em $\mathrm{m^2}$;
+- $p$ — pressão do feixe, em $\mathrm{Pa}$.
+
+</Caixa>
+
+<Caixa tipo="macete">
+
+**O ângulo é com a normal, e a massa é de uma molécula, em kg.** Se o enunciado der o ângulo com a **parede**, use o seno no lugar do cosseno. E a massa costuma vir em gramas ($3{,}3\times10^{-24}\ \mathrm{g}$ para o $\mathrm{H_2}$): divida por $1000$ antes de tudo, assim como a área em $\mathrm{cm^2}$ vira $\mathrm{m^2}$ dividindo por $10^4$.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — feixe de nitrogênio a 30° da normal">
+
+Um feixe de moléculas de $\mathrm{N_2}$ ($m = 4{,}65\times10^{-26}\ \mathrm{kg}$), todas a $600\ \mathrm{m/s}$, atinge $1{,}0\ \mathrm{cm^2}$ de uma parede a $30^\circ$ da normal, à taxa de $2{,}0\times10^{22}$ moléculas por segundo. Qual é a pressão?
+
+Momento entregue por molécula: $2mv\cos\theta = 2 \times 4{,}65\times10^{-26} \times 600 \times 0{,}866 \approx 4{,}83\times10^{-23}\ \mathrm{kg\cdot m/s}$. Vezes a taxa:
+
+$$
+F = 2{,}0\times10^{22} \times 4{,}83\times10^{-23} \approx 0{,}97\ \mathrm{N}
+\qquad
+p = \frac{0{,}97}{1{,}0\times10^{-4}} \approx 9{,}7\times10^{3}\ \mathrm{Pa}
+$$
+
+Com o feixe de frente ($\cos 0^\circ = 1$), a pressão seria $1{,}12\times10^{4}\ \mathrm{Pa}$: a inclinação só pode diminuí-la.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="ot-energia-cinetica" num="35" titulo="Energia cinética de translação e livre caminho médio">
@@ -4306,6 +4385,57 @@ $$
 $$
 
 O fator é $\tfrac{3}{2}$ **mesmo para gás diatômico**: a pergunta é sobre translação, e translação tem três direções em qualquer molécula. A rotação entra em $\Delta E_{int}$, não aqui. E não importa se a transformação foi isotérmica, adiabática ou qualquer outra: só os estados inicial e final contam.
+
+</Caixa>
+
+### Quem escapa na evaporação
+
+**A ideia.** Um líquido evapora porque, de vez em quando, uma molécula da superfície tem energia suficiente para vencer a atração das vizinhas e escapar. O calor de vaporização $L_V$ é justamente a energia que se gasta para arrancar **todas** as moléculas de uma massa de líquido. Dividindo $L_V$ pelo número de moléculas dessa massa, sai a energia $\varepsilon$ que **cada** molécula precisa levar para escapar. Comparar $\varepsilon$ com $\tfrac32 kT$ mostra que quem escapa é uma minoria muito mais energética que a média.
+
+Se $L_V$ vem por grama, o número de moléculas em um grama é $n = N_A/M$, com $M$ em $\mathrm{g/mol}$. Então
+
+$$
+\boxed{\;\varepsilon = \frac{L_V}{n} = \frac{L_V\,M}{N_A}
+\qquad
+\frac{\varepsilon}{K_{med}} = \frac{\varepsilon}{\tfrac32 kT}\;}
+$$
+
+<Caixa tipo="simbolos" rotulo="O que é cada símbolo">
+
+- $\varepsilon$ — energia média de **uma** molécula que escapa, em $\mathrm{J}$;
+- $L_V$ — calor de vaporização por unidade de massa, em $\mathrm{J/g}$ (ou $\mathrm{J/kg}$, com $M$ em $\mathrm{kg/mol}$);
+- $n$ — número de moléculas por grama de líquido, em $\mathrm{g^{-1}}$;
+- $M$ — massa molar, em $\mathrm{g/mol}$ ($18{,}0$ para a água);
+- $N_A$ — número de Avogadro, $6{,}02\times10^{23}\ \mathrm{mol^{-1}}$;
+- $K_{med} = \tfrac32 kT$ — energia cinética média de translação a $T$, em $\mathrm{J}$.
+
+</Caixa>
+
+A razão $\varepsilon/K_{med}$ dá perto de $10$ para a água à temperatura ambiente. Pela distribuição de Maxwell, da seção seguinte, só as moléculas da cauda das velocidades altas têm tanta energia. Como são justamente as mais energéticas que saem, a energia média das que ficam cai, e **a evaporação resfria o líquido**: é o suor secando na pele.
+
+<Caixa tipo="macete">
+
+**Caloria para joule antes de dividir.** Tabelas antigas dão $L_V$ da água como $539\ \mathrm{cal/g}$; multiplique por $4{,}186\ \mathrm{J/cal}$. Para conferir sem passar por moléculas, faça a conta por mol: $L_V M$ contra $\tfrac32 RT$ dá a mesma razão, porque $N_A k = R$.
+
+</Caixa>
+
+<Caixa tipo="exemplo" rotulo="Exemplo rápido — álcool evaporando a 20 °C">
+
+O etanol ($M = 46{,}0\ \mathrm{g/mol}$) tem $L_V = 879\ \mathrm{J/g}$. Qual é a energia média de uma molécula que escapa, e quantas vezes ela vale a energia cinética média a $20\ \mathrm{°C}$?
+
+$$
+\varepsilon = \frac{879 \times 46{,}0}{6{,}02\times10^{23}} \approx 6{,}72\times10^{-20}\ \mathrm{J}
+$$
+
+Com $T = 293\ \mathrm{K}$:
+
+$$
+K_{med} = \tfrac32 \times 1{,}38\times10^{-23} \times 293 \approx 6{,}07\times10^{-21}\ \mathrm{J}
+\qquad
+\frac{\varepsilon}{K_{med}} \approx 11{,}1
+$$
+
+Por mol, a conferência: $879 \times 46{,}0 \approx 4{,}04\times10^{4}\ \mathrm{J/mol}$ contra $\tfrac32 \times 8{,}31 \times 293 \approx 3{,}65\times10^{3}\ \mathrm{J/mol}$, de novo $11{,}1$.
 
 </Caixa>
 

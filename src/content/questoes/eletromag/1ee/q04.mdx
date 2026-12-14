@@ -1,8 +1,8 @@
 ---
 origem: "2025.2"
-tema: "Circuitos · Associação de resistores"
-temaId: circuitos-resistivos
-pontos: 2,5 pts
+assunto: associacao-de-resistores
+resumo: "Correntes e fem a partir da corrente num resistor"
+pontos: 2.5
 ---
 
 {/* **************************************************************************
@@ -18,10 +18,10 @@ pontos: 2,5 pts
      * Contato: arthur_azevedo05@hotmail.com                                  *
      ************************************************************************** */}
 
-No circuito resistivo da prova, os resistores são $R_1 = 2\ \Omega$, $R_2 = 4\ \Omega$, $R_3 = 2\ \Omega$, $R_4 = 6\ \Omega$, $R_5 = 4\ \Omega$ e $R_6 = 8\ \Omega$. $R_5$ e $R_6$ estão em série entre si, e esse ramo está em paralelo com $R_4$; esse conjunto está em paralelo também com $R_3$, tudo em série com $R_2$, e $R_2$ em paralelo com $R_3$ conecta-se a $R_1$ e à fonte $\varepsilon$. Sabendo que a corrente que passa por $R_6$ é $i_6 = 1{,}4\ \text{A}$, determine as correntes em todos os resistores e a f.e.m. $\varepsilon$ da fonte.
+No circuito da figura, a fonte $\varepsilon$ alimenta $R_1$, que chega a um nó de onde $R_3$ desce até o fio de baixo; desse nó, $R_2$ segue até um segundo nó, de onde $R_4$ desce até o fio de baixo; desse segundo nó, $R_5$ segue até $R_6$, que fecha no fio de baixo. Os resistores valem $R_1 = R_2 = R_3 = 2{,}0\ \Omega$, $R_4 = 16{,}0\ \Omega$, $R_5 = 8{,}0\ \Omega$ e $R_6 = 4{,}0\ \Omega$, e a corrente em $R_6$ é $i_6 = 1{,}4\ \text{A}$. Determine as correntes em todos os resistores e a f.e.m. $\varepsilon$ da fonte.
 
 <Circuito
-  alt="Circuito com fonte, R1 em série, R3 em derivação, R2, R4 em derivação e R5 com R6 em série"
+  alt="Circuito em escada: fonte, R1 em série, R3 em derivação, R2 em série, R4 em derivação, R5 em série e R6 fechando a última malha"
   itens={[
     { t: "V", de: [0, 3], para: [0, 0], rotulo: "ε" },
     { t: "fio", pts: [[0, 0], [1, 0]] },
@@ -35,53 +35,57 @@ No circuito resistivo da prova, os resistores são $R_1 = 2\ \Omega$, $R_2 = 4\ 
     { t: "fio", pts: [[5.4, 0], [6, 0]] },
     { t: "no", em: [6, 0] },
     { t: "R", de: [6, 0], para: [6, 3], rotulo: "R₄" },
-    { t: "fio", pts: [[6, 0], [7.4, 0]] },
-    { t: "R", de: [7.4, 0], para: [7.4, 1.4], rotulo: "R₅", abaixo: true },
-    { t: "R", de: [7.4, 1.4], para: [7.4, 3], rotulo: "R₆", abaixo: true },
-    { t: "fio", pts: [[0, 3], [7.4, 3]] },
+    { t: "fio", pts: [[6, 0], [6.6, 0]] },
+    { t: "R", de: [6.6, 0], para: [8.2, 0], rotulo: "R₅" },
+    { t: "fio", pts: [[8.2, 0], [8.8, 0]] },
+    { t: "R", de: [8.8, 0], para: [8.8, 3], rotulo: "R₆" },
+    { t: "corrente", de: [8.8, 0], para: [8.8, 3], rotulo: "i₆" },
+    { t: "fio", pts: [[0, 3], [8.8, 3]] },
     { t: "no", em: [3.2, 3] },
     { t: "no", em: [6, 3] },
   ]}
 >
 
-$R_5 + R_6$ em série; esse ramo em paralelo com $R_4$; o conjunto em série com $R_2$; e tudo em paralelo com $R_3$.
+$R_5$ e $R_6$ em série; esse ramo em paralelo com $R_4$; o conjunto em série com $R_2$; e tudo isso em paralelo com $R_3$, que fica em série com $R_1$ e a fonte.
 
 </Circuito>
 
 <Gabarito>
-$i_5 = i_6 = 1{,}4\ \text{A}$; $i_4 = 1{,}05\ \text{A}$; $i_2 = 2{,}45\ \text{A}$; $i_3 = 10{,}85\ \text{A}$; $i_1 = 13{,}3\ \text{A}$; $\varepsilon \approx 48{,}3\ \text{V}$.
+$i_5 = i_6 = 1{,}4\ \text{A}$; $i_4 = 1{,}05\ \text{A}$; $i_2 = 2{,}45\ \text{A}$; $i_3 = 10{,}85\ \text{A}$; $i_1 = 13{,}3\ \text{A}$; $\varepsilon = 48{,}3\ \text{V}$.
 </Gabarito>
 
 <Passos>
-**Passo 1 —** $R_5$ e $R_6$ estão em série, então a mesma corrente atravessa os dois: $i_5 = i_6 = 1{,}4\ \text{A}$. A tensão nesse ramo é
+**Passo 1 —** Comece pelo fim da escada, onde a corrente é conhecida. $R_5$ e $R_6$ estão em série, então $i_5 = i_6 = 1{,}4\ \text{A}$. A tensão nesse ramo é
 
 $$
-V_{56} = i_6\,(R_5 + R_6) = 1{,}4\,(4 + 8) = 16{,}8\ \text{V}
+V_{56} = i_6\,(R_5 + R_6) = 1{,}4\,(8{,}0 + 4{,}0) = 16{,}8\ \text{V}
 $$
 
-**Passo 2 —** $R_4$ está em paralelo com o ramo $R_5\!+\!R_6$, logo tem a mesma tensão:
+**Passo 2 —** $R_4$ liga o mesmo nó ao fio de baixo, então está em paralelo com o ramo $R_5\!+\!R_6$ e tem a mesma tensão:
 
 $$
-i_4 = \frac{V_{56}}{R_4} = \frac{16{,}8}{6} = 1{,}05\ \text{A}
+i_4 = \frac{V_{56}}{R_4} = \frac{16{,}8}{16{,}0} = 1{,}05\ \text{A}
 $$
 
-**Passo 3 —** A corrente que entra nesse paralelo vem de $R_2$ (nó de junção):
+**Passo 3 —** A corrente que chega a esse nó vem toda de $R_2$:
 
 $$
-i_2 = i_4 + i_6 = 1{,}05 + 1{,}4 = 2{,}45\ \text{A}
+i_2 = i_4 + i_5 = 1{,}05 + 1{,}4 = 2{,}45\ \text{A}
 $$
 
-**Passo 4 —** Tensão no bloco \{$R_2$ em série com o paralelo\}:
+**Passo 4 —** Tensão no nó de cima de $R_3$: a queda em $R_2$ mais a tensão do nó seguinte.
 
 $$
-V_{\text{bloco}} = i_2 R_2 + V_{56} = 2{,}45\cdot4 + 16{,}8 = 9{,}8 + 16{,}8 = 21{,}7\ \text{V}\ (\approx)
+V_3 = i_2 R_2 + V_{56} = 2{,}45\cdot2{,}0 + 16{,}8 = 4{,}9 + 16{,}8 = 21{,}7\ \text{V}
 $$
 
-Como $R_3$ está em paralelo com esse bloco, $V_3 = 21{,}7\ \text{V}$:
+$R_3$ liga esse nó ao fio de baixo, então
 
 $$
-i_3 = \frac{V_3}{R_3} = \frac{21{,}7}{2} = 10{,}85\ \text{A}
+i_3 = \frac{V_3}{R_3} = \frac{21{,}7}{2{,}0} = 10{,}85\ \text{A}
 $$
+
+$i_3$ sai bem maior que $i_2$ porque os dois ramos têm a mesma tensão de $21{,}7\ \text{V}$, mas $R_3 = 2{,}0\ \Omega$, enquanto o resto da escada, visto desse nó, equivale a $21{,}7/2{,}45 \approx 8{,}9\ \Omega$.
 
 **Passo 5 —** Pelo nó de entrada, a corrente total (que passa por $R_1$ e pela fonte) é
 
@@ -92,6 +96,6 @@ $$
 **Passo 6 —** Malha externa (Lei de Kirchhoff das tensões):
 
 $$
-\varepsilon = i_1 R_1 + V_3 = 13{,}3\cdot2 + 21{,}7 = 26{,}6 + 21{,}7 \approx \boxed{48{,}3\ \text{V}}
+\varepsilon = i_1 R_1 + V_3 = 13{,}3\cdot2{,}0 + 21{,}7 = 26{,}6 + 21{,}7 = \boxed{48{,}3\ \text{V}}
 $$
 </Passos>

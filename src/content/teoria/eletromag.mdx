@@ -622,6 +622,41 @@ Inserir um **dielétrico** (isolante) de constante $\kappa$ multiplica a capacit
 - Capacitor **desconectado** da bateria: $q$ constante → $V = q/C$ **cai**;
 - Capacitor **conectado** à bateria: $V$ constante → $q = CV$ **aumenta**.
 
+### Força entre as placas
+
+**A ideia.** As placas têm cargas opostas, então se **atraem**. A tentação é escrever $F = QE$ com o campo entre as placas, $E = \sigma/\epsilon_0$, mas isso conta o campo da própria placa, e nenhuma placa empurra a si mesma. Cada placa sente só o campo da **outra**, que é o de um plano infinito: $E_{\text{outra}} = \sigma/(2\epsilon_0)$, metade do campo total. Daí o fator $1/2$.
+
+<Formula rotulo="Força de atração entre as placas">
+
+$$
+F = Q\,\frac{\sigma}{2\epsilon_0} = \frac{Q^2}{2\epsilon_0 A}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $F$ — força de atração entre as placas (N);
+- $Q$ — módulo da carga em cada placa (C);
+- $\sigma = Q/A$ — densidade superficial de carga de cada placa (C/m²);
+- $A$ — área de cada placa (m²); $\epsilon_0 = 8{,}85\times10^{-12}\ \mathrm{C^2/(N\,m^2)}$.
+
+</Caixa>
+
+O mesmo resultado sai pela energia: com a carga fixa, $U = \dfrac{Q^2}{2C} = \dfrac{Q^2\,x}{2\epsilon_0 A}$ cresce em linha reta com a distância $x$ entre as placas, e a força é a derivada $F = dU/dx = Q^2/(2\epsilon_0 A)$. Repare que $F$ **não depende da distância**: com $Q$ fixo, o campo entre as placas não muda quando elas se afastam.
+
+<Caixa tipo="exemplo">
+
+Placas de $A = 200\ \mathrm{cm^2} = 0{,}020\ \mathrm{m^2}$ com $Q = 1{,}0\ \mu$C:
+
+$$
+F = \frac{Q^2}{2\epsilon_0 A} = \frac{(1{,}0\times10^{-6})^2}{2(8{,}85\times10^{-12})(0{,}020)} = \frac{1{,}0\times10^{-12}}{3{,}54\times10^{-13}} \approx 2{,}8\ \mathrm{N}
+$$
+
+Se uma das placas estiver presa a uma mola de $k = 100$ N/m, no equilíbrio $kx = F$ e a mola se distende $x = 2{,}8/100 = 2{,}8$ cm.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="em-corrente" num="06" titulo="Corrente e resistência elétrica">
@@ -701,6 +736,63 @@ $$
 
 Ligado a uma d.d.p. de 0,34 V, passa $i = V/R = 2$ A por ele.
 
+</Caixa>
+
+### Resistência por integração: quando a seção não é constante
+
+**A ideia.** $R = \rho L/A$ só vale quando a corrente atravessa uma seção **igual do começo ao fim**. Se a área por onde a corrente passa muda ao longo do caminho (um tronco de cone, ou a corrente que vaza **radialmente** num cabo coaxial), corte o resistor em fatias finas, perpendiculares à corrente. Cada fatia tem espessura $d\ell$ e área praticamente constante $A(\ell)$, então é um resistorzinho $dR$. As fatias estão **em série** (a mesma corrente passa por todas), e resistências em série se somam: a soma vira integral.
+
+<Formula rotulo="Resistência de uma peça com seção variável">
+
+$$
+dR = \rho\,\frac{d\ell}{A(\ell)} \qquad\Longrightarrow\qquad R = \int \rho\,\frac{d\ell}{A(\ell)}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $d\ell$ — espessura da fatia, medida **no sentido da corrente** (m);
+- $A(\ell)$ — área que a corrente atravessa naquela fatia (m²): é a área **perpendicular** à corrente;
+- $\rho$ — resistividade do material (Ω·m); se for uniforme, sai da integral;
+- $R$ — resistência total entre as duas faces por onde a corrente entra e sai (Ω).
+
+</Caixa>
+
+O trabalho todo está em escrever $A$ em função da variável de integração. Os três casos que caem:
+
+**Cilindro oco, corrente axial** (ao longo do eixo). A seção é o anel $A = \pi(b^2 - a^2)$, igual em todo o comprimento, então não precisa integrar:
+
+$$
+R = \frac{\rho L}{\pi(b^2 - a^2)}
+$$
+
+**Cabo coaxial, corrente radial** (vaza do condutor interno para o externo). A fatia é uma casca cilíndrica de raio $r$, espessura $dr$ e comprimento $L$, com área $A = 2\pi r L$. Então $dR = \rho\,dr/(2\pi r L)$ e
+
+$$
+R = \frac{\rho}{2\pi L}\int_{r_i}^{r_o}\frac{dr}{r} = \frac{\rho}{2\pi L}\ln\frac{r_o}{r_i}
+$$
+
+**Tronco de cone, corrente axial.** O raio cresce em linha reta, $r(x) = a + (b-a)\,x/L$, e a fatia é um disco de área $\pi r^2$. Trocando $dx = \dfrac{L}{b-a}\,dr$:
+
+$$
+R = \frac{\rho L}{\pi(b-a)}\int_a^b\frac{dr}{r^2} = \frac{\rho L}{\pi(b-a)}\left(\frac{1}{a} - \frac{1}{b}\right) = \frac{\rho L}{\pi a b}
+$$
+
+<Caixa tipo="exemplo">
+
+Um cabo coaxial de $L = 2{,}0$ m tem condutor interno de raio $r_i = 1{,}0$ mm e externo de raio $r_o = 3{,}0$ mm, separados por um isolante de $\rho = 1{,}0\times10^{8}\ \Omega$·m. A resistência à fuga radial é
+
+$$
+R = \frac{\rho}{2\pi L}\ln\frac{r_o}{r_i} = \frac{1{,}0\times10^{8}}{2\pi(2{,}0)}\ln 3 = \frac{1{,}0\times10^{8}}{12{,}57}\cdot1{,}099 \approx 8{,}7\times10^{6}\ \Omega
+$$
+
+Note que $R$ **diminui** com o comprimento: cabo mais longo oferece mais área lateral para a corrente vazar, o contrário do fio comum.
+
+</Caixa>
+
+<Caixa tipo="macete">
+Pergunte sempre "a corrente anda em que direção?". O $d\ell$ é nessa direção e a área é perpendicular a ela. O mesmo cilindro oco tem $R = \rho L/[\pi(b^2-a^2)]$ com corrente axial e $R = \rho\ln(b/a)/(2\pi L)$ com corrente radial.
 </Caixa>
 
 ### Potência elétrica
@@ -805,6 +897,91 @@ Fonte de $\varepsilon = 12$ V com $R_1 = 4\ \Omega$ e $R_2 = 2\ \Omega$ em séri
 
 <Caixa tipo="dica">
 Questões tipo "dado $i_6$, ache a fem" (1º EE 2025.2): trabalhe DE TRÁS PARA FRENTE. Ache a tensão no resistor conhecido, propague pelos paralelos (mesma tensão) e séries (mesma corrente) até chegar à fonte. É conta de padaria bem organizada — organize numa tabela $R$, $i$, $V$ por resistor.
+</Caixa>
+
+### Fonte real e máxima transferência de potência
+
+**A ideia.** Uma bateria de verdade não é só a fem $\varepsilon$: por dentro dela a corrente também atravessa material que resiste. Modela-se isso com uma **resistência interna** $r$ em série com uma fonte ideal. Consequência: quanto mais corrente a bateria entrega, mais tensão ela "perde por dentro", e a tensão nos terminais fica abaixo de $\varepsilon$. Ligando um resistor de carga $R$, a corrente é a de uma malha única com $R + r$.
+
+<Formula rotulo="Fonte real ligada a uma carga R">
+
+$$
+i = \frac{\varepsilon}{R + r} \qquad\qquad V_{\text{terminais}} = \varepsilon - r\,i \qquad\qquad P_R = R\,i^2 = \frac{\varepsilon^2 R}{(R + r)^2}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\varepsilon$ — fem da fonte (V): a tensão nos terminais quando ela **não** fornece corrente;
+- $r$ — resistência interna da fonte (Ω);
+- $R$ — resistência de carga ligada aos terminais (Ω);
+- $V_{\text{terminais}}$ — tensão que um voltímetro mede nos terminais com a carga ligada (V);
+- $P_R$ — potência entregue à carga (W).
+
+</Caixa>
+
+Qual $R$ tira mais potência da fonte? Se $R$ é muito pequeno, a corrente é grande mas a tensão em $R$ é quase zero; se $R$ é muito grande, a tensão é quase $\varepsilon$ mas a corrente é quase zero. O máximo fica no meio. Derivando $P_R$ em relação a $R$:
+
+$$
+\frac{dP_R}{dR} = \varepsilon^2\,\frac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = \varepsilon^2\,\frac{r - R}{(R + r)^3} = 0
+\quad\Longrightarrow\quad R = r
+$$
+
+<Formula rotulo="Máxima transferência de potência">
+
+$$
+R = r \qquad\Longrightarrow\qquad P_{\text{máx}} = \frac{\varepsilon^2}{4r}
+$$
+
+</Formula>
+
+<Caixa tipo="exemplo">
+
+Bateria de $\varepsilon = 12$ V e $r = 2{,}0\ \Omega$. Com $R = 2{,}0\ \Omega$: $i = 12/4 = 3{,}0$ A e $P_R = 2\cdot3^2 = 18$ W $= \varepsilon^2/(4r)$. Compare com os vizinhos: $R = 1{,}0\ \Omega$ dá $i = 4{,}0$ A e $P_R = 16$ W; $R = 4{,}0\ \Omega$ dá $i = 2{,}0$ A e $P_R = 16$ W. Os dois perdem para $R = r$. ✓
+
+</Caixa>
+
+<Caixa tipo="macete">
+Na máxima transferência a carga e a resistência interna dissipam a MESMA potência, então o rendimento é só 50%. Por isso "máxima potência" não é "máxima eficiência": a rede elétrica trabalha com $R \gg r$, e quem casa $R = r$ é antena e amplificador, onde o que importa é o sinal.
+</Caixa>
+
+### Duas fontes na mesma malha: a bateria que está sendo carregada
+
+**A ideia.** Quando duas baterias ficam **uma contra a outra** na malha, as fems se subtraem e a mais forte decide o sentido da corrente. Na mais fraca, a corrente entra pelo terminal **+** e sai pelo **−**, ou seja, atravessa a bateria **contra** a fem dela. Ali a carga perde energia em vez de ganhar: a bateria **absorve** potência, e é isso que significa "estar sendo carregada". Em qualquer fonte, olhe o sentido da corrente: sai pelo **+** → fornece; entra pelo **+** → absorve.
+
+<Formula rotulo="Malha com duas fems opostas">
+
+$$
+i = \frac{\varepsilon_1 - \varepsilon_2}{R_{\text{total}}} \;\;(\varepsilon_1 \gt \varepsilon_2) \qquad\qquad P_{\text{fornecida}} = \varepsilon_1 i \qquad\qquad P_{\text{absorvida}} = \varepsilon_2 i
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $\varepsilon_1$ — fem da bateria mais forte, que impõe o sentido da corrente (V);
+- $\varepsilon_2$ — fem da bateria mais fraca, ligada em oposição (V);
+- $R_{\text{total}}$ — soma de todas as resistências da malha, inclusive as internas (Ω);
+- $\varepsilon_1 i$ — potência que a bateria forte entrega ao circuito (W);
+- $\varepsilon_2 i$ — potência que a bateria fraca recebe e guarda como energia química (W).
+
+</Caixa>
+
+O balanço de energia fecha a conta: $\varepsilon_1 i = \varepsilon_2 i + R_{\text{total}}\,i^2$. O que a fonte forte entrega vai em parte para carregar a outra e em parte vira calor nos resistores. Se a corrente sair **negativa** na Lei das malhas, você só chutou o sentido errado: o módulo está certo e a corrente gira ao contrário.
+
+Com mais de uma malha (fontes em ramos paralelos), a ideia é a mesma: resolva por Kirchhoff, ache o sentido real da corrente em cada ramo com fonte, e veja se ela entra ou sai pelo **+**.
+
+<Caixa tipo="exemplo">
+
+Bateria de $\varepsilon_1 = 12$ V e bateria de $\varepsilon_2 = 9{,}0$ V em oposição, numa malha com $R_{\text{total}} = 3{,}0\ \Omega$:
+
+$$
+i = \frac{12 - 9{,}0}{3{,}0} = 1{,}0\ \mathrm{A}
+$$
+
+A de 12 V fornece $12\cdot1{,}0 = 12$ W; a de 9 V é carregada e absorve $9{,}0\cdot1{,}0 = 9{,}0$ W; os resistores dissipam $3{,}0\cdot1{,}0^2 = 3{,}0$ W. Confere: $12 = 9 + 3$. ✓
+
 </Caixa>
 
 ### Circuito RC
@@ -964,10 +1141,45 @@ $$
 
 </Caixa>
 
-O **efeito Hall** permite medir o sinal e a densidade dos portadores: o campo empurra portadores para um lado da fita, criando a tensão Hall $V_H = B i /(n e t)$.
-
 <Caixa tipo="macete">
 Regra da mão direita "tapa": dedos apontam $\vec v$, dobram para $\vec B$, o polegar (ou a palma empurrando) dá $\vec F$ para carga positiva. Para carga NEGATIVA, inverta o resultado. Treine com os símbolos ⊙ (saindo do papel) e ⊗ (entrando no papel) — as provas usam esses símbolos o tempo todo.
+</Caixa>
+
+### Efeito Hall
+
+**A ideia.** Numa fita condutora com corrente, dentro de um campo $\vec B$ perpendicular a ela, a força magnética $q\vec v_d\times\vec B$ empurra os portadores de carga para uma das bordas. Carga se acumula ali (e falta na borda oposta), e isso cria um campo elétrico **transversal** $E_H$ através da fita. O acúmulo para quando a força elétrica equilibra a magnética: $qE_H = qv_dB$. A d.d.p. entre as duas bordas é a **tensão Hall**.
+
+<Formula rotulo="Tensão Hall">
+
+$$
+E_H = v_d\,B \qquad\qquad V_H = E_H\,d = v_d\,B\,d \qquad\qquad V_H = \frac{i\,B}{n\,e\,t}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $V_H$ — tensão Hall, medida entre as duas bordas da fita (V);
+- $E_H$ — campo elétrico transversal que se forma no equilíbrio (V/m);
+- $v_d$ — velocidade de deriva dos portadores (m/s);
+- $B$ — campo magnético, perpendicular à fita (T);
+- $d$ — largura da fita, a distância entre as bordas onde se mede $V_H$ (m);
+- $n$ — portadores por volume (m⁻³); $t$ — espessura da fita (m). A última forma vem de trocar $v_d = i/(n e A)$ com $A = d\,t$.
+
+</Caixa>
+
+O **sinal** de $V_H$ diz o sinal dos portadores: elétrons e cargas positivas andando no sentido da corrente são desviados para a **mesma** borda, então a borda carregada fica negativa num caso e positiva no outro. Foi assim que se mostrou que, nos metais, quem anda são os elétrons.
+
+<Caixa tipo="exemplo">
+
+Fita de largura $d = 1{,}0$ cm com portadores em deriva a $v_d = 1{,}0\times10^{-4}$ m/s, num campo $B = 1{,}5$ T:
+
+$$
+V_H = v_d B d = (1{,}0\times10^{-4})(1{,}5)(0{,}010) = 1{,}5\times10^{-6}\ \mathrm{V} = 1{,}5\ \mu\mathrm{V}
+$$
+
+Microvolts: a deriva nos metais é lenta, e por isso sensores Hall usam semicondutores, com poucos portadores e $v_d$ bem maior.
+
 </Caixa>
 
 </Topico>
@@ -1073,6 +1285,41 @@ B = \frac{\mu_0 i}{2\pi a} = \frac{(4\pi\times10^{-7})(10)}{2\pi(0{,}05)} = \fra
 $$
 
 Atalho que agiliza a prova: $\mu_0/2\pi = 2\times10^{-7}$ em unidades do SI.
+
+</Caixa>
+
+### Campo no eixo de uma espira circular
+
+**A ideia.** O "centro de espira" acima é um caso particular. Num ponto do **eixo**, a uma distância $z$ do centro, todo pedacinho $d\vec s$ da espira está à mesma distância $r = \sqrt{R^2 + z^2}$ do ponto e é perpendicular à linha que os liga, então cada um gera $dB = \dfrac{\mu_0 i\,ds}{4\pi r^2}$. Esses $d\vec B$ apontam inclinados; as componentes **perpendiculares** ao eixo vêm de pedacinhos diametralmente opostos e se cancelam aos pares, e só sobra a componente **ao longo do eixo**, $dB\cos\alpha$ com $\cos\alpha = R/r$. Somando $ds$ na volta toda ($2\pi R$):
+
+<Formula rotulo="Campo no eixo de uma espira (N voltas)">
+
+$$
+B(z) = \frac{\mu_0\, N i\, R^2}{2\left(R^2 + z^2\right)^{3/2}}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $B(z)$ — módulo do campo num ponto do eixo (T), apontando ao longo do eixo pela regra da mão direita (dedos na corrente, polegar dá $\vec B$);
+- $N$ — número de voltas do enrolamento (cada volta soma o mesmo campo);
+- $i$ — corrente (A); $R$ — raio da espira (m);
+- $z$ — distância do centro da espira ao ponto, medida sobre o eixo (m).
+
+</Caixa>
+
+Dois limites conferem a fórmula. Em $z = 0$ ela vira $\mu_0 N i/(2R)$, o campo no centro. Para $z \gg R$, $B \approx \dfrac{\mu_0 N i R^2}{2z^3} = \dfrac{\mu_0\,\mu}{2\pi z^3}$, com $\mu = N i\,\pi R^2$ o momento de dipolo: de longe, a espira é um **dipolo magnético**, e o campo cai com $1/z^3$, como o do dipolo elétrico.
+
+<Caixa tipo="exemplo">
+
+Espira de uma volta, $R = 5{,}0$ cm, com $i = 2{,}0$ A. No centro, $B = \mu_0 i/(2R) = (4\pi\times10^{-7})(2{,}0)/(0{,}10) \approx 25\ \mu$T. No eixo, a $z = 5{,}0$ cm:
+
+$$
+B = \frac{(4\pi\times10^{-7})(2{,}0)(0{,}050)^2}{2\left[(0{,}050)^2 + (0{,}050)^2\right]^{3/2}} = \frac{6{,}28\times10^{-9}}{2(3{,}54\times10^{-4})} \approx 8{,}9\ \mu\mathrm{T}
+$$
+
+Afastar-se um raio pelo eixo já derruba o campo para cerca de um terço ($1/2\sqrt2 \approx 0{,}35$) do valor no centro.
 
 </Caixa>
 

@@ -1,8 +1,8 @@
 ---
 origem: "2023.2"
-tema: "Harmônicas · Reconstruir f(z) a partir da parte real"
-temaId: conjugada-harmonica
-pontos: 2,5 pts
+assunto: funcoes-harmonicas
+resumo: "Reconstruir f(z) a partir da parte real"
+pontos: 2.5
 ---
 
 {/* **************************************************************************
@@ -24,14 +24,14 @@ Dada $u(x,y) = 1 - 9xy^2 + 4y^2 + 3x^3 - 4x^2 + x$,
 
 **b)** calcule $f'(z)$;
 
-**c)** encontre a função $f(z)$ sabendo que $f(i) = -i$.
+**c)** encontre a função $f(z)$ sabendo que $f(i) = 5 - i$.
 
 <Gabarito>
 **a)** $u_{xx} + u_{yy} = (18x-8) + (-18x+8) = 0$: $u$ é harmônica em todo o plano, logo é parte real de uma analítica.
 
 **b)** $f'(z) = (9x^2 - 9y^2 - 8x + 1) + i(18xy - 8y) = 9z^2 - 8z + 1$
 
-**c)** O item **não tem solução como está** — o próprio gabarito da prova diz isso. Com $v = 9x^2y - 3y^3 - 8xy + y + C$, vale $f(i) = 5 + i(C-2)$, e nenhum $C$ real faz isso valer $-i$. Com a condição corrigida $f(i) = 5 - i$, sai $C = 1$ e
+**c)** Com $v = 9x^2y - 3y^3 - 8xy + y + C$, vale $f(i) = 5 + i(C-2)$; impondo $f(i) = 5 - i$, sai $C = 1$ e
 
 $$
 f(z) = 3z^3 - 4z^2 + z + 1 + i
@@ -97,7 +97,7 @@ $$
 
 Equivalentemente, $f(z) = 3z^3 - 4z^2 + z + 1 + iC$ — o $1$ vem de $u(0,0) = 1$ e não é ajustável.
 
-**Passo 4 — impor $f(i) = -i$, e ver que não fecha.** Em $z = i$ vale $x=0$ e $y=1$:
+**Passo 4 — impor a condição $f(i) = 5 - i$.** Em $z = i$ vale $x=0$ e $y=1$:
 
 $$
 \operatorname{Re} f(i) = u(0,1) = 1 - 0 + 4 + 0 - 0 + 0 = 5
@@ -111,9 +111,7 @@ $$
 f(i) = 5 + i\,(C-2)
 $$
 
-A condição pede $f(i) = -i$, isto é, parte real **zero**. Mas a parte real de $f(i)$ já está decidida por $u$: vale $5$, e nenhuma constante imaginária muda isso. **O item, como impresso, não tem solução.**
-
-**Passo 5 — a correção que o gabarito indica.** Trocando a condição por $f(i) = 5 - i$, que é compatível com a $u$ dada:
+A parte real já bate com a condição ($5$), como tinha de bater: ela vem de $u$, que está dada. Resta a parte imaginária:
 
 $$
 C - 2 = -1 \qquad\Longrightarrow\qquad C = 1
@@ -125,13 +123,13 @@ $$
 
 **Conferência —** $f(i) = 3(-i) - 4(-1) + i + 1 + i = -3i + 4 + i + 1 + i = 5 - i$ ✔ E as duas equações de Cauchy-Riemann fecham com o par $(u,v)$ do passo 3 ✔
 
-<Caixa tipo="dica" rotulo="Sobre o gabarito">
+<Caixa tipo="dica" rotulo="Por que a condição só fixa a parte imaginária">
 
-A inconsistência **está reconhecida no gabarito da prova**: depois de chegar a $f(i) = 5 + i(C-2)$, o professor escreve *"Não tem solução!"* e anota ao lado *"poderia ser $f(i) = 5-i \Rightarrow C = 1$"*.
+A condição $f(z_0) = w_0$ impõe **duas** equações reais, mas com $u$ já fixada só resta **uma** constante real livre — a imaginária, $C$. A parte real de $f$ em qualquer ponto já está determinada por $u$: aqui, $\operatorname{Re} f(i) = u(0,1) = 5$.
 
-O motivo é estrutural, e vale entender: a condição $f(z_0) = w_0$ impõe **duas** equações reais, mas com $u$ já fixada só resta **uma** constante real livre — a imaginária. A parte real de $f$ em qualquer ponto já está determinada por $u$. Então uma condição desse tipo só é compatível se a parte real dela coincidir com $u(z_0)$.
+Por isso, ao resolver um item desses, **confira primeiro a parte real** do valor dado contra $u(z_0)$; ela tem de coincidir. Depois, a parte imaginária decide $C$.
 
-Na prova, o que vale ponto são os passos 1 a 3. Chegar ao passo 4 e **dizer que não fecha, com o motivo**, vale mais que forçar um número.
+Na prova, o que mais vale ponto são os passos 1 a 3; o passo 4 é uma conta de uma linha quando o $v$ está certo.
 
 </Caixa>
 </Passos>
