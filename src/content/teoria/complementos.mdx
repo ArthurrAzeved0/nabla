@@ -2354,6 +2354,53 @@ Nos pontos de **salto**, a série não converge para $f$: converge para a **méd
 
 </Caixa>
 
+### Fourier sem integrar: a série tirada da de Maclaurin
+
+**A ideia.** Algumas funções periódicas são a parte real (ou a imaginária) de uma função conhecida calculada em $z = re^{i\theta}$. Aí não se calcula integral nenhuma: escreve-se a série de Maclaurin da função conhecida, troca-se $z^n$ por $r^ne^{in\theta} = r^n(\cos n\theta + i\operatorname{sen} n\theta)$ e separa-se a parte real da imaginária. O que sai **já é** a série de Fourier, com os coeficientes prontos.
+
+<Formula rotulo="De Maclaurin para Fourier">
+
+$$
+g(z) = \sum_{n=0}^{\infty} c_n z^n,
+\quad c_n \in \mathbb{R}
+\qquad\Longrightarrow\qquad
+\begin{cases}
+\operatorname{Re} g(re^{i\theta}) = \displaystyle\sum_{n=0}^{\infty} c_n r^n\cos(n\theta)\\[10pt]
+\operatorname{Im} g(re^{i\theta}) = \displaystyle\sum_{n=1}^{\infty} c_n r^n\operatorname{sen}(n\theta)
+\end{cases}
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $g$ — a função conhecida (exponencial, $1/(1-z)$, $\cos$…), com série de Maclaurin de coeficientes **reais** $c_n$;
+- $r$ — o raio, fixo, dentro do raio de convergência da série; $\theta$ — a variável da série de Fourier;
+- **parte real** → só cossenos, com $\tfrac{a_0}{2} = c_0$ e $a_n = c_n r^n$; **parte imaginária** → só senos, com $b_n = c_n r^n$;
+- a justificativa: a série converge **uniformemente** em $\theta$ (domine cada termo por $|c_n| r^n$), e série trigonométrica uniformemente convergente é a série de Fourier da sua soma.
+
+</Caixa>
+
+O passo que destrava é **reconhecer** a função. Pela fórmula de Euler, $e^{re^{i\theta}} = e^{r\cos\theta}\big[\cos(r\operatorname{sen}\theta) + i\operatorname{sen}(r\operatorname{sen}\theta)\big]$: aparecendo $e^{r\cos\theta}$ junto com $\cos(r\operatorname{sen}\theta)$ ou $\operatorname{sen}(r\operatorname{sen}\theta)$, é a exponencial complexa disfarçada. Foi o que caiu no 2º EE de 2026.2, com $f(\theta) = e^{r\cos\theta}\cos(r\operatorname{sen}\theta) = 1 + \sum_{n\ge1}\tfrac{r^n}{n!}\cos(n\theta)$.
+
+<Caixa tipo="exemplo">
+
+A parte **imaginária** da mesma exponencial, $f(\theta) = e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta)$. Com $c_n = 1/n!$:
+
+$$
+e^{r\cos\theta}\operatorname{sen}(r\operatorname{sen}\theta) = \sum_{n=1}^{\infty}\frac{r^n}{n!}\operatorname{sen}(n\theta)
+$$
+
+Só senos, como tinha de ser: a função é ímpar em $\theta$. Conferência com números, $r = 1$ e $\theta = \pi/2$. À esquerda, $e^{0}\operatorname{sen}(1) = \operatorname{sen} 1 \approx 0{,}8415$. À direita, $\operatorname{sen}(n\pi/2)$ vale $1, 0, -1, 0, 1, \dots$:
+
+$$
+1 - \frac{1}{3!} + \frac{1}{5!} - \frac{1}{7!} + \cdots = 1 - 0{,}1667 + 0{,}0083 - 0{,}0002 \approx 0{,}8415\;\checkmark
+$$
+
+que é a própria série de Maclaurin de $\operatorname{sen} 1$.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="cm-fourier-complexa" num="21" titulo="Forma complexa da série de Fourier">
