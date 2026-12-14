@@ -83,6 +83,59 @@ Um complexo é um **par ordenado** $(x, y)$, e é por isso que ele se desenha co
 
 Essa última leitura é a que resolve questão de região: $|z - z_0| = r$ é a **circunferência** de centro $z_0$ e raio $r$, $|z - z_0| < r$ é o disco aberto, e $|z - i| = 1/2$ — que aparece literalmente na integral 4 do 1º EE de 2025.2 — é a circunferência de centro $i$ e raio $\tfrac12$.
 
+### ℂ como espaço vetorial real: o isomorfismo com ℝ²
+
+**A ideia.** Desenhar $z = x + iy$ como o ponto $(x, y)$ não é só uma figura: é uma correspondência exata entre $\mathbb{C}$ e $\mathbb{R}^2$ que **respeita as contas lineares**. Somar dois complexos é somar os dois vetores, e multiplicar um complexo por um número **real** é esticar o vetor. Por isso, como espaço vetorial sobre $\mathbb{R}$, os dois conjuntos são "o mesmo" — isomorfos —, com a base $\{1, i\}$ fazendo o papel de $\{(1,0), (0,1)\}$.
+
+<Formula rotulo="O isomorfismo ℝ-linear">
+
+$$
+T : \mathbb{C} \to \mathbb{R}^2,
+\qquad
+T(x + iy) = (x, y)
+$$
+
+$$
+T(z_1 + z_2) = T(z_1) + T(z_2),
+\qquad
+T(\alpha z) = \alpha\,T(z)\quad (\alpha \in \mathbb{R})
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $T$ — a aplicação que lê a parte real e a imaginária e as põe num par ordenado;
+- **$\mathbb{R}$-linear** — preserva soma e produto por escalar **real**. É a palavra que a prova cobra: o escalar é real, não complexo;
+- **isomorfismo** — linear e **bijetora**: todo par $(x, y)$ vem de exatamente um $z$, e $T^{-1}(x, y) = x + iy$;
+- $\{1, i\}$ — base de $\mathbb{C}$ sobre $\mathbb{R}$; por isso $\dim_{\mathbb{R}}\mathbb{C} = 2$.
+
+</Caixa>
+
+O que o isomorfismo **não** carrega é o produto de dois complexos: $\mathbb{R}^2$ não tem produto de vetores que dê vetor. É essa operação a mais que faz de $\mathbb{C}$ um corpo. Vista em $\mathbb{R}^2$, multiplicar por $w = a + ib$ é uma transformação linear com matriz
+
+$$
+\begin{pmatrix} a & -b\\ b & a \end{pmatrix}
+$$
+
+— uma rotação pelo argumento de $w$ seguida de uma dilatação por $|w|$.
+
+<Caixa tipo="exemplo">
+
+Com $z_1 = 1 + 2i$, $z_2 = 3 - i$ e $\alpha = 2$:
+
+$$
+T(2z_1 + z_2) = T(2 + 4i + 3 - i) = T(5 + 3i) = (5, 3)
+$$
+
+$$
+2\,T(z_1) + T(z_2) = 2(1, 2) + (3, -1) = (2, 4) + (3, -1) = (5, 3)\;\checkmark
+$$
+
+E o produto por $i$ ($a = 0$, $b = 1$): a matriz $\begin{pmatrix} 0 & -1\\ 1 & 0\end{pmatrix}$ leva $(1, 2)$ em $(-2, 1)$, que é $T(i(1 + 2i)) = T(i - 2)$ ✔ — o giro de $90°$.
+
+</Caixa>
+
 ### As quatro operações
 
 Soma e produto saem de tratar $i$ como uma letra qualquer e trocar $i^2$ por $-1$:
