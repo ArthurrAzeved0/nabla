@@ -218,6 +218,54 @@ $|z|$ é **sempre real e não negativo** — se aparecer $i$ no seu módulo, a c
 
 </Caixa>
 
+### Por que não existe "2i < 3i"
+
+**A ideia.** Em $\mathbb{R}$, a desigualdade $a < b$ conversa com as contas: somar o mesmo número aos dois lados mantém a desigualdade, e multiplicar por um positivo também. Em $\mathbb{C}$ **não existe nenhuma** ordem com essas duas regras — não é que ninguém a escolheu, é que qualquer tentativa leva a $0 < 1$ e $1 < 0$ ao mesmo tempo. Por isso $2i < 3i$ não é falso nem verdadeiro: é uma frase sem sentido.
+
+<Formula rotulo="O que uma ordem compatível com as operações exige">
+
+$$
+a < b \;\Longrightarrow\; a + c < b + c,
+\qquad\qquad
+a < b \text{ e } c > 0 \;\Longrightarrow\; ac < bc
+$$
+
+$$
+\text{e, para todo } z \ne 0, \text{ exatamente uma das duas: } z > 0 \text{ ou } z < 0
+$$
+
+</Formula>
+
+<Caixa tipo="simbolos">
+
+- $<$ — uma relação de ordem **total**: dois números diferentes sempre se comparam;
+- **compatível com as operações** — as duas regras de cima. São elas que permitem "passar para o outro lado" e "multiplicar a desigualdade";
+- **corpo ordenado** — corpo com uma ordem assim. $\mathbb{R}$ e $\mathbb{Q}$ são; $\mathbb{C}$ não é.
+
+</Caixa>
+
+O argumento cabe em duas linhas. Numa ordem dessas, **todo quadrado não nulo é positivo**: se $z > 0$, $z\cdot z > 0$; se $z < 0$, então $-z > 0$ e $z^2 = (-z)(-z) > 0$. Aplicado a $1$ e a $i$:
+
+$$
+1 = 1^2 > 0
+\qquad\text{e}\qquad
+-1 = i^2 > 0
+\qquad\Longrightarrow\qquad
+0 = 1 + (-1) > 0
+$$
+
+um absurdo. O $i$ não cabe em lugar nenhum da reta.
+
+<Caixa tipo="exemplo">
+
+Tente forçar $i > 0$. Multiplicando $i > 0$ por $i$ (que seria positivo): $i\cdot i > 0\cdot i$, isto é, $-1 > 0$. Somando $1$ aos dois lados: $0 > 1$. Mas, com $-1 > 0$, também $(-1)(-1) = 1 > 0$. Então $1 > 0$ e $0 > 1$ — contradição.
+
+Tente $i < 0$. Então $-i > 0$, e $(-i)(-i) = i^2 = -1 > 0$: a mesma contradição de antes.
+
+O que **se compara** são números reais tirados dos complexos: $|2i| = 2 < 3 = |3i|$, ou $\operatorname{Im}(2i) = 2 < 3 = \operatorname{Im}(3i)$. Escrever $|2i| < |3i|$ está certo; $2i < 3i$, não.
+
+</Caixa>
+
 </Topico>
 
 <Topico id="cm-polar" num="02" titulo="Forma polar, fórmula de Euler, De Moivre e raízes">
