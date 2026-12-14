@@ -87,7 +87,7 @@ const { cadeira, prova, ids, totalCadeira, facetas = [] } = Astro.props;
 
   {
     facetas.length > 0 && (
-      <div class="facetas" role="group" aria-label="Filtrar por assunto, período e tipo">
+      <div class="facetas" role="group" aria-label="Filtrar por assunto e período">
         {facetas.map((f) => (
           <label class="faceta">
             <span class="rot-f">{f.rotulo}</span>

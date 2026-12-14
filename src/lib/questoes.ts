@@ -178,11 +178,10 @@ export function facetasDe(lista: InfoQuestao[], voc: Vocabulario | undefined): F
         .concat(nPer.has(SEM_DATA) ? [{ id: SEM_DATA, rotulo: "Sem data", n: nPer.get(SEM_DATA)! }] : []),
     });
 
-  for (const [chave, f] of Object.entries(voc?.metadados ?? {})) {
-    const n = conta((q) => q.metadados[chave] ?? []);
-    const opcoes = f.valores.filter((v) => n.has(v.id)).map((v) => ({ ...v, n: n.get(v.id)! }));
-    if (opcoes.length) out.push({ chave, rotulo: f.rotulo, opcoes });
-  }
+  /* Os METADADOS (amortecimento, coordenadas…) NÃO viram filtro, de
+     propósito: cada um vale para uma fatia das questões, e um seletor de
+     "amortecimento" na página inteira do 2º EE de Circuitos só polui. Eles
+     continuam no frontmatter e no data-f-* do <article>, para um uso futuro. */
   return out;
 }
 

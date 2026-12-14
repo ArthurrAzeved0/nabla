@@ -14,8 +14,8 @@
 /* Questões de uma avaliação. Uma rota por prova: URL própria, então dá para
    compartilhar e favoritar "as questões do 2º EE de Cálculo 3".
 
-   O painel filtra por status, assunto, período e pelas facetas que o
-   vocabulário da cadeira declarar; o filtro vai para a URL (?assunto=…),
+   O painel filtra por status, assunto e período (os metadados das questões
+   ficam de fora do filtro, por ora); o filtro vai para a URL (?assunto=…),
    então um filtro também se compartilha. */
 import { getCollection, type CollectionEntry } from "astro:content";
 import Base from "~/layouts/Base.astro";
