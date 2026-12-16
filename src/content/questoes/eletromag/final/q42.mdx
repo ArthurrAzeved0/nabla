@@ -1,0 +1,77 @@
+---
+origem: "2026.1"
+assunto: impedancia-e-fase
+resumo: "Gerador de 60 Hz: corrente no resistor, impedância do RLC e ressonância"
+pontos: 2.5
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q42.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Um gerador de corrente alternada fornece uma força eletromotriz senoidal de amplitude $10\ \text{V}$, na frequência padrão da rede, $60\ \text{Hz}$:
+
+$$
+v(t) = V_M\,\text{sen}(\omega t).
+$$
+
+Determine:
+
+(a) a função temporal da corrente $i(t)$ que atravessa um resistor de $100\ \Omega$ ligado ao gerador;
+
+(b) a impedância e a frequência de ressonância, se agora o circuito é formado pelo resistor de $100\ \Omega$ em série com um capacitor de $10\ \mu\text{F}$ e um indutor de $15\ \text{mH}$;
+
+(c) se o circuito RLC do item (b) é mais capacitivo ou mais indutivo. Justifique.
+
+<Gabarito>
+(a) $i(t) = 0{,}1\,\text{sen}(120\pi t)\ \text{A}$  ·  (b) $Z \approx 278\ \Omega$; $\omega_0 \approx 2{,}58\times10^{3}\ \text{rad/s}$ ($f_0 \approx 411\ \text{Hz}$)  ·  (c) mais **capacitivo**, porque $X_C \approx 265\ \Omega \gt X_L \approx 5{,}7\ \Omega$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** A frequência angular da rede é
+
+$$
+\omega = 2\pi f = 2\pi(60) = 120\pi \approx 377\ \text{rad/s},
+$$
+
+e a tensão do gerador fica $v(t) = 10\,\text{sen}(120\pi t)$.
+
+**Passo 2 —** Num resistor puro, corrente e tensão estão em fase, e a lei de Ohm vale a cada instante:
+
+$$
+i(t) = \frac{v(t)}{R} = \frac{10\,\text{sen}(120\pi t)}{100} \;\Rightarrow\; \boxed{i(t) = 0{,}1\,\text{sen}(120\pi t)\ \ (\text{A})}
+$$
+
+**Passo 3 —** Reatâncias na frequência da rede:
+
+$$
+X_C = \frac{1}{\omega C} = \frac{1}{(120\pi)(10\times10^{-6})} \approx 265\ \Omega
+\qquad
+X_L = \omega L = (120\pi)(15\times10^{-3}) \approx 5{,}65\ \Omega
+$$
+
+**Passo 4 —** Impedância do RLC série:
+
+$$
+Z = \sqrt{R^2 + (X_L - X_C)^2} = \sqrt{100^2 + (5{,}65 - 265{,}3)^2} \approx \boxed{278\ \Omega}
+$$
+
+**Passo 5 —** Na ressonância $X_L = X_C$, o que dá
+
+$$
+\omega_0 = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{(15\times10^{-3})(10\times10^{-6})}} \approx \boxed{2{,}58\times10^{3}\ \text{rad/s}}
+\qquad
+f_0 = \frac{\omega_0}{2\pi} \approx \boxed{411\ \text{Hz}}
+$$
+
+**Passo 6 —** Em $60\ \text{Hz}$, $X_C \approx 265\ \Omega$ é muito maior que $X_L \approx 5{,}7\ \Omega$, então a reatância total $X_L - X_C$ é negativa e o circuito é **mais capacitivo**: a corrente fica adiantada em relação à tensão, de $\varphi = \arctan\!\big(\tfrac{X_C - X_L}{R}\big) \approx 69^\circ$. Outro jeito de ver: $60\ \text{Hz}$ está bem abaixo de $f_0 \approx 411\ \text{Hz}$, e abaixo da ressonância o capacitor domina.
+</Passos>
