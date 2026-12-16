@@ -1,0 +1,96 @@
+---
+origem: "2026.2"
+assunto: movimento-de-projetil
+resumo: "Trajetória y(x) dada e dois instantes: o módulo de v₀"
+metadados:
+  resposta: numerica
+pontos: 3
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q39.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Uma bola é chutada obliquamente, no instante $t_0 = 0$, com velocidade inicial $v_0$, no ponto $A$ de uma elevação. Ela descreve a trajetória da figura, passando pelo ponto $B$, o mais alto da trajetória, no instante $t = 0{,}8\ \mathrm{s}$, e atinge o solo horizontal no ponto $C$ no instante $t = 2\ \mathrm{s}$. Desprezando a resistência do ar, adotando $g = 10\ \mathrm{m/s^2}$ e sabendo que a equação da trajetória da bola, de $A$ até $C$, é
+
+$$
+y = -0{,}2\,x^2 + 1{,}6\,x + 4\quad(\text{em metros}),
+$$
+
+determine o módulo de $v_0$.
+
+<Figura>
+  <svg viewBox="0 0 340 240" role="img" aria-label="Bola chutada do ponto A, no alto de uma elevação, passa pelo ponto mais alto B e cai no solo em C">
+    <polygon points="20,120 40,120 40,218.0 299.20000000000005,218.0 299.20000000000005,200 232,200 184,188.0 136,168.0 88,144.0 52.0,126.0" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1.2"/>
+    <line x1="40" y1="200" x2="320" y2="200" stroke="var(--ink-3)" stroke-width="1.2"/>
+    <polygon points="326,200 317,196 317,204" fill="var(--ink-3)"/>
+    <text x="300" y="216" font-size="10" fill="var(--ink-3)">x (m)</text>
+    <line x1="40" y1="200" x2="40" y2="22" stroke="var(--ink-3)" stroke-width="1.2"/>
+    <polygon points="40,16 36,25 44,25" fill="var(--ink-3)"/>
+    <text x="46" y="24" font-size="10" fill="var(--ink-3)">y (m)</text>
+    <text x="30" y="214" font-size="10" fill="var(--ink-3)">0</text>
+    <polyline points="40.0,120.0 44.8,113.8 49.6,107.8 54.4,102.2 59.2,97.0 64.0,92.0 68.8,87.4 73.6,83.0 78.4,79.0 83.2,75.4 88.0,72.0 92.8,69.0 97.6,66.2 102.4,63.8 107.2,61.8 112.0,60.0 116.8,58.6 121.6,57.4 126.4,56.6 131.2,56.2 136.0,56.0 140.8,56.2 145.6,56.6 150.4,57.4 155.2,58.6 160.0,60.0 164.8,61.8 169.6,63.8 174.4,66.2 179.2,69.0 184.0,72.0 188.8,75.4 193.6,79.0 198.4,83.0 203.2,87.4 208.0,92.0 212.8,97.0 217.6,102.2 222.4,107.8 227.2,113.8 232.0,120.0 236.8,126.6 241.6,133.4 246.4,140.6 251.2,148.2 256.0,156.0 260.8,164.2 265.6,172.6 270.4,181.4 275.2,190.6 280.0,200.0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <line x1="40" y1="120" x2="64" y2="88" stroke="var(--warn)" stroke-width="2"/>
+    <polygon points="70,80 67.2,90.4 60.8,85.6" fill="var(--warn)"/>
+    <text x="74" y="98" font-size="11" fill="var(--warn)">v<tspan font-size="8" dy="3">0</tspan></text>
+    <circle cx="40" cy="120" r="3.5" fill="var(--ink-2)"/>
+    <text x="48" y="134" font-size="11" fill="var(--ink-2)" font-weight="bold">A</text>
+    <circle cx="136" cy="56.0" r="3.5" fill="var(--ink-2)"/>
+    <text x="136" y="47.0" font-size="11" fill="var(--ink-2)" font-weight="bold" text-anchor="middle">B</text>
+    <circle cx="280" cy="200" r="3.5" fill="var(--ink-2)"/>
+    <text x="286" y="192" font-size="11" fill="var(--ink-2)" font-weight="bold">C</text>
+    <line x1="300" y1="40" x2="300" y2="70" stroke="var(--ink-3)" stroke-width="1.5"/>
+    <polygon points="300,76 296,67 304,67" fill="var(--ink-3)"/>
+    <text x="308" y="62" font-size="11" fill="var(--ink-3)">g</text>
+  </svg>
+  <figcaption>
+
+$A$ está no eixo $y$ ($x = 0$, $y = 4\ \mathrm{m}$); $B$ é o vértice da parábola e $C$, a raiz positiva.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+$v_0 = \sqrt{89} \approx 9{,}43\ \mathrm{m/s}$ ($v_{0x} = 5\ \mathrm{m/s}$, $v_{0y} = 8\ \mathrm{m/s}$).
+</Gabarito>
+
+<Passos>
+**Passo 1 — onde fica $B$.** O ponto mais alto é o vértice da parábola, onde $dy/dx = 0$:
+
+$$
+\frac{dy}{dx} = -0{,}4\,x + 1{,}6 = 0 \;\Rightarrow\; x_B = 4\ \mathrm{m}
+$$
+
+**Passo 2 — a componente horizontal.** Sem resistência do ar, $v_x$ é constante, e a bola sai de $x = 0$ em $t = 0$ e chega a $x_B = 4\ \mathrm{m}$ em $t = 0{,}8\ \mathrm{s}$:
+
+$$
+v_{0x} = \frac{x_B}{t_B} = \frac{4}{0{,}8} = 5\ \mathrm{m/s}
+$$
+
+Confira com $C$: $y = 0$ dá $x^2 - 8x - 20 = 0$, ou seja $x_C = 10\ \mathrm{m}$, e $10/5 = 2\ \mathrm{s}$. Bate com o instante dado.
+
+**Passo 3 — a componente vertical.** No ponto mais alto $v_y = 0$, e $v_y = v_{0y} - g\,t$:
+
+$$
+0 = v_{0y} - 10(0{,}8) \;\Rightarrow\; v_{0y} = 8\ \mathrm{m/s}
+$$
+
+Outro caminho, só pela equação: em $A$ a inclinação da trajetória é a da velocidade, $\left.\dfrac{dy}{dx}\right|_{x=0} = 1{,}6 = \dfrac{v_{0y}}{v_{0x}}$, então $v_{0y} = 1{,}6 \times 5 = 8\ \mathrm{m/s}$.
+
+**Passo 4 — o módulo.**
+
+$$
+v_0 = \sqrt{v_{0x}^2 + v_{0y}^2} = \sqrt{5^2 + 8^2} = \sqrt{89} \approx \boxed{9{,}43\ \mathrm{m/s}}
+$$
+
+**Conferência pelo coeficiente de $x^2$.** A trajetória de um projétil é $y = y_0 + \dfrac{v_{0y}}{v_{0x}}\,x - \dfrac{g}{2v_{0x}^2}\,x^2$. Com $g = 10$ e $v_{0x} = 5$, o coeficiente é $-\dfrac{10}{2\cdot 25} = -0{,}2$, o mesmo da equação dada.
+</Passos>
