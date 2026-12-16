@@ -1,0 +1,113 @@
+---
+origem: "2026.1"
+assunto: lei-de-ampere
+resumo: "Três fios nos vértices de um triângulo: direção e módulo de B no ponto médio"
+metadados:
+  simetria: cilindrica
+pontos: 2.5
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q41.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Três fios muito longos e paralelos são mantidos esticados e afastados por espaçadores isolantes em forma de triângulo equilátero de lado $L = 20\ \text{cm}$. Na vista frontal, os fios $A$ e $B$ ficam nos vértices da base e o fio $C$ no vértice de cima. A corrente em cada fio é $i = 1{,}0\ \text{A}$: **entrando** no plano da folha ($\otimes$) nos fios $A$ e $B$ e **saindo** ($\odot$) no fio $C$. O ponto $P$ fica no meio do segmento $AB$.
+
+(a) Desenhe a linha, a direção e o sentido do campo magnético gerado em $P$ pela corrente do fio $C$.
+
+(b) Calcule a intensidade do campo magnético em $P$ devido à corrente do fio $A$.
+
+Dado: $\mu_0 = 4\pi\times10^{-7}\ \text{T·m/A}$.
+
+<Figura>
+  <svg viewBox="0 0 300 200" role="img" aria-label="Vista frontal: triângulo equilátero com fios A e B na base, correntes entrando, e fio C no topo, corrente saindo; P no meio da base">
+    <polygon points="70,170 230,170 150,31.4" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/>
+    <circle cx="70" cy="170" r="9" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.8"/>
+    <line x1="64" y1="164" x2="76" y2="176" stroke="var(--warn)" stroke-width="1.8"/>
+    <line x1="76" y1="164" x2="64" y2="176" stroke="var(--warn)" stroke-width="1.8"/>
+    <circle cx="230" cy="170" r="9" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.8"/>
+    <line x1="224" y1="164" x2="236" y2="176" stroke="var(--warn)" stroke-width="1.8"/>
+    <line x1="236" y1="164" x2="224" y2="176" stroke="var(--warn)" stroke-width="1.8"/>
+    <circle cx="150" cy="31.4" r="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
+    <circle cx="150" cy="31.4" r="2.6" fill="var(--accent)"/>
+    <text x="52" y="190" font-size="13" fill="var(--warn)" font-weight="bold">A</text>
+    <text x="240" y="190" font-size="13" fill="var(--warn)" font-weight="bold">B</text>
+    <text x="166" y="28" font-size="13" fill="var(--accent)" font-weight="bold">C</text>
+    <circle cx="150" cy="170" r="3.5" fill="var(--ink-2)"/>
+    <text x="150" y="190" font-size="12" fill="var(--ink-2)" text-anchor="middle" font-weight="bold">P</text>
+    <text x="96" y="94" font-size="11" fill="var(--ink-3)" text-anchor="end">L = 20 cm</text>
+    <text x="26" y="150" font-size="10" fill="var(--ink-3)">i = 1,0 A</text>
+  </svg>
+  <figcaption>
+
+Vista frontal. $\otimes$: corrente entrando na folha; $\odot$: saindo. $P$ está a $L/2$ de $A$ e de $B$, e a $L\sqrt3/2$ de $C$.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+(a) Em $P$, $\vec B_C$ é tangente à circunferência centrada em $C$ que passa por $P$, paralelo a $AB$ e apontando **de $A$ para $B$** (para a direita)  ·  (b) $B_A = \dfrac{\mu_0 i}{\pi L} = 2{,}0\times10^{-6}\ \text{T} = 2{,}0\ \mu\text{T}$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** O campo de um fio retilíneo longo tem linhas circulares centradas no fio, num plano perpendicular a ele. O vetor $\vec B$ é tangente à circunferência, e o sentido vem da regra da mão direita: polegar no sentido da corrente, os dedos dão o sentido de giro.
+
+**Passo 2 —** Fio $C$, corrente saindo da folha ($\odot$): as linhas giram no sentido **anti-horário**. A linha que passa por $P$ é a circunferência de centro $C$ e raio $CP = L\sqrt3/2$. Como $P$ está bem abaixo de $C$, no ponto mais baixo dessa circunferência, a tangente é horizontal e, no giro anti-horário, aponta para a **direita**, de $A$ para $B$.
+
+<Figura>
+  <svg viewBox="0 -24 320 290" role="img" aria-label="Linhas de campo: circunferência anti-horária em torno de C passando por P, com B_C para a direita em P; circunferência horária em torno de A passando por P, com B_A para baixo em P">
+    <circle cx="160" cy="96" r="104" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <circle cx="100" cy="200" r="60" fill="none" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <polygon points="100,200 220,200 160,96" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/>
+    <polygon points="160,-8 170,-13 170,-3" fill="var(--accent)"/>
+    <polygon points="100,140 110,135 110,145" fill="var(--warn)" transform="rotate(180 105 140)"/>
+    <circle cx="100" cy="200" r="7" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.6"/>
+    <line x1="95" y1="195" x2="105" y2="205" stroke="var(--warn)" stroke-width="1.6"/>
+    <line x1="105" y1="195" x2="95" y2="205" stroke="var(--warn)" stroke-width="1.6"/>
+    <circle cx="220" cy="200" r="7" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.6"/>
+    <line x1="215" y1="195" x2="225" y2="205" stroke="var(--warn)" stroke-width="1.6"/>
+    <line x1="225" y1="195" x2="215" y2="205" stroke="var(--warn)" stroke-width="1.6"/>
+    <circle cx="160" cy="96" r="7" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
+    <circle cx="160" cy="96" r="2.2" fill="var(--accent)"/>
+    <text x="84" y="222" font-size="12" fill="var(--warn)" font-weight="bold">A</text>
+    <text x="226" y="222" font-size="12" fill="var(--warn)" font-weight="bold">B</text>
+    <text x="172" y="92" font-size="12" fill="var(--accent)" font-weight="bold">C</text>
+    <line x1="160" y1="200" x2="204" y2="200" stroke="var(--accent)" stroke-width="3"/>
+    <polygon points="208,200 198,195 198,205" fill="var(--accent)"/>
+    <text x="200" y="184" font-size="11" fill="var(--accent)">B<tspan font-size="8" dy="3">C</tspan></text>
+    <line x1="160" y1="200" x2="160" y2="240" stroke="var(--warn)" stroke-width="3"/>
+    <polygon points="160,246 155,236 165,236" fill="var(--warn)"/>
+    <text x="168" y="242" font-size="11" fill="var(--warn)">B<tspan font-size="8" dy="3">A</tspan></text>
+    <circle cx="160" cy="200" r="3.5" fill="var(--ink-2)"/>
+    <text x="148" y="216" font-size="12" fill="var(--ink-2)" font-weight="bold" text-anchor="end">P</text>
+  </svg>
+  <figcaption>
+
+Em torno de $C$ (corrente saindo) as linhas giram no sentido anti-horário; em torno de $A$ (entrando), no horário. As setas cheias são os campos de cada fio em $P$.
+
+  </figcaption>
+</Figura>
+
+**Passo 3 —** Para o módulo do campo do fio $A$, use a lei de Ampère numa circunferência de raio $r$ centrada no fio. Por simetria, $B$ é constante e tangente ao longo dela:
+
+$$
+\oint \vec B\cdot d\vec s = \mu_0\, i_{\text{env}} \;\Rightarrow\; B\,(2\pi r) = \mu_0\, i \;\Rightarrow\; B = \frac{\mu_0\, i}{2\pi r}
+$$
+
+**Passo 4 —** A distância de $A$ até $P$ é $r = L/2$:
+
+$$
+B_A = \frac{\mu_0\, i}{2\pi (L/2)} = \frac{\mu_0\, i}{\pi L} = \frac{(4\pi\times10^{-7})(1{,}0)}{\pi(0{,}20)} = \boxed{2{,}0\times10^{-6}\ \text{T} = 2{,}0\ \mu\text{T}}
+$$
+
+O sentido, que o item não pede, sai do Passo 1: corrente entrando ($\otimes$) gira no sentido horário, e em $P$, à direita de $A$, isso aponta **para baixo**.
+</Passos>
