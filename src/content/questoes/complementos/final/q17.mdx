@@ -1,0 +1,76 @@
+---
+origem: "Final 2026.2"
+assunto: equacao-do-calor
+resumo: "Pontas a zero em [0, π] e u(x, 0) = 3 sen 2x"
+metadados:
+  contorno: dirichlet
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q17.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Resolva, por separação de variáveis, o problema da condução de calor numa barra de comprimento $\pi$:
+
+$$
+u_t = k\,u_{xx}, \quad 0 < x < \pi,\ t > 0
+$$
+
+$$
+u(0, t) = u(\pi, t) = 0, \qquad u(x, 0) = 3\,\text{sen}(2x).
+$$
+
+<Gabarito>
+$u(x, t) = 3\,e^{-4kt}\,\text{sen}(2x)$
+</Gabarito>
+
+<Passos>
+**Passo 1 — separação de variáveis.** Com $u(x, t) = X(x)\,T(t)$ na equação:
+
+$$
+X\,T' = k\,X''\,T \;\Rightarrow\; \frac{T'}{k\,T} = \frac{X''}{X} = -\lambda
+$$
+
+$$
+T' + k\lambda T = 0 \qquad\qquad X'' + \lambda X = 0
+$$
+
+As condições de contorno passam para $X$: $X(0) = X(\pi) = 0$, porque $T(t) \equiv 0$ daria só a solução nula.
+
+**Passo 2 — o sinal de $\lambda$.** Para $\lambda < 0$ ($\lambda = -\mu^2$), $X = A\cosh\mu x + B\,\text{senh}\,\mu x$, e as duas condições dão $A = B = 0$. Para $\lambda = 0$, $X = A + Bx$, e de novo só a trivial. Sobra $\lambda > 0$.
+
+**Passo 3 — autovalores e autofunções.** Com $\lambda = \mu^2$, $X = A\cos\mu x + B\,\text{sen}\,\mu x$. De $X(0) = 0$ vem $A = 0$; de $X(\pi) = B\,\text{sen}(\mu\pi) = 0$ com $B \neq 0$:
+
+$$
+\mu\pi = n\pi \;\Rightarrow\; \mu_n = n \qquad\Longrightarrow\qquad \lambda_n = n^2,\quad X_n(x) = \text{sen}(nx),\quad n = 1, 2, 3, \dots
+$$
+
+**Passo 4 — a parte temporal e a superposição.** $T_n' + kn^2 T_n = 0$ dá $T_n = b_n e^{-kn^2 t}$:
+
+$$
+u(x, t) = \sum_{n=1}^{\infty} b_n\,e^{-kn^2 t}\,\text{sen}(nx)
+$$
+
+**Passo 5 — a condição inicial.** Em $t = 0$:
+
+$$
+\sum_{n=1}^{\infty} b_n\,\text{sen}(nx) = 3\,\text{sen}(2x)
+$$
+
+A condição inicial já é um único termo da série de senos. Pela unicidade da expansão, não precisa integrar nada: $b_2 = 3$ e todos os outros $b_n = 0$.
+
+$$
+\boxed{u(x, t) = 3\,e^{-4kt}\,\text{sen}(2x)}
+$$
+
+**Leitura física.** A barra mantém o formato $\text{sen}(2x)$ e só decai, com taxa $4k$. Quando $t \to \infty$, $u \to 0$, a temperatura das pontas.
+</Passos>
