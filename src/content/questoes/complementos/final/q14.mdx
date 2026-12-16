@@ -1,0 +1,72 @@
+---
+origem: "Final 2026.2"
+assunto: funcoes-harmonicas
+resumo: "u = x² − y² + 3x: harmônica, e a conjugada com v(0, 0) = 1"
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q14.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Considere a função $u(x, y) = x^2 - y^2 + 3x$.
+
+(a) Verifique que $u$ é harmônica em todo o plano.
+
+(b) Determine a conjugada harmônica $v(x, y)$ de $u$ que satisfaz $v(0, 0) = 1$.
+
+<Gabarito>
+(a) $u_{xx} + u_{yy} = 2 - 2 = 0$ em todo $\mathbb{R}^2$  ·  (b) $v(x, y) = 2xy + 3y + 1$
+</Gabarito>
+
+<Passos>
+**Passo 1 — as derivadas.** Uma função de classe $C^2$ é harmônica se satisfaz a equação de Laplace, $u_{xx} + u_{yy} = 0$:
+
+$$
+u_x = 2x + 3,\quad u_{xx} = 2 \qquad\qquad u_y = -2y,\quad u_{yy} = -2
+$$
+
+**Passo 2 — Laplace.**
+
+$$
+u_{xx} + u_{yy} = 2 + (-2) = 0 \quad\text{para todo } (x, y)
+$$
+
+Logo $u$ é **harmônica em todo o plano**.
+
+**Passo 3 — Cauchy-Riemann.** Para que $f = u + iv$ seja analítica, $v$ precisa cumprir
+
+$$
+v_y = u_x = 2x + 3 \qquad\qquad v_x = -u_y = 2y
+$$
+
+**Passo 4 — integrar a primeira em $y$.** A "constante" de integração pode depender de $x$:
+
+$$
+v(x, y) = \int (2x + 3)\,dy = 2xy + 3y + \varphi(x)
+$$
+
+**Passo 5 — ajustar com a segunda.** Derivando em $x$ e igualando a $v_x = 2y$:
+
+$$
+v_x = 2y + \varphi'(x) = 2y \;\Rightarrow\; \varphi'(x) = 0 \;\Rightarrow\; \varphi(x) = C
+$$
+
+**Passo 6 — a condição $v(0, 0) = 1$.**
+
+$$
+2(0)(0) + 3(0) + C = 1 \;\Rightarrow\; C = 1
+\qquad\Longrightarrow\qquad
+\boxed{v(x, y) = 2xy + 3y + 1}
+$$
+
+**Conferência.** Com esse $v$, $f = u + iv = (x^2 - y^2 + 2ixy) + 3(x + iy) + i = z^2 + 3z + i$, que é um polinômio em $z$, portanto inteira.
+</Passos>
