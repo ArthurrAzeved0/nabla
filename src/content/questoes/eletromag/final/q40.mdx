@@ -1,0 +1,135 @@
+---
+origem: "2026.1"
+assunto: fem-de-movimento
+resumo: "Haste em trilhos com B(x) = 2 + x²: fluxo, fem, corrente e potência"
+pontos: 3
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q40.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Na figura, uma força $\vec F_a$ é aplicada a uma haste condutora de comprimento $l = 30{,}0\ \text{cm}$, que se desloca com **velocidade constante** $v = 10\ \text{cm/s}$ sobre longos trilhos metálicos paralelos, numa região onde existe um campo magnético, entrando no plano, cuja intensidade varia ao longo do eixo $x$ segundo
+
+$$
+B(x) = 2 + x^2\ \ (\text{T}),
+$$
+
+com $x$ em metros, medido a partir do lado do resistor. A velocidade se mantém constante porque a força magnética $\vec F_m$, gerada pela corrente induzida na haste, equilibra a força aplicada. Determine, em função de $x$:
+
+(a) o fluxo magnético $\Phi_m$ total através do circuito;
+
+(b) o módulo da força eletromotriz induzida $|\varepsilon_{\text{ind}}|$;
+
+(c) a intensidade $i$ da corrente induzida, se a resistência é $R = 100\ \text{k}\Omega$;
+
+(d) a potência dissipada quando a haste passa pela posição $x = 50\ \text{cm}$.
+
+<Figura>
+  <svg viewBox="0 0 352 200" role="img" aria-label="Haste deslizando para a direita sobre dois trilhos ligados por um resistor, num campo magnético entrando no plano que cresce com x">
+    <text x="70" y="75" font-size="9" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="70" y="103" font-size="9" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="70" y="131" font-size="9" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="105" y="75" font-size="10" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="105" y="103" font-size="10" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="105" y="131" font-size="10" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="140" y="76" font-size="11" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="140" y="104" font-size="11" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="140" y="132" font-size="11" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="175" y="76" font-size="13" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="175" y="104" font-size="13" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="175" y="132" font-size="13" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="276" y="77" font-size="14" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="276" y="105" font-size="14" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="276" y="133" font-size="14" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="302" y="77" font-size="15" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="302" y="105" font-size="15" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <text x="302" y="133" font-size="15" fill="var(--ink-3)" text-anchor="middle">×</text>
+    <line x1="40" y1="45" x2="318" y2="45" stroke="var(--ink-2)" stroke-width="2.5"/>
+    <line x1="40" y1="155" x2="318" y2="155" stroke="var(--ink-2)" stroke-width="2.5"/>
+    <polyline points="40,45 40,78 30,82 50,88 30,94 50,100 30,106 50,112 40,116 40,155" fill="none" stroke="var(--warn)" stroke-width="2"/>
+    <text x="22" y="103" font-size="12" fill="var(--warn)" text-anchor="middle">R</text>
+    <text x="40" y="36" font-size="10" fill="var(--ink-2)" text-anchor="middle">M</text>
+    <text x="40" y="172" font-size="10" fill="var(--ink-2)" text-anchor="middle">P</text>
+    <rect x="218" y="40" width="9" height="120" fill="var(--accent)"/>
+    <text x="222" y="36" font-size="10" fill="var(--ink-2)" text-anchor="middle">N</text>
+    <text x="222" y="174" font-size="10" fill="var(--ink-2)" text-anchor="middle">O</text>
+    <line x1="215" y1="100" x2="185" y2="100" stroke="var(--ok)" stroke-width="2.5"/>
+    <polygon points="183,100 193,95 193,105" fill="var(--ok)"/>
+    <text x="194" y="90" font-size="11" fill="var(--ok)">F<tspan font-size="8" dy="3">m</tspan></text>
+    <line x1="230" y1="100" x2="262" y2="100" stroke="var(--ink-2)" stroke-width="2.5"/>
+    <polygon points="264,100 254,95 254,105" fill="var(--ink-2)"/>
+    <text x="240" y="90" font-size="11" fill="var(--ink-2)">F<tspan font-size="8" dy="3">a</tspan></text>
+    <line x1="222" y1="186" x2="262" y2="186" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="264,186 255,182 255,190" fill="var(--accent)"/>
+    <text x="272" y="190" font-size="11" fill="var(--accent)">v</text>
+    <line x1="40" y1="16" x2="222" y2="16" stroke="var(--ink-3)" stroke-width="1"/>
+    <polygon points="40,16 47,13 47,19" fill="var(--ink-3)"/>
+    <polygon points="222,16 215,13 215,19" fill="var(--ink-3)"/>
+    <text x="131" y="12" font-size="11" fill="var(--ink-3)" text-anchor="middle">x</text>
+    <line x1="330" y1="45" x2="330" y2="155" stroke="var(--ink-3)" stroke-width="1"/>
+    <polygon points="330,45 327,52 333,52" fill="var(--ink-3)"/>
+    <polygon points="330,155 327,148 333,148" fill="var(--ink-3)"/>
+    <text x="342" y="104" font-size="12" fill="var(--ink-3)" text-anchor="middle">l</text>
+  </svg>
+  <figcaption>
+
+O campo entra no plano e fica mais forte para a direita (os × crescem com $x$). A área do circuito é $l\,x$, mas o fluxo não é $B\,l\,x$, porque $B$ muda ao longo dela.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+(a) $\Phi_m = l\left(2x + \dfrac{x^3}{3}\right) = 0{,}6\,x + 0{,}1\,x^3\ \text{Wb}$  ·  (b) $|\varepsilon_{\text{ind}}| = 0{,}06 + 0{,}03\,x^2\ \text{V}$  ·  (c) $i(x) = (0{,}6 + 0{,}3\,x^2)\ \mu\text{A}$  ·  (d) $P \approx 4{,}6\times10^{-8}\ \text{W} = 46\ \text{nW}$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** Como $B$ varia com $x$, o fluxo é uma integral. Tome uma faixa vertical de largura $dx'$ na posição $x'$: área $dA = l\,dx'$, campo $B(x')$ perpendicular a ela. Somando de $x' = 0$ (o resistor) até a haste, em $x$:
+
+$$
+\Phi_m = \int_0^{x} (2 + x'^2)\,l\,dx' = l\left(2x + \frac{x^3}{3}\right)
+$$
+
+Com $l = 0{,}3\ \text{m}$:
+
+$$
+\boxed{\Phi_m = 0{,}6\,x + 0{,}1\,x^3\ \ (\text{Wb})}
+$$
+
+**Passo 2 —** Pela lei de Faraday, $\varepsilon = -\dfrac{d\Phi_m}{dt}$. O fluxo depende de $t$ só através de $x$, então use a regra da cadeia, com $\dfrac{dx}{dt} = v = 0{,}1\ \text{m/s}$:
+
+$$
+|\varepsilon_{\text{ind}}| = \frac{d\Phi_m}{dx}\,\frac{dx}{dt} = (0{,}6 + 0{,}3\,x^2)(0{,}1) \;\Rightarrow\; \boxed{|\varepsilon_{\text{ind}}| = 0{,}06 + 0{,}03\,x^2\ \ (\text{V})}
+$$
+
+Confira: é o mesmo que $B(x)\,l\,v$ na posição da haste, $(2 + x^2)(0{,}3)(0{,}1)$.
+
+**Passo 3 —** Pela lei de Ohm, com $R = 100\ \text{k}\Omega = 10^5\ \Omega$:
+
+$$
+i(x) = \frac{|\varepsilon_{\text{ind}}|}{R} = \frac{0{,}06 + 0{,}03\,x^2}{10^5} = (6 + 3\,x^2)\times10^{-7}\ \text{A} \;\Rightarrow\; \boxed{i(x) = (0{,}6 + 0{,}3\,x^2)\ \mu\text{A}}
+$$
+
+**Passo 4 —** Em $x = 50\ \text{cm} = 0{,}5\ \text{m}$:
+
+$$
+i(0{,}5) = 0{,}6 + 0{,}3(0{,}5)^2 = 0{,}675\ \mu\text{A}
+$$
+
+**Passo 5 —** A potência dissipada no resistor é $P = R\,i^2$:
+
+$$
+P = (10^5)(6{,}75\times10^{-7})^2 \approx \boxed{4{,}6\times10^{-8}\ \text{W} = 46\ \text{nW}}
+$$
+
+Confira por $P = \varepsilon^2/R$: $\varepsilon(0{,}5) = 0{,}0675\ \text{V}$, e $(0{,}0675)^2/10^5 \approx 4{,}6\times10^{-8}\ \text{W}$. Por conservação de energia, é também a potência que $\vec F_a$ entrega: $F_a\,v = i\,l\,B\,v$.
+</Passos>
