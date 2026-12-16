@@ -1,0 +1,97 @@
+---
+origem: "2026.1"
+assunto: lei-de-gauss
+resumo: "Esfera com ρ = 4r²: campo dentro e fora"
+metadados:
+  simetria: esferica
+  distribuicao: nao-uniforme
+pontos: 2
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q39.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+Uma esfera de raio $R = 5{,}0\ \text{cm}$ possui uma densidade volumétrica de carga que varia radialmente segundo a função
+
+$$
+\rho(r) = 4\,r^2\ \ (\mu\text{C/m}^5).
+$$
+
+Usando a lei de Gauss, determine:
+
+(a) o módulo do campo elétrico em $r_1 = 2{,}0\ \text{cm}$;
+
+(b) o módulo do campo elétrico em $r_2 = 8{,}0\ \text{cm}$.
+
+Dado: $\varepsilon_0 = 8{,}85\times10^{-12}\ \text{C}^2/(\text{N·m}^2)$.
+
+<Figura>
+  <svg viewBox="0 0 240 200" role="img" aria-label="Esfera com densidade crescente com r, gaussiana interna em r1 e gaussiana externa em r2">
+    <defs>
+      <radialGradient id="rho-r2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--warn)" stop-opacity="0.03"/>
+        <stop offset="100%" stop-color="var(--warn)" stop-opacity="0.45"/>
+      </radialGradient>
+    </defs>
+    <circle cx="120" cy="100" r="55" fill="url(#rho-r2)" stroke="var(--warn)" stroke-width="2"/>
+    <text x="120" y="150" font-size="10" fill="var(--ink-2)" text-anchor="middle">ρ = 4r²</text>
+    <line x1="120" y1="100" x2="175" y2="100" stroke="var(--warn)" stroke-width="1.2"/>
+    <text x="158" y="94" font-size="10" fill="var(--warn)">R</text>
+    <circle cx="120" cy="100" r="22" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="120" y="86" font-size="9" fill="var(--ok)" text-anchor="middle">r₁</text>
+    <circle cx="120" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <circle cx="208" cy="100" r="3.5" fill="var(--accent)"/>
+    <text x="206" y="118" font-size="9" fill="var(--accent)" text-anchor="middle">r₂</text>
+  </svg>
+  <figcaption>
+
+A gaussiana de raio $r_1$ envolve só parte da carga; a de raio $r_2$ envolve a esfera inteira.
+
+  </figcaption>
+</Figura>
+
+<Gabarito>
+(a) $E(2\ \text{cm}) \approx 0{,}723\ \text{N/C}$  ·  (b) $E(8\ \text{cm}) \approx 4{,}41\ \text{N/C}$
+</Gabarito>
+
+<Passos>
+**Passo 1 —** Passe a densidade para o SI: $\rho(r) = 4\times10^{-6}\,r^2\ \text{C/m}^3$. Como $\rho$ depende de $r$, a carga sai da integral em cascas esféricas de volume $dV = 4\pi r'^2\,dr'$:
+
+$$
+Q(r) = \int_0^{r} 4\times10^{-6}\,r'^2\cdot 4\pi r'^2\,dr' = 16\pi\times10^{-6}\int_0^r r'^4\,dr' = \frac{16\pi\times10^{-6}}{5}\,r^5
+$$
+
+**Passo 2 —** Dentro da esfera, em $r_1 = 0{,}02\ \text{m}$:
+
+$$
+Q(r_1) = \frac{16\pi\times10^{-6}}{5}\,(0{,}02)^5 \approx 3{,}22\times10^{-14}\ \text{C}
+$$
+
+**Passo 3 —** Pela simetria esférica, $E$ é radial e tem o mesmo módulo em toda a gaussiana, então a lei de Gauss fica $E\,(4\pi r^2) = Q/\varepsilon_0$:
+
+$$
+E(r_1) = \frac{Q(r_1)}{4\pi\varepsilon_0\, r_1^2} = \frac{3{,}22\times10^{-14}}{4\pi(8{,}85\times10^{-12})(0{,}02)^2} \approx \boxed{0{,}723\ \text{N/C}}
+$$
+
+**Passo 4 —** Fora da esfera ($r_2 = 0{,}08\ \text{m} \gt R$), a gaussiana envolve a carga total, que é $Q(R)$:
+
+$$
+Q_T = \frac{16\pi\times10^{-6}}{5}\,(0{,}05)^5 \approx 3{,}14\times10^{-12}\ \text{C}
+$$
+
+**Passo 5 —** Aplicando de novo a lei de Gauss:
+
+$$
+E(r_2) = \frac{Q_T}{4\pi\varepsilon_0\, r_2^2} = \frac{3{,}14\times10^{-12}}{4\pi(8{,}85\times10^{-12})(0{,}08)^2} \approx \boxed{4{,}41\ \text{N/C}}
+$$
+</Passos>
