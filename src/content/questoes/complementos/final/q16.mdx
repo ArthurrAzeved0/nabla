@@ -1,0 +1,68 @@
+---
+origem: "Final 2026.2"
+assunto: transformada-de-laplace
+resumo: "L{2e³ᵗ + 4} pela definição, e o PVI y′ + 2y = 0, y(0) = 5"
+---
+
+{/* **************************************************************************
+     * Nabla — Guia do aluno POLI/UPE                                 q16.mdx *
+     *------------------------------------------------------------------------*
+     * Copyright © 2026  Arthur Epifanio De Azevedo                           *
+     * Todos os direitos reservados.                                          *
+     *                                                                        *
+     * Software proprietário — ver arquivo LICENSE.                           *
+     *                                                                        *
+     * Autor:   Arthur Epifanio De Azevedo                                    *
+     * Página:  https://github.com/ArthurrAzeved0                             *
+     * Contato: arthur_azevedo05@hotmail.com                                  *
+     ************************************************************************** */}
+
+(a) Usando a definição, calcule $\mathcal{L}\{2e^{3t} + 4\}$ e diga para quais valores de $s$ ela existe.
+
+(b) Resolva por transformada de Laplace o problema de valor inicial
+
+$$
+y'(t) + 2y(t) = 0, \qquad y(0) = 5.
+$$
+
+<Gabarito>
+(a) $\mathcal{L}\{2e^{3t} + 4\} = \dfrac{2}{s - 3} + \dfrac{4}{s}$, para $s > 3$  ·  (b) $y(t) = 5e^{-2t}$
+</Gabarito>
+
+<Passos>
+**Passo 1 — (a): a definição e a linearidade.** $\mathcal{L}\{f\} = \displaystyle\int_0^\infty e^{-st}f(t)\,dt$, e a integral se separa:
+
+$$
+\mathcal{L}\{2e^{3t} + 4\} = 2\int_0^\infty e^{-(s-3)t}\,dt + 4\int_0^\infty e^{-st}\,dt
+$$
+
+**Passo 2 — (a): cada integral imprópria, como limite.**
+
+$$
+2\lim_{b\to\infty}\left[-\frac{e^{-(s-3)t}}{s - 3}\right]_0^b = \frac{2}{s - 3}\quad(\text{converge se } s > 3)
+$$
+
+$$
+4\lim_{b\to\infty}\left[-\frac{e^{-st}}{s}\right]_0^b = \frac{4}{s}\quad(\text{converge se } s > 0)
+$$
+
+**Passo 3 — (a): a região de convergência.** As duas precisam convergir juntas, então vale a interseção, $s > 3$:
+
+$$
+\boxed{\mathcal{L}\{2e^{3t} + 4\} = \frac{2}{s - 3} + \frac{4}{s},\quad s > 3}
+$$
+
+**Passo 4 — (b): transformar a EDO.** Com $Y(s) = \mathcal{L}\{y\}$ e $\mathcal{L}\{y'\} = sY(s) - y(0)$:
+
+$$
+\big[sY(s) - 5\big] + 2Y(s) = 0 \;\Rightarrow\; (s + 2)\,Y(s) = 5 \;\Rightarrow\; Y(s) = \frac{5}{s + 2}
+$$
+
+**Passo 5 — (b): a inversa.** Com $\mathcal{L}^{-1}\left\{\dfrac{1}{s - a}\right\} = e^{at}$ e $a = -2$:
+
+$$
+\boxed{y(t) = 5e^{-2t}}
+$$
+
+Confira: $y' = -10e^{-2t} = -2y$ e $y(0) = 5$.
+</Passos>
