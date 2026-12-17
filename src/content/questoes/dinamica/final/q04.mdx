@@ -57,20 +57,23 @@ Alternativa **(d)**: $\ r = \dfrac{v^2}{g}\cot 2\theta$.
 
 <Passos>
 <Figura>
-  <svg viewBox="0 0 340 215" role="img" aria-label="Diagrama de corpo livre do carro parado na pista inclinada: peso, normal perpendicular à pista e atrito ao longo da pista subindo o plano">
-    <polygon points="30,190 311.9,87.4 311.9,190" fill="var(--surface-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-    <path d="M 72 190 A 42 42 0 0 0 69.5 175.6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
-    <text x="78" y="185" font-size="11" fill="var(--ink-2)">θ</text>
-    <polygon points="156.9,143.8 213.2,123.3 201.6,91.4 145.2,111.9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-    <line x1="179.2" y1="117.6" x2="179.2" y2="178.6" stroke="var(--warn)" stroke-width="2.4"/><polygon points="179.2,187.6 174.7,178.6 183.7,178.6" fill="var(--warn)"/><text x="185" y="182" font-size="12" fill="var(--warn)" font-style="italic">mg</text>
-    <line x1="173.4" y1="101.6" x2="155.3" y2="51.8" stroke="var(--accent)" stroke-width="2.4"/><polygon points="152.2,43.4 159.5,50.3 151.1,53.4" fill="var(--accent)"/><text x="136" y="47" font-size="12" fill="var(--accent)" font-style="italic">N</text>
-    <line x1="213.2" y1="123.3" x2="255.5" y2="107.9" stroke="var(--ok)" stroke-width="2.4"/><polygon points="264.0,104.8 257.1,112.1 254.0,103.7" fill="var(--ok)"/><text x="254" y="127" font-size="12" fill="var(--ok)" font-style="italic">F = μN</text>
-    <text x="8" y="22" font-size="11" fill="var(--ink-3)">em repouso: iminência de escorregar para dentro</text>
-    <circle cx="179.2" cy="117.6" r="2.5" fill="var(--ink-2)"/>
+  <svg viewBox="0 0 380 245" role="img" aria-label="Diagrama de corpo livre do carro parado: peso decomposto em mg sen theta ao longo da pista e mg cos theta perpendicular a ela, normal e atrito subindo a pista">
+    <polygon points="20,225 330.1,112.1 330.1,225" fill="var(--surface-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
+    <path d="M 62 225 A 42 42 0 0 0 59.5 210.6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="68" y="220" font-size="11" fill="var(--ink-2)">θ</text>
+    <polygon points="170.4,170.3 226.7,149.8 215.1,117.8 158.7,138.3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+    <line x1="192.7" y1="144.0" x2="192.7" y2="216.0" stroke="var(--warn)" stroke-width="2.4"/><polygon points="192.7,224.0 188.7,216.0 196.7,216.0" fill="var(--warn)"/><text x="198" y="222" font-size="12" fill="var(--warn)" font-style="italic">mg</text>
+    <line x1="192.7" y1="144.0" x2="173.6" y2="151.0" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="167.0,153.4 172.2,147.2 175.0,154.8" fill="var(--warn)"/><text x="97" y="147" font-size="11" fill="var(--warn)" font-style="italic">mg sen θ</text>
+    <line x1="192.7" y1="144.0" x2="216.0" y2="208.1" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="218.4,214.7 212.3,209.5 219.8,206.7" fill="var(--warn)"/><text x="226" y="217" font-size="11" fill="var(--warn)" font-style="italic">mg cos θ</text>
+    <line x1="186.9" y1="128.1" x2="165.7" y2="69.8" stroke="var(--accent)" stroke-width="2.4"/><polygon points="163.0,62.3 169.5,68.4 161.9,71.2" fill="var(--accent)"/><text x="147" y="66" font-size="12" fill="var(--accent)" font-style="italic">N</text>
+    <line x1="226.7" y1="149.8" x2="271.8" y2="133.3" stroke="var(--ok)" stroke-width="2.4"/><polygon points="279.4,130.6 273.2,137.1 270.5,129.6" fill="var(--ok)"/><text x="273" y="121" font-size="12" fill="var(--ok)" font-style="italic">F = μN</text>
+    <circle cx="192.7" cy="144.0" r="2.5" fill="var(--ink-2)"/>
+    <text x="8" y="20" font-size="11" fill="var(--ink-3)">parado, na iminência de escorregar para dentro</text>
+    <text x="8" y="38" font-size="11" fill="var(--ink-2)">ao longo da pista: F = mg sen θ · normal: N = mg cos θ</text>
   </svg>
   <figcaption>
 
-Carro **parado**: a tendência é escorregar para dentro, ladeira abaixo, então o atrito máximo aponta **subindo** a pista. Nenhuma aceleração: as forças se equilibram.
+Carro **parado**: a tendência é escorregar para dentro, ladeira abaixo, então o atrito máximo aponta **subindo** a pista. Sem aceleração, decomponha o peso ao longo da pista ($mg\,\text{sen}\,\theta$) e perpendicular a ela ($mg\cos\theta$): o atrito equilibra a primeira, e a normal, a segunda.
 
   </figcaption>
 </Figura>
@@ -86,22 +89,28 @@ $$
 Essa é a chave da questão: o enunciado não deu $\mu$, mas deu uma condição que o **define**.
 
 <Figura>
-  <svg viewBox="0 0 340 215" role="img" aria-label="Diagrama de corpo livre do carro em movimento na pista inclinada: peso, normal perpendicular à pista e atrito ao longo da pista descendo o plano, com a aceleração horizontal apontando para o centro C">
-    <polygon points="30,190 311.9,87.4 311.9,190" fill="var(--surface-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-    <path d="M 72 190 A 42 42 0 0 0 69.5 175.6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
-    <text x="78" y="185" font-size="11" fill="var(--ink-2)">θ</text>
-    <polygon points="156.9,143.8 213.2,123.3 201.6,91.4 145.2,111.9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-    <line x1="179.2" y1="117.6" x2="179.2" y2="178.6" stroke="var(--warn)" stroke-width="2.4"/><polygon points="179.2,187.6 174.7,178.6 183.7,178.6" fill="var(--warn)"/><text x="185" y="182" font-size="12" fill="var(--warn)" font-style="italic">mg</text>
-    <line x1="173.4" y1="101.6" x2="155.3" y2="51.8" stroke="var(--accent)" stroke-width="2.4"/><polygon points="152.2,43.4 159.5,50.3 151.1,53.4" fill="var(--accent)"/><text x="136" y="47" font-size="12" fill="var(--accent)" font-style="italic">N</text>
-    <line x1="156.9" y1="143.8" x2="114.6" y2="159.2" stroke="var(--ok)" stroke-width="2.4"/><polygon points="106.1,162.3 113.0,155.0 116.1,163.4" fill="var(--ok)"/><text x="116" y="144" font-size="12" fill="var(--ok)" font-style="italic">F = μN</text>
-    <line x1="99.2" y1="47.6" x2="52.2" y2="47.6" stroke="var(--ink-2)" stroke-width="1.8"/><polygon points="43.2,47.6 52.2,43.1 52.2,52.1" fill="var(--ink-2)"/><text x="64" y="84" font-size="12" fill="var(--ink-2)" font-style="italic">aₙ = v²/r</text>
-    <text x="8" y="22" font-size="11" fill="var(--ink-3)">em movimento: iminência de sair para fora</text>
-    <text x="14" y="52" font-size="11" fill="var(--ink-2)">para C</text>
-    <circle cx="179.2" cy="117.6" r="2.5" fill="var(--ink-2)"/>
+  <svg viewBox="0 0 380 255" role="img" aria-label="Diagrama de corpo livre do carro em movimento: normal decomposta em N cos theta vertical e N sen theta horizontal, atrito descendo a pista decomposto em mu N cos theta horizontal e mu N sen theta vertical, e a resultante horizontal, a força centrípeta m v ao quadrado sobre r, apontando para o centro C">
+    <polygon points="20,235 339.5,118.7 339.5,235" fill="var(--surface-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
+    <path d="M 62 235 A 42 42 0 0 0 59.5 220.6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+    <text x="68" y="230" font-size="11" fill="var(--ink-2)">θ</text>
+    <polygon points="193.8,171.7 250.2,151.2 238.6,119.3 182.2,139.8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+    <line x1="216.2" y1="145.5" x2="216.2" y2="203.5" stroke="var(--warn)" stroke-width="2.4"/><polygon points="216.2,211.5 212.2,203.5 220.2,203.5" fill="var(--warn)"/><text x="221" y="207" font-size="12" fill="var(--warn)" font-style="italic">mg</text>
+    <line x1="210.4" y1="129.5" x2="185.8" y2="61.9" stroke="var(--accent)" stroke-width="2.4"/><polygon points="183.0,54.3 189.5,60.5 182.0,63.2" fill="var(--accent)"/><text x="189" y="58" font-size="12" fill="var(--accent)" font-style="italic">N</text>
+    <line x1="210.4" y1="129.5" x2="210.4" y2="61.3" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="210.4,54.3 214.4,61.3 206.4,61.3" fill="var(--accent)"/><text x="215" y="66" font-size="11" fill="var(--accent)" font-style="italic">N cos θ</text>
+    <line x1="210.4" y1="129.5" x2="190.0" y2="129.5" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="183.0,129.5 190.0,125.5 190.0,133.5" fill="var(--accent)"/><text x="125" y="134" font-size="11" fill="var(--accent)" font-style="italic">N sen θ</text>
+    <line x1="193.8" y1="171.7" x2="143.1" y2="190.2" stroke="var(--ok)" stroke-width="2.4"/><polygon points="135.6,192.9 141.7,186.4 144.5,194.0" fill="var(--ok)"/><text x="142" y="219" font-size="12" fill="var(--ok)" font-style="italic">F = μN</text>
+    <line x1="193.8" y1="171.7" x2="142.6" y2="171.7" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="135.6,171.7 142.6,167.7 142.6,175.7" fill="var(--ok)"/><text x="132" y="164" font-size="11" fill="var(--ok)" font-style="italic">μN cos θ</text>
+    <line x1="193.8" y1="171.7" x2="193.8" y2="185.9" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="193.8,192.9 189.8,185.9 197.8,185.9" fill="var(--ok)"/><text x="137" y="203" font-size="11" fill="var(--ok)" font-style="italic">μN sen θ</text>
+    <circle cx="216.2" cy="145.5" r="2.5" fill="var(--ink-2)"/>
+    <line x1="140" y1="92" x2="88" y2="92" stroke="var(--ink-2)" stroke-width="1.8"/><polygon points="80,92 88,88 88,96" fill="var(--ink-2)"/>
+    <text x="36" y="96" font-size="11" fill="var(--ink-2)">para C</text>
+    <text x="74" y="112" font-size="11" fill="var(--ink-2)">F<tspan font-size="8" dy="3">cp</tspan><tspan dy="-3"> = m v²/r</tspan></text>
+    <text x="8" y="20" font-size="11" fill="var(--ink-3)">em movimento, na iminência de sair para fora</text>
+    <text x="8" y="38" font-size="11" fill="var(--ink-2)">horizontal: N sen θ + μN cos θ = F<tspan font-size="8" dy="3">cp</tspan><tspan dy="-3"> · vertical: N cos θ = μN sen θ + mg</tspan></text>
   </svg>
   <figcaption>
 
-Carro **em movimento**, na iminência de sair para fora: o atrito agora aponta **descendo** a pista. A aceleração é horizontal, para o centro $C$ da curva, e por isso as equações usam eixos horizontal e vertical, não ao longo da pista.
+Carro **em movimento**, na iminência de sair para fora: o atrito agora aponta **descendo** a pista. A aceleração é horizontal, para o centro $C$ da curva, e por isso agora se decompõe $N$ e $F$ nos eixos horizontal e vertical, não ao longo da pista. A soma das componentes horizontais ($N\,\text{sen}\,\theta + \mu N\cos\theta$) é a resultante centrípeta, $F_{cp} = mv^2/r$; as verticais se equilibram com o peso.
 
   </figcaption>
 </Figura>
